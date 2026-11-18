@@ -34,7 +34,7 @@
 
 `gross_margin_trend_series()`（毛利率年增趨勢）、`operating_margin_trend_series()`（營益率年增趨勢）都吃 `get_financials()` 已經在抓的欄位（`revenue`/`gross_profit`/`operating_income`，零額外 request）；`value_series()`（PBR，取負號後方向一致）吃 `get_per_pbr()`。三者都已經是 `factor_eval.evaluate_candidate_factor()` 的設計目標（該函式的 docstring 明確點名這三個）。
 
-**建議動作**：寫一個對照 `scripts/report_regime_factor_ic.py` 規格的小腳本（或擴充既有的 `scripts/report_factor_ic.py`，若存在），對這三個候選跑 `evaluate_candidate_factor(universe_data, series_key, value_key)`，horizon 1/5/20/60 都跑，產出跟 `regime_strategy_research_2026-09.md` 同等級的報告。IC 的 t-stat 沒過顯著性門檻的直接排除，跟現有三因子受到的把關標準一致（`docs/.../lighthouse.md:214`「這條規則跟 Phase 4 對既有三因子做的把關一致，不因為是『新』因子就放寬」）。
+**建議動作**：寫一個對照 `scripts/research/report_regime_factor_ic.py` 規格的小腳本（或擴充既有的 `scripts/report_factor_ic.py`，若存在），對這三個候選跑 `evaluate_candidate_factor(universe_data, series_key, value_key)`，horizon 1/5/20/60 都跑，產出跟 `regime_strategy_research_2026-09.md` 同等級的報告。IC 的 t-stat 沒過顯著性門檻的直接排除，跟現有三因子受到的把關標準一致（`docs/.../lighthouse.md:214`「這條規則跟 Phase 4 對既有三因子做的把關一致，不因為是『新』因子就放寬」）。
 
 品質因子（毛利率/營益率趨勢）在學理上跟現有的 ROE 同屬「獲利品質」象限但角度不同（ROE 是水準值，margin trend 是變化率），過去 IC 研究對「邊際改善」類因子的解釋力常常不輸「水準值」因子，值得驗證是否與 ROE 有增量訊號而非重複。PBR value 因子則補上目前完全缺席的「價值」象限——`RANKING_WEIGHTS` 三個因子（成長/獲利/動能）裡沒有一個是價值類，在半導體/PCB 這種資本密集、景氣循環股權重高的 watchlist／全市場組成下，價值因子與動能/成長因子的相關性通常較低，若 IC 顯著，加入後對組合的分散化效益可能大於單看 IC 數字本身。
 

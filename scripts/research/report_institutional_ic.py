@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """Rank-IC of the institutional net-buy ratio factor (cache/
-institutional_series/, written by scripts/fetch_institutional_series.py) next
+institutional_series/, written by scripts/research/fetch_institutional_series.py) next
 to the adopted revenue/roe/momentum factors, on the SAME sub-universe (only
 codes that have a fetched series) so the comparison is apples-to-apples.
 Pure cache read, no network. Evaluation only -- adopting it would still go
 through ADR 0003's review path.
 
 Usage:
-    python scripts/report_institutional_ic.py [--since 2021-12-01] [--horizons 20,60]
+    python scripts/research/report_institutional_ic.py [--since 2021-12-01] [--horizons 20,60]
 """
 import argparse
 import glob
@@ -15,13 +15,13 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "src"))
 
 import factor_eval as fe  # noqa: E402
 import report_factor_ic as rfi  # noqa: E402
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 IN_DIR = os.path.join(BASE_DIR, "cache", "institutional_series")
 
 
@@ -54,7 +54,7 @@ def main():
 
     U = load_sub_universe()
     if not U:
-        print(f"no series under {IN_DIR} -- run scripts/fetch_institutional_series.py first")
+        print(f"no series under {IN_DIR} -- run scripts/research/fetch_institutional_series.py first")
         return
     dates = fe.rebalance_dates(U)
     windows = (("all dates", dates),

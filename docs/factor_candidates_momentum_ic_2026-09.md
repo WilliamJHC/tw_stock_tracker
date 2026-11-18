@@ -1,6 +1,6 @@
 # 候選因子與動能視窗 IC 評估（全市場快取重跑 + PBR walk-forward）
 
-2026-09-29，`scripts/report_factor_candidates_and_momentum.py` 用完整快取實跑，再對 PBR 走 ADR 0003 的 `run_strategy_search.py --pbr` walk-forward + DSR/PBO。這是 `docs/factor_timeframe_optimization_directions.md` §2.1（Phase 6b 候選因子）與 §3.1（動能 formation window）兩個「立即」項目的執行結果。**評估報告，不是採用決策**——沒有任何一項在這裡被採用。
+2026-09-29，`scripts/research/report_factor_candidates_and_momentum.py` 用完整快取實跑，再對 PBR 走 ADR 0003 的 `run_strategy_search.py --pbr` walk-forward + DSR/PBO。這是 `docs/factor_timeframe_optimization_directions.md` §2.1（Phase 6b 候選因子）與 §3.1（動能 formation window）兩個「立即」項目的執行結果。**評估報告，不是採用決策**——沒有任何一項在這裡被採用。
 
 > **2026-11-18 補註（重疊）**：同一批實驗的較早版本見 `docs/factor_ic_candidate_and_momentum_window_report_2026-09.md`（2026-09-22，未含 PBR walk-forward）。
 
@@ -121,7 +121,7 @@
 
 ## 6. 法人買賣超因子（`directions.md` §2.2，2026-09-30 完整 1821 檔評估）
 
-因子：外資＋投信近 20 個交易日淨買超股數 ÷ 同期成交量（`finlab_factors.institutional_net_ratio_series()`；自營商排除；`usable_date` 用下一個交易日，避免盤後才公布的前視偏誤）。資料由 `scripts/fetch_institutional_series.py` 抓（FinMind 每檔一次請求，2012-05 起完整歷史），`scripts/report_institutional_ic.py` 評估。
+因子：外資＋投信近 20 個交易日淨買超股數 ÷ 同期成交量（`finlab_factors.institutional_net_ratio_series()`；自營商排除；`usable_date` 用下一個交易日，避免盤後才公布的前視偏誤）。資料由 `scripts/research/fetch_institutional_series.py` 抓（FinMind 每檔一次請求，2012-05 起完整歷史），`scripts/research/report_institutional_ic.py` 評估。
 
 **樣本**：1821 檔全部抓完（先抽樣 228 檔、再補齊其餘 1593 檔，皆 0 失敗），173 個再平衡日（2012-05 ~ 2026-09）。基準三因子的數字與 §1 全市場重跑一致（例：revenue h=60 IC +0.034、t +4.66），可以直接對照。
 
@@ -151,7 +151,7 @@
 ## 重現方式
 
 ```
-python scripts/report_factor_candidates_and_momentum.py                      # 預設 --since 2021-12-01, horizons 5,20,60
-python scripts/report_factor_candidates_and_momentum.py --horizons 20,60
+python scripts/research/report_factor_candidates_and_momentum.py                      # 預設 --since 2021-12-01, horizons 5,20,60
+python scripts/research/report_factor_candidates_and_momentum.py --horizons 20,60
 python scripts/run_strategy_search.py --pbr --dry-run                        # §4 的 walk-forward
 ```

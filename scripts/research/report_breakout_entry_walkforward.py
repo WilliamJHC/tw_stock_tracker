@@ -19,7 +19,7 @@ selected code actually gets bought.
   re-gating) -- this only gates genuinely NEW entries, not continuing
   positions.
 
-Requires scripts/fetch_breakout_layer_data.py to have populated
+Requires scripts/research/fetch_breakout_layer_data.py to have populated
 cache/breakout_layer/ first (full OHLC + raw daily institutional rows for
 every code that was ever in the monthly top-N -- see that script's
 docstring for why this data doesn't already exist in cache/factor_run/).
@@ -57,7 +57,7 @@ docstring for why this data doesn't already exist in cache/factor_run/).
    simplified.
 
 Usage:
-    python scripts/report_breakout_entry_walkforward.py [--folds 4] [--purge-days 60]
+    python scripts/research/report_breakout_entry_walkforward.py [--folds 4] [--purge-days 60]
 """
 import argparse
 import datetime as dt
@@ -65,7 +65,7 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "src"))
 
 import analysis as an  # noqa: E402
 import breakout_strategy as bs  # noqa: E402
@@ -73,10 +73,10 @@ import finlab_factors as ff  # noqa: E402
 import optimize as opt  # noqa: E402
 import portfolio_backtest as pb  # noqa: E402
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from report_factor_ic import load_cached_universe  # noqa: E402
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BREAKOUT_LAYER_DIR = os.path.join(BASE_DIR, "cache", "breakout_layer")
 
 CANDIDATES = {
@@ -97,7 +97,7 @@ CANDIDATES = {
 
 def load_breakout_data():
     """{code: {"bar_dates", "ctx", "highs", "lows", "inst_rows"}} from
-    cache/breakout_layer/*.json (scripts/fetch_breakout_layer_data.py's
+    cache/breakout_layer/*.json (scripts/research/fetch_breakout_layer_data.py's
     output) -- ctx/highs/lows built ONCE per code here (not per day), same
     anti-lookahead ctx/at pattern as breakout_strategy.replay_breakout()."""
     out = {}
@@ -415,7 +415,7 @@ def main():
     universe_data = load_cached_universe()
     print(f"{len(universe_data)} codes loaded from cache/factor_run/")
     breakout_data = load_breakout_data()
-    print(f"{len(breakout_data)} codes loaded from cache/breakout_layer/ (run scripts/fetch_breakout_layer_data.py first if 0)")
+    print(f"{len(breakout_data)} codes loaded from cache/breakout_layer/ (run scripts/research/fetch_breakout_layer_data.py first if 0)")
     if not universe_data or not breakout_data:
         return
 

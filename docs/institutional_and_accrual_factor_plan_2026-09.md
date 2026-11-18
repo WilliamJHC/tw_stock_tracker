@@ -75,7 +75,7 @@
 ## 建議順序（2026-09-24 更新）
 
 1. ~~§2.2（法人買賣超）：資料形狀已經確認乾淨、複雜度低，建議先做。~~ 已做完，結果不顯著（見上方「結果」），不進候選。
-2. ~~§2.3（應計盈餘品質）~~ 已做完，見 `docs/factor_ic_candidate_and_momentum_window_report_2026-09.md` §2.3——pooled rank-IC 是四個已測候選因子裡最強的（h=60 t=-4.78），方向為負（高應計比＝未來報酬更差，符合 Sloan accrual anomaly），但正式 walk-forward + DSR/PBO 檢驗（`scripts/report_accrual_walkforward.py`）的 DSR 差一點沒過門檻（0.9477 vs 0.95）。**現階段不採用**，但標記為四個候選裡最接近通過、資料累積後優先重跑的對象。
+2. ~~§2.3（應計盈餘品質）~~ 已做完，見 `docs/factor_ic_candidate_and_momentum_window_report_2026-09.md` §2.3——pooled rank-IC 是四個已測候選因子裡最強的（h=60 t=-4.78），方向為負（高應計比＝未來報酬更差，符合 Sloan accrual anomaly），但正式 walk-forward + DSR/PBO 檢驗（`scripts/research/report_accrual_walkforward.py`）的 DSR 差一點沒過門檻（0.9477 vs 0.95）。**現階段不採用**，但標記為四個候選裡最接近通過、資料累積後優先重跑的對象。
 
 ---
 

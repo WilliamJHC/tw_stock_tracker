@@ -27,15 +27,15 @@ results):
 by N months, to see how phase-sensitive a result is.
 
 Usage (from the project root; needs cache/factor_run/):
-    python scripts/run_rebalance_comparison.py [--weights '{"revenue":0.4,"roe":0.3,"momentum":0.3}'] [--offset 0]
+    python scripts/research/run_rebalance_comparison.py [--weights '{"revenue":0.4,"roe":0.3,"momentum":0.3}'] [--offset 0]
 """
 import argparse
 import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "src"))
 
 import finlab_factors as ff  # noqa: E402
 import optimize as opt  # noqa: E402

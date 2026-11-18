@@ -27,7 +27,7 @@ value/pbr (候選)                 +0.023  t= +1.42  icir=+0.184  n=59   +0.039 
 
 ## §3.1：動能 formation window 對照實驗
 
-跑法：新增 `scripts/report_momentum_window_ic.py`（評估用途，未修改 `finlab_factors.MOMENTUM_DAYS` 或 `composite_scores()`），對照三組窗口：現行 60 日、短期 20 日、近似 12-1 動能的「120 日、跳過最近 21 日」。
+跑法：新增 `scripts/research/report_momentum_window_ic.py`（評估用途，未修改 `finlab_factors.MOMENTUM_DAYS` 或 `composite_scores()`），對照三組窗口：現行 60 日、短期 20 日、近似 12-1 動能的「120 日、跳過最近 21 日」。
 
 ```
 window                                                         h=1                               h=5                              h=20                              h=60
@@ -47,7 +47,7 @@ window                                                         h=1              
 
 ## §3.1 追加：動能 formation window 的三盤勢分桶重跑
 
-跑法：新增 `scripts/report_momentum_window_regime_ic.py`，用 `market_regime.regime_series(TAIEX)` 對 173 個 rebalance 日分桶（同 `docs/regime_strategy_research_2026-09.md` 的既有分類方式），三組動能窗口分別在 bull/bear/consolidation 各自重跑。
+跑法：新增 `scripts/research/report_momentum_window_regime_ic.py`，用 `market_regime.regime_series(TAIEX)` 對 173 個 rebalance 日分桶（同 `docs/regime_strategy_research_2026-09.md` 的既有分類方式），三組動能窗口分別在 bull/bear/consolidation 各自重跑。
 
 ```
 -- bull (sample_dates=24) --
@@ -77,7 +77,7 @@ window                                                         h=1              
 
 ## §2.1 追加：value/pbr 候選因子的正式 walk-forward + DSR/PBO 檢驗
 
-跑法：新增 `scripts/report_value_walkforward.py`。不重用 `portfolio_backtest.simulate()`（其 `extra_factors` 掛勾是 `fn(bars, idx)`，適合 ma_cross/vol_price_div 這種純 K 棒因子，但 value/pbr 要按日期查 `value_series`，硬塞會變成改動 production pipeline 去測一個還沒決定要不要採用的候選——不在本次範圍），改為沿用 §2.1 pooled 測試同一套 rank-IC 方法，但改成套 `src/optimize.py` 既有的 `purged_calendar_walk_forward_splits()`（purge_days=60，anchored）切出 out-of-sample 折，每折算 `composite_scores` 對 h=60 forward return 的 mean rank-IC，再丟進 `metrics.pbo()`/`deflated_sharpe_ratio()`——跟 `sweep_ranking_weights_walk_forward()`/`sweep_param_walk_forward()` 用來檢驗 RANKING_WEIGHTS 候選、strategy-logic-search 候選的同一套統計門檻（`PBO_MAX=0.5`、`DSR_MIN_SIGNIFICANT=0.95`）。
+跑法：新增 `scripts/research/report_value_walkforward.py`。不重用 `portfolio_backtest.simulate()`（其 `extra_factors` 掛勾是 `fn(bars, idx)`，適合 ma_cross/vol_price_div 這種純 K 棒因子，但 value/pbr 要按日期查 `value_series`，硬塞會變成改動 production pipeline 去測一個還沒決定要不要採用的候選——不在本次範圍），改為沿用 §2.1 pooled 測試同一套 rank-IC 方法，但改成套 `src/optimize.py` 既有的 `purged_calendar_walk_forward_splits()`（purge_days=60，anchored）切出 out-of-sample 折，每折算 `composite_scores` 對 h=60 forward return 的 mean rank-IC，再丟進 `metrics.pbo()`/`deflated_sharpe_ratio()`——跟 `sweep_ranking_weights_walk_forward()`/`sweep_param_walk_forward()` 用來檢驗 RANKING_WEIGHTS 候選、strategy-logic-search 候選的同一套統計門檻（`PBO_MAX=0.5`、`DSR_MIN_SIGNIFICANT=0.95`）。
 
 比較的三組權重：現行 `RANKING_WEIGHTS`（無 value）／加入 value 15%（等比例稀釋 revenue/roe/momentum）／加入 value 30%。
 
@@ -121,7 +121,7 @@ accrual_quality accrual_ratio (候選)   -0.029  t= -1.72  icir=-0.239  n=52   -
 
 ### §2.3 追加：accrual 候選的正式 walk-forward + DSR/PBO 檢驗
 
-跑法：新增 `scripts/report_accrual_walkforward.py`（結構同 `report_value_walkforward.py`，`--folds 10`/`--folds 4` 都跑）：
+跑法：新增 `scripts/research/report_accrual_walkforward.py`（結構同 `report_value_walkforward.py`，`--folds 10`/`--folds 4` 都跑）：
 
 ```
 --folds 10（usable_folds=4）

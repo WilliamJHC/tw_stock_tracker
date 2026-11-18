@@ -91,7 +91,7 @@ purged anchored walk-forward 4 個 fold（訓練段 2012-05 ~ 2026-01），各 f
 
 high250 把 2025-10 的進榜點提前一個月，但 2026-04 那個最大漏洞**沒有補上**（月頻換倉＋創新高類因子的先天限制），並且在 2026-06 把原本在榜的創意擠出榜外。這是單一股票的對照，只用來說明因子行為，不是證據。
 
-## 4. 後續三項診斷（`scripts/report_high250_followups.py`）
+## 4. 後續三項診斷（`scripts/research/report_high250_followups.py`）
 
 2026-10-11 補。仍是描述性診斷，不是決策規則；同一組三個候選、同一個訓練段，held-out 沒碰。
 
@@ -168,7 +168,7 @@ high250 把 2025-10 的進榜點提前一個月，但 2026-04 那個最大漏洞
 
 ```
 python scripts/run_strategy_search.py --high250 --dry-run
-python scripts/report_high250_followups.py [--phase] [--marginal] [--nomom] [--turnover]
+python scripts/research/report_high250_followups.py [--phase] [--marginal] [--nomom] [--turnover]
 ```
 
 後者不帶旗標時四項全跑（約幾分鐘）；`--phase` 會暫時在該程序內取代 `portfolio_backtest._rebalance_dates`，不影響 repo。

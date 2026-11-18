@@ -8,7 +8,7 @@
 
 `src/portfolio_backtest.py` 的 `_rebalance_dates(calendar)` 原本寫死「每個自然月的第一個交易日」。擴充為 `_rebalance_dates(calendar, freq="monthly")`，新增 `freq="weekly"`（ISO 曆週第一個交易日）與 `freq="biweekly"`（每兩個 ISO 曆週一組，用 `week // 2` 分組，是行事曆的確定性函式，不是滾動固定天數的窗口，才不會因為假日調整而位移）。`simulate()` 讀 `params.get("rebalance_freq", "monthly")`，預設值不變，既有呼叫端行為完全不受影響。`PORTFOLIO_PARAMS` 新增 `"rebalance_freq": "monthly"` 這個 key 供文件化，同樣是預設值、不影響現況。單元測試見 `tests/test_portfolio_backtest.py`（`_rebalance_dates` 的三種 freq 各自的分組行為 + `simulate()` 接受這個新 param 不出錯）。
 
-新增 `scripts/report_rebalance_freq_walkforward.py`（結構比照 `optimize.sweep_ranking_weights_walk_forward()`，但換成對 `params["rebalance_freq"]` 這個候選維度做同樣的 purged walk-forward + DSR/PBO 檢驗，理由見腳本 docstring——沒有把 `optimize.py` 既有的 sweep 函式改成通用版，因為那個函式是 `run_ranking_optimize.py`／`run_strategy_search.py` 兩條正式治理管線在用的正式基礎設施，為了一個未採用的候選維度加大它的介面範圍，跟 `report_value_walkforward.py` docstring 已經講過的「不為了一個實驗做 production pipeline 手術」是同一個理由）。
+新增 `scripts/research/report_rebalance_freq_walkforward.py`（結構比照 `optimize.sweep_ranking_weights_walk_forward()`，但換成對 `params["rebalance_freq"]` 這個候選維度做同樣的 purged walk-forward + DSR/PBO 檢驗，理由見腳本 docstring——沒有把 `optimize.py` 既有的 sweep 函式改成通用版，因為那個函式是 `run_ranking_optimize.py`／`run_strategy_search.py` 兩條正式治理管線在用的正式基礎設施，為了一個未採用的候選維度加大它的介面範圍，跟 `report_value_walkforward.py` docstring 已經講過的「不為了一個實驗做 production pipeline 手術」是同一個理由）。
 
 ## 結果（`--folds 4`，anchored，purge_days=60）
 
@@ -40,6 +40,6 @@ DSR（winner=monthly，n_trials=12, n_obs=4）=0.9459（門檻 0.95，差 0.0041
 ## 重現方式
 
 ```
-python scripts/report_rebalance_freq_walkforward.py --folds 4
-python scripts/report_rebalance_freq_walkforward.py --folds 2   # 粗略對照
+python scripts/research/report_rebalance_freq_walkforward.py --folds 4
+python scripts/research/report_rebalance_freq_walkforward.py --folds 2   # 粗略對照
 ```

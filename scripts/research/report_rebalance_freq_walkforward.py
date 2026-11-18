@@ -12,7 +12,7 @@ live production infrastructure for scripts/run_ranking_optimize.py and
 scripts/run_strategy_search.py's ADR 0002/0003 governance pipelines, and
 widening its signature to cover an unrelated, unevaluated candidate
 dimension is exactly the kind of pipeline surgery
-scripts/report_value_walkforward.py's module docstring already argued
+scripts/research/report_value_walkforward.py's module docstring already argued
 against for the same reason. Instead this duplicates that function's
 walk-forward loop shape (same purged_calendar_walk_forward_splits() folds,
 same OOS-return scoring, same _pbo_and_dsr()/evaluate_decision() gates) with
@@ -23,19 +23,19 @@ reasonable follow-up refactor -- not done here since nothing has been
 adopted yet.
 
 Usage:
-    python scripts/report_rebalance_freq_walkforward.py [--folds 4] [--purge-days 60] [--mode anchored]
+    python scripts/research/report_rebalance_freq_walkforward.py [--folds 4] [--purge-days 60] [--mode anchored]
 """
 import argparse
 import datetime as dt
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "src"))
 
 import optimize as opt  # noqa: E402
 import portfolio_backtest as pb  # noqa: E402
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from report_factor_ic import load_cached_universe  # noqa: E402
 
 CANDIDATES = {

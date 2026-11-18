@@ -23,19 +23,19 @@ factor_timeframe_optimization_directions.md S3.1's governance note (ADR
 the report justifies it).
 
 Usage:
-    python scripts/report_momentum_window_ic.py [--horizons 1,5,20,60]
+    python scripts/research/report_momentum_window_ic.py [--horizons 1,5,20,60]
 """
 import argparse
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "src"))
 
 import finlab_factors as ff  # noqa: E402
 import factor_eval as fe  # noqa: E402
 import metrics as m  # noqa: E402
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from report_factor_ic import load_cached_universe, _fmt  # noqa: E402
 
 # (label, days, skip) -- skip = bars between formation-window end and the

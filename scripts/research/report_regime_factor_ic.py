@@ -20,7 +20,7 @@ TAIEX itself is fetched fresh on every run via data_sources.get_index_daily()
 2000+-code universe is.
 
 Usage:
-    python scripts/report_regime_factor_ic.py [--horizons 1,5,20,60] [--confirm-days 3]
+    python scripts/research/report_regime_factor_ic.py [--horizons 1,5,20,60] [--confirm-days 3]
 """
 import argparse
 import json
@@ -28,7 +28,8 @@ import os
 import sys
 from collections import Counter
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "src"))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/ (report_factor_ic)
 
 import backtest as bt  # noqa: E402
 import data_sources as ds  # noqa: E402
@@ -39,7 +40,7 @@ import run_backtest as rb  # noqa: E402
 
 import report_factor_ic as rfi  # noqa: E402
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 WATCHLIST_PATH = os.path.join(BASE_DIR, "watchlist.json")
 
 

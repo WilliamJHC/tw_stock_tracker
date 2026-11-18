@@ -1,6 +1,6 @@
 # 盤勢（多頭/空頭/盤整）分策略研究
 
-2026-09-06，`scripts/report_regime_factor_ic.py` 實際跑出的結果與結論。方法論、數字、限制、建議都在這份文件，是 `docs/adr/0004-regime-adaptive-strategy.md` 決策的依據，也是 Phase C 接進 `RANKING_WEIGHTS`/`STRATEGY_PARAMS` 時要遵守的證據邊界。
+2026-09-06，`scripts/research/report_regime_factor_ic.py` 實際跑出的結果與結論。方法論、數字、限制、建議都在這份文件，是 `docs/adr/0004-regime-adaptive-strategy.md` 決策的依據，也是 Phase C 接進 `RANKING_WEIGHTS`/`STRATEGY_PARAMS` 時要遵守的證據邊界。
 
 ## 方法論
 
@@ -8,7 +8,7 @@
 - **樣本區間**：`data_sources.get_index_daily("TAIEX")`，FinMind 來源，2021-11-03 ~ 2026-09-04（5年，1234 根K棒，扣掉前 59 天暖機後可分類 1175 天）。
 - **分桶方式**：
   - 因子 IC 分桶：`factor_eval.evaluate_factors_by_regime()`，把 `finlab_factors` 全市場快取（`cache/factor_run/*.json`，1721 檔）的月度再平衡日期，用「as of」方式對應到 TAIEX 當時的**原始（未防抖）**盤勢分類，各桶各自跑既有 `evaluate_factors()`。
-  - 訊號勝率分桶：`backtest.signal_win_rates_by_regime()`，對 watchlist 26 檔中已匯入 `data/backtest.db`（實際查出來的路徑是 `src/data/backtest.db`，見下方「順便發現的問題」）的 23 檔個股，逐檔算 `an.BACKTEST_SIGNALS` 各訊號在各盤勢下的勝率，再依樣本數加權池化成一組全市場統計（見 `scripts/report_regime_factor_ic.py`的 `_pool_signal_stats()`，加權平均在數學上等於把所有個股的交易攤平成一個列表算平均，不是近似）。23 檔中有 1 檔（2330）因 `adj_factor` 只算過一部分被 `_daily_from_db()` 主動跳過（見 `run_backtest.py._adjusted_bars()` 的既有保護邏輯），實際進池化統計的是 22 檔。
+  - 訊號勝率分桶：`backtest.signal_win_rates_by_regime()`，對 watchlist 26 檔中已匯入 `data/backtest.db`（實際查出來的路徑是 `src/data/backtest.db`，見下方「順便發現的問題」）的 23 檔個股，逐檔算 `an.BACKTEST_SIGNALS` 各訊號在各盤勢下的勝率，再依樣本數加權池化成一組全市場統計（見 `scripts/research/report_regime_factor_ic.py`的 `_pool_signal_stats()`，加權平均在數學上等於把所有個股的交易攤平成一個列表算平均，不是近似）。23 檔中有 1 檔（2330）因 `adj_factor` 只算過一部分被 `_daily_from_db()` 主動跳過（見 `run_backtest.py._adjusted_bars()` 的既有保護邏輯），實際進池化統計的是 22 檔。
 - **防抖 `confirm_days`**：用預設 3 天跑 `effective_regime_series()` 只是為了對照原始分類跳動頻率（55 次原始切換 → 3 天確認後剩 23 次，約每月一次），Phase B 的統計本身用**原始**分類，見 `src/market_regime.py` 文件字串說明的取捨。`confirm_days=3` 這個初始值沒有理由再調整。
 
 ## 因子 IC 分盤勢結果（RANKING_WEIGHTS 候選的依據）
@@ -21,7 +21,7 @@
 | 空頭 | 2 | -0.329 | -0.340 | +2.257 |
 | 盤整 | 22 | -0.134 | +0.060 | **+0.674** |
 
-完整 h=5/20/60 數字見 `scripts/report_regime_factor_ic.py` 的輸出（跑一次即可重現，未寫死存檔）。
+完整 h=5/20/60 數字見 `scripts/research/report_regime_factor_ic.py` 的輸出（跑一次即可重現，未寫死存檔）。
 
 ### 結論：**證據不足以現在套用分盤勢的 RANKING_WEIGHTS**
 

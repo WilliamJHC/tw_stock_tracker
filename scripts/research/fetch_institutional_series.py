@@ -27,7 +27,7 @@ other per-code failures are logged and left without a file so the next run
 retries them.
 
 Usage:
-    python scripts/fetch_institutional_series.py [--every 8] [--per-hour 300] [--limit N] [--plan]
+    python scripts/research/fetch_institutional_series.py [--every 8] [--per-hour 300] [--limit N] [--plan]
 
 --plan prints how many codes would be fetched/skipped and exits without any
 network call.
@@ -38,15 +38,15 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "src"))
 
 import data_sources as ds  # noqa: E402
 import finlab_factors as ff  # noqa: E402
 import report_factor_ic as rfi  # noqa: E402
 import run_factor_backtest as rfb  # noqa: E402
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT_DIR = os.path.join(BASE_DIR, "cache", "institutional_series")
 DATASET = "TaiwanStockInstitutionalInvestorsBuySell"
 QUOTA_MARKERS = ("HTTP 402", "HTTP 429")

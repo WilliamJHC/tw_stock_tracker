@@ -33,14 +33,14 @@ RANKING_WEIGHTS) is the follow-up ADR 0003 implementation step -- not done
 by this script.
 
 Usage:
-    python scripts/report_value_walkforward.py [--horizon 60] [--folds 4]
+    python scripts/research/report_value_walkforward.py [--horizon 60] [--folds 4]
 """
 import argparse
 import os
 import statistics
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "src"))
 
 import factor_eval as fe  # noqa: E402
 import finlab_factors as ff  # noqa: E402
@@ -48,7 +48,7 @@ import metrics as m  # noqa: E402
 import optimize as opt  # noqa: E402
 import portfolio_backtest as pb  # noqa: E402
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from report_factor_ic import load_cached_universe  # noqa: E402
 
 # (name, {"revenue","roe","momentum","value"} weights summing to 1.0) --

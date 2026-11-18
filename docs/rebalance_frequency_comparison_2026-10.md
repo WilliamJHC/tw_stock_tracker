@@ -1,6 +1,6 @@
 # 換倉頻率對照：月頻 / 雙月頻 / 季頻
 
-2026-10-01，`scripts/run_rebalance_comparison.py`。這是**評估報告，不是採用決策**：沒有任何東西被套用，也沒有改現行月頻。起點是 `docs/factor_candidates_momentum_ic_2026-09.md` §3 的觀察——現行三因子綜合分數在 h=60 的 ICIR（+0.31）高於 h=20（+0.14），暗示持有期拉長可能不輸月頻、還能降換手成本。
+2026-10-01，`scripts/research/run_rebalance_comparison.py`。這是**評估報告，不是採用決策**：沒有任何東西被套用，也沒有改現行月頻。起點是 `docs/factor_candidates_momentum_ic_2026-09.md` §3 的觀察——現行三因子綜合分數在 h=60 的 ICIR（+0.31）高於 h=20（+0.14），暗示持有期拉長可能不輸月頻、還能降換手成本。
 
 > **2026-11-18 補註（相關）**：週／雙週頻對照見 `docs/rebalance_frequency_report_2026-09.md`（2026-09-24，方法不同）；兩組結論都維持月頻。
 
@@ -28,7 +28,7 @@
 - point_best = 雙月頻；PBO 0.33；DSR 0.968；引擎 `decision.accept = True`。
 - per-fold 勝出：季頻、雙月頻、雙月頻、季頻（各 2 次，打平）。引擎在打平時取先出現者（季頻），所以規則的第③條不成立 → **規則判定：維持月頻**。這是一個靠第③條才擋下來的邊緣結果，不是明顯的否決；但我不事後改規則。（2026-10-04 補註：閘門 DSR 改對多數勝者計算後，第④條也不過，見下方更新。）
 - DSR 是引擎對 point_best 算的（`optimize.py` 的 `sweep_ranking_weights_walk_forward()` 呼叫 `_pbo_and_dsr(..., point_best_name, ...)`；該函式 docstring 寫成「被選中的候選」，與實際不一致，以實際程式為準），不是「想採用的那一組」自己的。這個說法同時記在 `docs/factor_candidates_momentum_ic_2026-09.md` §4。
-- **【2026-10-04 更新】** 以上 DSR 是**改動前**的算法。此後閘門 DSR 改為對多數勝者計算（結果有 `dsr_of` 欄位，見 `docs/archive/plan_dsr_target_plateau_winner_2026-10.md`）。已用本機快取重跑 `scripts/run_rebalance_comparison.py`（同一組設定，offset 0）：各 fold 分數、平均與 PBO 0.33 完全重現；`dsr_of` 是多數勝者**季頻**（打平時取先出現者），確切的 DSR 是 **0.9475**（舊算法對雙月頻是 0.968），略低於 0.95，所以 `evaluate_decision()` 現在也回 `accept = False`（原因行顯示成「DSR 0.95 < 0.95」，是 `.2f` 四捨五入的顯示問題，實際值 0.9475）。**規則判定不受影響**：採用規則要求 X 同時是 point_best 與多數勝者，這個比賽兩者不同（雙月頻 vs 季頻），第①／③條不成立，仍是維持月頻；只是現在連第④條（閘門）也不過，不再是「只靠第③條擋下」的邊緣結果。0.9475 離 0.95 很近，仍屬 4 個 fold 的粗糙估計，不要過度解讀。
+- **【2026-10-04 更新】** 以上 DSR 是**改動前**的算法。此後閘門 DSR 改為對多數勝者計算（結果有 `dsr_of` 欄位，見 `docs/archive/plan_dsr_target_plateau_winner_2026-10.md`）。已用本機快取重跑 `scripts/research/run_rebalance_comparison.py`（同一組設定，offset 0）：各 fold 分數、平均與 PBO 0.33 完全重現；`dsr_of` 是多數勝者**季頻**（打平時取先出現者），確切的 DSR 是 **0.9475**（舊算法對雙月頻是 0.968），略低於 0.95，所以 `evaluate_decision()` 現在也回 `accept = False`（原因行顯示成「DSR 0.95 < 0.95」，是 `.2f` 四捨五入的顯示問題，實際值 0.9475）。**規則判定不受影響**：採用規則要求 X 同時是 point_best 與多數勝者，這個比賽兩者不同（雙月頻 vs 季頻），第①／③條不成立，仍是維持月頻；只是現在連第④條（閘門）也不過，不再是「只靠第③條擋下」的邊緣結果。0.9475 離 0.95 很近，仍屬 4 個 fold 的粗糙估計，不要過度解讀。
 - 雙月頻的優勢集中在單一 fold：fold 1 月頻只有 +24.6、雙月頻 +62.5。雙月頻對月頻的平均差約 10.1 個百分點，fold 1 一個就貢獻約 9.5（+37.9 / 4）；拿掉 fold 1，雙月頻平均 88.2 對月頻 87.4（幾乎一樣）。
 - 季頻不是這個形態：拿掉 fold 1 仍領先（92.9 對 87.4），fold 0、fold 3 各領先 9.7、19.4，但 fold 2 落後 12.8，且 fold 1 同樣有 +17.9。季頻領先在 4 個 fold 中有 3 個，變動很大。
 
@@ -67,8 +67,8 @@
 ## 重現
 
 ```
-python scripts/run_rebalance_comparison.py            # 主要跑
-python scripts/run_rebalance_comparison.py --offset 1 # 診斷
-python scripts/run_rebalance_comparison.py --offset 2
+python scripts/research/run_rebalance_comparison.py            # 主要跑
+python scripts/research/run_rebalance_comparison.py --offset 1 # 診斷
+python scripts/research/run_rebalance_comparison.py --offset 2
 ```
 需要 `cache/factor_run/`（gitignored，要在有這份快取的 checkout 跑）。可用 `--weights '{"revenue":..., ...}'` 換成雲端實際權重。

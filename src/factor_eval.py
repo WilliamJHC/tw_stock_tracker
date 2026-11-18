@@ -154,7 +154,7 @@ def evaluate_factors_by_regime(universe_data, raw_regime_series, dates=None, hor
     "consolidation": {...}} -- each "factors" value is exactly
     evaluate_factors()'s own {factor_name: {horizon: ic_stats_dict}} shape,
     computed only over the dates that bucket into that regime, so a caller
-    (scripts/report_regime_factor_ic.py) can print/compare per-regime IC
+    (scripts/research/report_regime_factor_ic.py) can print/compare per-regime IC
     with no separate code path.
 
     "sample_dates" is included because a small bucket (e.g. few

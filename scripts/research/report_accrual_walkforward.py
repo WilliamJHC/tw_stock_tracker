@@ -3,7 +3,7 @@
 that passed pooled rank-IC significance in scripts/report_factor_ic.py
 (h=5 t=-2.92, h=20 t=-3.83, h=60 t=-4.78, all icir magnitude > 0.4 -- see
 docs/factor_ic_candidate_and_momentum_window_report_2026-09.md S2.3). Same
-motivation/method as scripts/report_value_walkforward.py: a pooled IC can't
+motivation/method as scripts/research/report_value_walkforward.py: a pooled IC can't
 rule out a lucky sub-period, so this reruns it as an honest OOS test across
 purged, non-overlapping time folds through src/optimize.py's existing
 DSR/PBO overfitting guards.
@@ -22,14 +22,14 @@ reason report_value_walkforward.py gives (accrual_ratio is a date-keyed
 lookup via _as_of(), not a bars/idx-only extra_factor).
 
 Usage:
-    python scripts/report_accrual_walkforward.py [--horizon 60] [--folds 4]
+    python scripts/research/report_accrual_walkforward.py [--horizon 60] [--folds 4]
 """
 import argparse
 import os
 import statistics
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "src"))
 
 import factor_eval as fe  # noqa: E402
 import finlab_factors as ff  # noqa: E402
@@ -37,7 +37,7 @@ import metrics as m  # noqa: E402
 import optimize as opt  # noqa: E402
 import portfolio_backtest as pb  # noqa: E402
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from report_factor_ic import load_cached_universe  # noqa: E402
 
 # (name, {"revenue","roe","momentum","accrual"} weights summing to 1.0) --

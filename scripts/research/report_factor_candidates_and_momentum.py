@@ -13,14 +13,14 @@ Evaluation only. Anything worth adopting still has to go through ADR 0003's revi
 (run_strategy_search.py -> DSR/PBO/plateau -> manual apply).
 
 Usage:
-    python scripts/report_factor_candidates_and_momentum.py [--since 2021-12-01] [--horizons 20,60]
+    python scripts/research/report_factor_candidates_and_momentum.py [--since 2021-12-01] [--horizons 20,60]
 """
 import argparse
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "src"))
 
 import factor_eval as fe  # noqa: E402
 import finlab_factors as ff  # noqa: E402

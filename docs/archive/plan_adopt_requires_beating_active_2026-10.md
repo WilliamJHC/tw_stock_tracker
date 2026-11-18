@@ -42,8 +42,8 @@
    - 反向驗證：把新條件暫時拿掉，「平均 ≤ active → keep」的測試應該失敗。
    - 完整 pytest 全過（目前 556 passed）。
 5. **歷史影響評估**（純計算，不寫 DB、不發 Telegram）：這些比賽都**不是**走排程的 `resolve_ranking_weights_action()`，所以這一步回答的是「若套用同一條規則（勝者平均 > 對照組平均）會怎樣」，不是「歷史上有東西被擋」。各比賽實際走的路徑與已知數字（來源已在文件中，開工時重新核對）：
-   - 週／雙週頻（`scripts/report_rebalance_freq_walkforward.py`，複製的 sweep）：勝者雙週頻 94.41% < 月頻 107.74%，會被新規則擋下（原本 DSR 過）。
-   - 月／雙月／季頻（`scripts/run_rebalance_comparison.py`，自己呼叫 sweep 並有自己的採用規則）：勝者季頻平均約 80.3%，**高於**月頻 71.7%（`docs/rebalance_frequency_comparison_2026-10.md`），新規則不會擋它；它是被 DSR 0.9475 擋下的。
+   - 週／雙週頻（`scripts/research/report_rebalance_freq_walkforward.py`，複製的 sweep）：勝者雙週頻 94.41% < 月頻 107.74%，會被新規則擋下（原本 DSR 過）。
+   - 月／雙月／季頻（`scripts/research/run_rebalance_comparison.py`，自己呼叫 sweep 並有自己的採用規則）：勝者季頻平均約 80.3%，**高於**月頻 71.7%（`docs/rebalance_frequency_comparison_2026-10.md`），新規則不會擋它；它是被 DSR 0.9475 擋下的。
    - PBR 兩組、skip-21（`run_strategy_search.py` 的 `--pbr`／`--skip21`）：skip-21 勝者 mom120_skip21 平均 67.6% < baseline 71.4%，新規則會擋，但本來就被 DSR 0.47 擋下；PBR 另一組勝者 with_pbr_15 的平均低於 baseline（+32.9% vs +35.8%），同理。
    - 結論預期：新規則只會多擋、不會多放，所以不會有任何過去的「不採用」被翻成「採用」。表格不要預設每場都會被新規則擋，要逐場列實際數字。
 6. **文件同步**：

@@ -34,7 +34,7 @@ cache/breakout_layer/ makes a killed run pick back up without re-fetching
 already-done codes.
 
 Usage:
-    python scripts/fetch_breakout_layer_data.py [--days 5500]
+    python scripts/research/fetch_breakout_layer_data.py [--days 5500]
 """
 import argparse
 import collections
@@ -44,16 +44,16 @@ import os
 import sys
 import time
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "src"))
 
 import data_sources as ds  # noqa: E402
 import finlab_factors as ff  # noqa: E402
 import portfolio_backtest as pb  # noqa: E402
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from report_factor_ic import load_cached_universe  # noqa: E402
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CACHE_DIR = os.path.join(BASE_DIR, "cache", "breakout_layer")
 RATE_LIMIT_BUFFER = 550  # same headroom as scripts/run_factor_backtest.py's RateLimiter
 

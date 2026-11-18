@@ -36,7 +36,7 @@ t-stats for reference, but those t-stats are inflated (3x overlap, no
 Newey-West).
 
 Usage (from the project root; needs cache/factor_run/):
-    python scripts/report_high250_followups.py [--phase] [--marginal] [--nomom] [--turnover]
+    python scripts/research/report_high250_followups.py [--phase] [--marginal] [--nomom] [--turnover]
 """
 import argparse
 import datetime as dt
@@ -48,8 +48,8 @@ import sys
 import numpy as np
 from scipy import stats as sps
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "src"))
 
 import finlab_factors as ff  # noqa: E402
 import optimize as opt  # noqa: E402

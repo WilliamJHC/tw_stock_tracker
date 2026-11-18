@@ -1,32 +1,32 @@
 # -*- coding: utf-8 -*-
 """Regime-bucketed rank-IC for the same three momentum formation windows as
-scripts/report_momentum_window_ic.py -- the follow-up docs/
+scripts/research/report_momentum_window_ic.py -- the follow-up docs/
 factor_ic_candidate_and_momentum_window_report_2026-09.md's "下一步" section asks
 for: does 120d-skip-21's h=60 improvement over the current 60d window
 (t=+2.94 pooled) hold up in EACH of bull/bear/consolidation separately, or
 is it one regime's effect dominating a pooled average?
 
 Same TAIEX regime classification and bucketing convention as
-scripts/report_regime_factor_ic.py (market_regime.regime_series(), no
+scripts/research/report_regime_factor_ic.py (market_regime.regime_series(), no
 confirm-days debounce needed here since factor_eval.evaluate_factors_by_
 regime()'s own bucketing already only needs the raw classification, not the
 debounced "effective" series that alerts.py/regime-switch logic uses).
 
 Usage:
-    python scripts/report_momentum_window_regime_ic.py [--horizons 1,5,20,60]
+    python scripts/research/report_momentum_window_regime_ic.py [--horizons 1,5,20,60]
 """
 import argparse
 import bisect
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "src"))
 
 import data_sources as ds  # noqa: E402
 import factor_eval as fe  # noqa: E402
 import market_regime as mr  # noqa: E402
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from report_factor_ic import load_cached_universe, _fmt  # noqa: E402
 from report_momentum_window_ic import WINDOWS, evaluate_momentum_window  # noqa: E402
 

@@ -4,11 +4,11 @@
 
 ## 資料範圍
 
-`cache/factor_run/`（全市場因子快取）的 `bars` 只有收盤價/成交量，沒有 `technical_signal()` 需要的完整 OHLC；`chip_signal()` 需要的逐日法人買賣超原始資料也從沒被快取過（§2.2 只存了聚合後的 `inst_net_5d`）。把範圍限縮到「回測期間（2012-05-02~2026-09-14，全部 173 個月頻 rebalance 日）曾經真的被選進 top-20 的股票」，結果是 **616 檔**（vs 全市場 1821 檔）。`scripts/fetch_breakout_layer_data.py` 補抓這 616 檔的完整 OHLC＋逐日法人資料到 `cache/breakout_layer/`，616 檔全部成功、零失敗。
+`cache/factor_run/`（全市場因子快取）的 `bars` 只有收盤價/成交量，沒有 `technical_signal()` 需要的完整 OHLC；`chip_signal()` 需要的逐日法人買賣超原始資料也從沒被快取過（§2.2 只存了聚合後的 `inst_net_5d`）。把範圍限縮到「回測期間（2012-05-02~2026-09-14，全部 173 個月頻 rebalance 日）曾經真的被選進 top-20 的股票」，結果是 **616 檔**（vs 全市場 1821 檔）。`scripts/research/fetch_breakout_layer_data.py` 補抓這 616 檔的完整 OHLC＋逐日法人資料到 `cache/breakout_layer/`，616 檔全部成功、零失敗。
 
 ## 方法
 
-`scripts/report_breakout_entry_walkforward.py` 新增 `simulate_with_entry_gate()`：只有「真正新進場」的部位（原本沒持有、這次被選進 top-N）會被擋住等確認；已持有、這次續留 top-N 的部位照現況邏輯立即再平衡，不重新閘門。被擋住的候選股票**沒有強制過期**——只要還留在 top-N 就持續每日檢查，直到訊號確認或被下一次 rebalance 踢出候選名單為止（踢出就永遠不買這一輪）。
+`scripts/research/report_breakout_entry_walkforward.py` 新增 `simulate_with_entry_gate()`：只有「真正新進場」的部位（原本沒持有、這次被選進 top-N）會被擋住等確認；已持有、這次續留 top-N 的部位照現況邏輯立即再平衡，不重新閘門。被擋住的候選股票**沒有強制過期**——只要還留在 top-N 就持續每日檢查，直到訊號確認或被下一次 rebalance 踢出候選名單為止（踢出就永遠不買這一輪）。
 
 兩個刻意的簡化，寫在腳本 docstring：
 
@@ -48,7 +48,7 @@ DSR（winner=baseline，n_trials=8, n_obs=4）=0.39（門檻 0.95，差很多，
 上面的「下一步」構想——濾網加個固定最長等待窗、逾期就照現況價格買，而不是無限期等——實作進 `simulate_with_entry_gate()` 的新參數 `max_wait_days`：候選股票進入 `pending` 之後每天照舊檢查 `entry_signal()`，但只要等待的交易日數（從第一次變成候選起算，之後同一輪被續留 top-N 不重置）達到門檻，不管有沒有訊號確認都在下一個交易日照現況價格買進。測了 10／20／40 個交易日三個窗口，不需要重抓資料（`cache/breakout_layer/` 現有資料就夠）。資料沒有新的存取限制。
 
 ```
-python scripts/report_breakout_entry_walkforward.py --folds 4
+python scripts/research/report_breakout_entry_walkforward.py --folds 4
 ```
 
 ```
@@ -71,6 +71,6 @@ DSR（winner=baseline, n_trials=20）=0.43（門檻 0.95，差很多）
 ## 重現方式
 
 ```
-python scripts/fetch_breakout_layer_data.py          # 補資料，616 檔，約 1-2 小時（FinMind 速率限制）
-python scripts/report_breakout_entry_walkforward.py --folds 4
+python scripts/research/fetch_breakout_layer_data.py          # 補資料，616 檔，約 1-2 小時（FinMind 速率限制）
+python scripts/research/report_breakout_entry_walkforward.py --folds 4
 ```

@@ -75,7 +75,7 @@ STRATEGY_PARAMS = {
 
 # Regime-conditional overrides on top of STRATEGY_PARAMS (docs/
 # regime_strategy_research_2026-09.md Phase B, backed by pooled watchlist signal
-# win-rates from scripts/report_regime_factor_ic.py -- NOT the same
+# win-rates from scripts/research/report_regime_factor_ic.py -- NOT the same
 # walk-forward/PBO/DSR rigor RANKING_WEIGHTS gets, see that doc's
 # methodology section for why a lighter bar is appropriate here). Only a
 # regime with real evidence to deviate gets an entry; a regime absent here
