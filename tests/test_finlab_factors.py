@@ -303,7 +303,7 @@ def test_momentum_pct_none_when_insufficient_history():
 def test_momentum_pct_prefers_c_adj_over_raw_c():
     # Raw close jumps +300% (a phantom 1:4-split-shaped move); c_adj holds
     # flat -- momentum_pct() must read c_adj, not the raw split artefact
-    # (docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md
+    # (docs/lighthouse.md
     # Phase 6a).
     bars = _bars([100.0] * 61)
     bars[60]["c"] = 400.0

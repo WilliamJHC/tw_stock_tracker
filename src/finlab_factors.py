@@ -17,7 +17,7 @@ of that range rather than a per-filing lookup.
 >>> momentum_pct() prefers ADJUSTED close, falls back to raw <<<
 adjust.py's downstream rule (docs/archive/backtest_plan.md Phase 1c) says
 momentum must run on split/dividend-adjusted price levels, not raw ones.
-Phase 6a (docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md)
+Phase 6a (docs/lighthouse.md)
 closed this gap for this module's (potentially 2000+ code) universe:
 scripts/run_factor_backtest.py's fetch_universe_data() now does its own
 lightweight per-code Yahoo-ratio adjustment (fetch_yahoo_adj_close() +
@@ -213,7 +213,7 @@ def _margin_trend_series(financials_rows, numerator_key):
 def gross_margin_trend_series(financials_rows):
     """YoY change in gross margin (GrossProfit/Revenue, pct points) -- see
     _margin_trend_series(). Candidate quality factor, Phase 6b
-    (docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md);
+    (docs/lighthouse.md);
     NOT part of RANKING_WEIGHTS/composite_scores() -- evaluate via
     factor_eval.evaluate_candidate_factor() first, see that function's
     docstring on why adoption is never automatic.

@@ -141,7 +141,7 @@ def test_score_history_round_trip(tmp_path):
 
 
 def test_score_history_round_trip_with_components(tmp_path):
-    """docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md
+    """docs/lighthouse.md
     Phase 2b: the 9 unweighted score components round-trip through
     upsert_score_history()/query_score_history(). order_flow_override rides
     along the same way -- it's the +-10 divergence override analyze() adds

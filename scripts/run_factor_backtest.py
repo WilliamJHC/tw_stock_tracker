@@ -22,7 +22,7 @@ counting Phase 6a's Yahoo c_adj pull, a different provider/quota). A
 per-code JSON cache under cache/factor_run/ makes a killed run resumable --
 rerun the same command and already-fetched codes are skipped.
 
-Phase 6a (docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md)
+Phase 6a (docs/lighthouse.md)
 adds one more request per surviving code: a Yahoo Adj Close pull, ratioed
 against this module's own FinMind raw close, to stamp a "c_adj" key onto
 every bar (see augment_bars_with_adj_factor()) -- Yahoo-ratio only, no TWSE
@@ -449,8 +449,7 @@ def fetch_universe_data(codes, days, limiter, market_by_code, twse_by_code):
             continue
 
         # Zero extra requests -- financials_rows was already fetched above
-        # for roe_series() (docs/https-finlab-finance-blog-python-get-tai-
-        # memoized-lighthouse.md Phase 6b / docs/institutional_and_accrual_
+        # for roe_series() (docs/lighthouse.md Phase 6b / docs/institutional_and_accrual_
         # factor_plan.md S2.3 for accrual_quality_series).
         gross_margin_trend = ff.gross_margin_trend_series(financials_rows or [])
         operating_margin_trend = ff.operating_margin_trend_series(financials_rows or [])

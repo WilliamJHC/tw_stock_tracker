@@ -25,7 +25,7 @@ product-judgment default):
     rebalance buy/sell is floored to the nearest whole lot -- real TWSE/TPEx
     fills don't do fractional lots. Leftover cash from the floor just sits
     idle until the next rebalance rather than chasing the last few shares
-    (docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md
+    (docs/lighthouse.md
     Phase 3 item 5 -- this REPLACES the earlier fractional-share
     simplification the module used to have). Set lot_size=0/None to fall
     back to the old exact-fraction sizing (useful for isolating other

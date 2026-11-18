@@ -3,7 +3,7 @@
 walk-forward validation, plateau detection, and Deflated Sharpe Ratio / PBO
 overfitting guards. Pure functions calling into backtest.py's
 replay_scores()/simulate() as the objective -- no I/O of its own. See
-docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md
+docs/lighthouse.md
 Phase 5, whose own framing is "防止自欺的工具，不是找最佳解的工具": every
 function here exists to make it hard to fool yourself with a lucky
 parameter pick, not to squeeze out the highest backtested number.
@@ -222,7 +222,7 @@ def detect_plateau(values, scores, tolerance_frac=0.1):
 
 def resolve_ranking_weights_action(decision, winner, has_previous, adoption_scores):
     """Pure decision logic for scripts/run_ranking_optimize.py's scheduled
-    run (docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md
+    run (docs/lighthouse.md
     Phase 6d, docs/adr/0002-auto-apply-ranking-weights.md). Each scheduled
     cycle runs sweep_ranking_weights_walk_forward() over up to 3 named
     candidates -- "active" (whatever's live right now), "previous" (only
@@ -631,8 +631,7 @@ def sweep_ranking_weights_walk_forward(universe_data, candidates, n_folds=4, pur
                                         candidate_params=None):
     """Purged walk-forward comparison of NAMED finlab_factors.RANKING_WEIGHTS
     candidates -- e.g. the current fixed weights vs Phase 4's rank-IC-
-    derived suggestions at a few horizons (docs/https-finlab-finance-blog-
-    python-get-tai-memoized-lighthouse.md Phase 5, applied to Phase 4's
+    derived suggestions at a few horizons (docs/lighthouse.md Phase 5, applied to Phase 4's
     results). This compares a handful of specific proposals, not a
     coordinate-descent grid search over the 3-dim weight space: Phase 4's
     IC/ICIR significance tests already did the "is there a real signal"

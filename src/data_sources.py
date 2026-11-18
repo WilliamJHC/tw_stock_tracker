@@ -208,8 +208,7 @@ FUGLE_URL = "https://api.fugle.tw/marketdata/v1.0/stock/historical/candles/{symb
 def _fugle_daily(code, start_date):
     """Fugle MarketData v1.0 daily candles -- a FinMind 429/402 (rate-limit/
     quota) long-range fallback, inserted in get_daily()'s chain AFTER
-    FinMind and BEFORE yfinance (docs/https-finlab-finance-blog-python-get-
-    tai-memoized-lighthouse.md Phase 4: "接，但只接一個位置" -- NOT a
+    FinMind and BEFORE yfinance (docs/lighthouse.md Phase 4: "接，但只接一個位置" -- NOT a
     replacement for FinMind, and yfinance must stay below it since it's the
     only free source with a full back-adjusted series, see get_daily()'s
     docstring and that Phase's "不要為了接富果而降級 yfinance" warning).
@@ -964,8 +963,7 @@ def get_financials(code, days=900, cache=True):
     revenue/gross_profit/operating_income (FinMind types Revenue/GrossProfit/
     OperatingIncome, confirmed present on 2330's TaiwanStockFinancialStatements
     response) ride along on the SAME income_rows request that net_income
-    already reads -- zero extra requests (docs/https-finlab-finance-blog-
-    python-get-tai-memoized-lighthouse.md Phase 6b). total_assets (FinMind
+    already reads -- zero extra requests (docs/lighthouse.md Phase 6b). total_assets (FinMind
     type TotalAssets) rides along on the SAME equity_rows/TaiwanStockBalanceSheet
     request that equity already reads -- also zero extra requests. They're
     None for a date where that specific type is missing from the response,

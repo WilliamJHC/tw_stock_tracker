@@ -48,8 +48,7 @@ def test_build_adj_factor_ignores_action_dated_after_last_bar():
     # fetched yet, but is already on TWSE's table) hasn't happened within
     # the observed price history and must not touch any bar, including the
     # last one (discovered via a full-market sample run against code 3022,
-    # see docs/https-finlab-finance-blog-python-get-tai-memoized-
-    # lighthouse.md Phase 4).
+    # see docs/lighthouse.md Phase 4).
     dates = ["2024-01-01", "2024-01-02", "2024-01-03"]
     actions = [{"date": "2024-01-04", "ratio": 0.9}]  # one day past the last bar
     factors = adjust.build_adj_factor(dates, actions)

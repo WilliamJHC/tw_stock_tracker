@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 """Unit tests for metrics.py. _pct_rank() coverage: see finlab_factors.py's
 own _pct_rank() for the sibling implementation this must stay
-interchangeable with (docs/https-finlab-finance-blog-python-get-tai-
-memoized-lighthouse.md Phase 4). fmt_pct()/exit_reason_breakdown()/
+interchangeable with (docs/lighthouse.md Phase 4). fmt_pct()/exit_reason_breakdown()/
 print_exit_reason_table() coverage: these used to be a byte-identical
 private copy in each of scripts/report_backtest.py and
 scripts/run_breakout_backtest.py."""

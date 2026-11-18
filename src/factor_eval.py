@@ -2,8 +2,7 @@
 """Factor evaluation: rank-IC, ICIR, and decay curves for the ranking
 strategy's three factors (momentum/revenue-YoY/ROE), reusing this project's
 existing rank_ic()/ic_stats() (src/metrics.py, built in Phase 0) and
-finlab_factors.py's point-in-time factor plumbing -- see docs/https-finlab-
-finance-blog-python-get-tai-memoized-lighthouse.md Phase 4 ("自建 rank-IC
+finlab_factors.py's point-in-time factor plumbing -- see docs/lighthouse.md Phase 4 ("自建 rank-IC
 因子評估，取代 Qlib"). Pure functions over an already-fetched
 universe_data -- no I/O, no FinMind, no DB access, same split as
 backtest.py/analysis.py/portfolio_backtest.py.
@@ -259,8 +258,7 @@ def suggest_weights(evaluate_result, horizon=20, min_icir=0.0):
     noise would be worse than keeping the current fixed weights, so this
     function refuses to guess rather than return a misleading answer.
 
-    Phase 6d (docs/https-finlab-finance-blog-python-get-tai-memoized-
-    lighthouse.md, docs/adr/0002-auto-apply-ranking-weights.md) DOES apply
+    Phase 6d (docs/lighthouse.md, docs/adr/0002-auto-apply-ranking-weights.md) DOES apply
     this proposal automatically on a schedule -- scripts/run_ranking_optimize.py
     feeds this function's output into src/optimize.py's
     sweep_ranking_weights_walk_forward() + resolve_ranking_weights_action(),

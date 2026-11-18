@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Scheduled RANKING_WEIGHTS re-evaluation + auto-apply/rollback driver
-(docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md
+(docs/lighthouse.md
 Phase 6c/6d, docs/adr/0002-auto-apply-ranking-weights.md). Meant to run
 monthly off .github/workflows/optimize.yml -- no CLI flags needed for that
 path, everything it needs comes from cache/factor_run/*.json (scripts/

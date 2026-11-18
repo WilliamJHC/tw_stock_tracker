@@ -1,7 +1,6 @@
 name: optimize
 
-# Phase 6c/6d (docs/https-finlab-finance-blog-python-get-tai-memoized-
-# lighthouse.md, docs/adr/0002-auto-apply-ranking-weights.md): biweekly
+# Phase 6c/6d (docs/lighthouse.md, docs/adr/0002-auto-apply-ranking-weights.md): biweekly
 # (1st and 15th of each month) re-evaluation of finlab_factors.RANKING_WEIGHTS
 # against a fresh rank-IC-derived candidate, auto-applied/rolled-back by
 # scripts/run_ranking_optimize.py.

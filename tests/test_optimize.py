@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """Unit tests for optimize.py, all on hand-computed/synthetic fixtures --
-no network, no DB. The exact walk-forward numbers docs/https-finlab-
-finance-blog-python-get-tai-memoized-lighthouse.md Phase 5 cites
+no network, no DB. The exact walk-forward numbers docs/lighthouse.md Phase 5 cites
 (exit_composite plateau -60~-30, OOS 294.5% vs 153.1%) were measured BEFORE
 Phase 1's price-adjustment fix changed the underlying watchlist prices (see
 Phase 3's commit message for the same before/after-Phase-1 baseline shift)

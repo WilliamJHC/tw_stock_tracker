@@ -232,7 +232,7 @@ def _replay_scores_old_per_bar_rebuild(bars, inst, margin, shareholding, sbl, wa
 
 
 def test_replay_scores_ctx_built_once_matches_per_bar_rebuild():
-    """docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md
+    """docs/lighthouse.md
     Phase 2a golden master: replay_scores()'s ctx-built-once optimization
     must produce bit-identical tech_score/components to the old per-bar
     rebuild."""

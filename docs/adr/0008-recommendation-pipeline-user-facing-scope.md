@@ -8,7 +8,7 @@
 
 `docs/adr/0002-auto-apply-ranking-weights.md` 於 2026-08-24 定案時，背景段與「考慮過但拒絕的方案」都明確假設 Phase 6 這條多因子選股管線是純內部研究工具：「這條管線目前又是純內部研究管線（見 lighthouse.md Phase 6 範圍界定，`portfolio_backtest.py` 沒有被 `app.py` 引用過）」。
 
-`docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md` 第 321 行「明確不做」表格更直接地拒絕過這個方向：
+`docs/lighthouse.md` 第 321 行「明確不做」表格更直接地拒絕過這個方向：
 
 | 項目 | 理由 | 替代 |
 |---|---|---|
@@ -55,4 +55,4 @@ Phase 0-3 實際新增/修改的檔案（`git diff --stat ca40a3e..a73b63d`）�
 
 本 ADR（Phase 4）：新增 `docs/adr/0008-recommendation-pipeline-user-facing-scope.md`（本檔），記錄上述範圍升級本身；不含程式碼變更。
 
-`docs/adr/0002` 與 `docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md` 兩份文件的背景段/表格描述的「純內部研究管線」現況，從本 ADR 接受之日起不再準確，後續讀者應以本 ADR 為準；兩份文件本身不回頭修改（保留當時決策的歷史脈絡，符合本專案「已知落差不要假裝已解決」的既有作法）。
+`docs/adr/0002` 與 `docs/lighthouse.md` 兩份文件的背景段/表格描述的「純內部研究管線」現況，從本 ADR 接受之日起不再準確，後續讀者應以本 ADR 為準；兩份文件本身不回頭修改（保留當時決策的歷史脈絡，符合本專案「已知落差不要假裝已解決」的既有作法）。

@@ -52,8 +52,7 @@ def test_simulate_ranking_weights_override_changes_selection():
     # revenue/ROE (base=100) but weak momentum. Default RANKING_WEIGHTS
     # (revenue+roe=0.7 outweighs momentum=0.3) picks B; a momentum-only
     # override picks A instead -- proves PORTFOLIO_PARAMS["ranking_weights"]
-    # actually reaches finlab_factors.composite_scores() (docs/https-
-    # finlab-finance-blog-python-get-tai-memoized-lighthouse.md Phase 5,
+    # actually reaches finlab_factors.composite_scores() (docs/lighthouse.md Phase 5,
     # applied to Phase 4's rank-IC-derived weight suggestions).
     universe = {"A": _entry(10, 2.0), "B": _entry(100, 0.01)}
     default_result = pb.simulate(universe, params={"top_n": 1})

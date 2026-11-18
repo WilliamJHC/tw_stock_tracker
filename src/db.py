@@ -174,8 +174,7 @@ def migrate(conn):
     init_db's CREATE TABLE IF NOT EXISTS, but listed here so a single
     migrate() call brings an old DB fully up to date). The 9 score_history
     c_* columns are the unweighted per-dimension components analyze() now
-    returns (docs/https-finlab-finance-blog-python-get-tai-memoized-
-    lighthouse.md Phase 2b) -- letting SCORE_WEIGHTS re-tuning read a dot
+    returns (docs/lighthouse.md Phase 2b) -- letting SCORE_WEIGHTS re-tuning read a dot
     product off stored rows instead of re-running replay_scores().
     order_flow_override is the flat +-10 divergence override analysis.
     analyze() adds ON TOP of that dot product (not proportional to any
@@ -481,7 +480,7 @@ def upsert_optimization_trials(conn, run_id, rows):
     see scripts/run_optimize.py). Persists EVERY trial, winners and losers
     alike, so DSR's n_trials can be recomputed later from
     COUNT(*) instead of trusting a number carried around in memory
-    (docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md
+    (docs/lighthouse.md
     Phase 5: "含真實累計 n_trials，含被丟棄的試驗，讓 DSR 可事後重算")."""
     conn.executemany(
         """

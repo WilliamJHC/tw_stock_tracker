@@ -5,8 +5,7 @@ Pure functions over daily bars / score rows -- no I/O, no FinMind, no DB
 access. run_backtest.py orchestrates data flow between this module and
 db.py. See docs/backtest_plan.md Phase 3/4.
 
->>> What this engine is for (docs/https-finlab-finance-blog-python-get-tai-
-memoized-lighthouse.md Phase 3 item 4) <<<
+>>> What this engine is for (docs/lighthouse.md Phase 3 item 4) <<<
 This single-code, single-position engine is the dashboard's entry/reduce
 ALERT and risk-control layer, not a return-generating strategy -- it is not
 meant to, and (per the Phase 0 evaluation baseline, see below) structurally
@@ -41,8 +40,7 @@ DEFAULT_HORIZONS = (5, 10, 20)
 # Phase 4). fee_pct is a flat round-trip cost: 0.1425% commission x2
 # (buy+sell) + 0.3% securities transaction tax = 0.585%, rounded to 0.6.
 #
-# Phase 3 changes (docs/https-finlab-finance-blog-python-get-tai-memoized-
-# lighthouse.md), each backed by a walk-forward measurement on the Phase 0
+# Phase 3 changes (docs/lighthouse.md), each backed by a walk-forward measurement on the Phase 0
 # baseline, not a guess:
 #   exit_composite -10 -> -40: walk-forward 4/4 folds beat the -10 default
 #     (mean OOS 294.5% vs 153.1%), and -60..-30 is a stable plateau across
@@ -257,8 +255,7 @@ def replay_scores(bars, inst, margin, shareholding, sbl, rs_by_date=None, warmup
       call via ctx=/at=i, instead of being rebuilt from an ever-growing
       prefix on every bar -- those 5 series are causal (only read index <=
       i), so this is bit-identical to the old per-bar rebuild while cutting
-      replay_scores() from O(n^2) to O(n) in n (docs/https-finlab-finance-
-      blog-python-get-tai-memoized-lighthouse.md Phase 2a). Every other
+      replay_scores() from O(n^2) to O(n) in n (docs/lighthouse.md Phase 2a). Every other
       indicator in analyze() still reads off daily_slice's own length, so
       the [:i+1] slice above is still what keeps them lookahead-free.
     - chip rows (inst/margin/shareholding/sbl) are cut off at the PREVIOUS

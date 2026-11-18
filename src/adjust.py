@@ -46,8 +46,7 @@ def build_adj_factor(bar_dates, actions):
     validate_adj_factor()'s docstring.
 
     Actions dated strictly AFTER the last bar_date are ignored -- TWSE
-    publishes ex-dividend dates in advance (docs/https-finlab-finance-blog-
-    python-get-tai-memoized-lighthouse.md Phase 4's full-market sample
+    publishes ex-dividend dates in advance (docs/lighthouse.md Phase 4's full-market sample
     verification), so corporate_actions can already contain a not-yet-
     happened ex-date sitting past the latest fetched bar (e.g. today's
     session hasn't closed/been fetched yet, but TWSE's table already lists

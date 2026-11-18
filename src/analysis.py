@@ -301,7 +301,7 @@ def bollinger_squeeze(closes, period=20, std_mult=2, lookback=120, pct_threshold
     # per call instead of O(n) in the common case. This was found to be the
     # actual dominant O(n^2) cost in backtest.py's replay_scores() -- ~80%
     # of wall-clock, well past ctx/at's build_backtest_ctx() hoist (see
-    # docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md
+    # docs/lighthouse.md
     # Phase 2a).
     earliest_start = period - 1
     start = max(earliest_start, n - lookback - period)
@@ -846,7 +846,7 @@ def analyze(daily, minute=None, tick_days=None, inst=None,
         history, plus the bar index to score `today` as, to skip rebuilding
         ma5/ma20/ma60/vol20/quadrant from the historical prefix on every
         call -- this is the O(n^2) source in backtest.py's replay_scores()
-        (docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md
+        (docs/lighthouse.md
         Phase 2a). ma_series()/quadrant_at() are causal (only read index <=
         i), so ctx built once from full history and indexed at `at` is
         identical to rebuilding it from a prefix truncated to at+1 -- ctx/at

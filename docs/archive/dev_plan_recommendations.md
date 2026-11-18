@@ -18,7 +18,7 @@
 這個決定**推翻了兩份既有文件當下的假設**，必須誠實記錄（呼應本專案「已知落差不要假裝已解決」的一貫作法，見 `optimize.yml` 註解、`docs/adr/0001`/`0002`）：
 
 - `docs/adr/0002-auto-apply-ranking-weights.md`（2026-08-24 定案，同一天）背景段寫「這條管線目前又是純內部研究管線」——本計畫執行完後這句話不再成立。
-- `docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md` 第 321 行「明確不做」表格：「Phase 6 順便幫多因子引擎補選股清單出口」——當時的理由是「範圍會擴大到 UI/報告設計，是規模不同的另一個決定」。本計畫就是那個「未來單獨評估」的時刻，透過 `/grill-me` 走完了一輪決策，不是不假思索地推翻原決定。
+- `docs/lighthouse.md` 第 321 行「明確不做」表格：「Phase 6 順便幫多因子引擎補選股清單出口」——當時的理由是「範圍會擴大到 UI/報告設計，是規模不同的另一個決定」。本計畫就是那個「未來單獨評估」的時刻，透過 `/grill-me` 走完了一輪決策，不是不假思索地推翻原決定。
 
 Phase 4 會補一份新 ADR 記錄這個範圍變化（見下）。
 
@@ -31,11 +31,11 @@ Phase 4 會補一份新 ADR 記錄這個範圍變化（見下）。
 | 「今日決策面板」的資料範圍 | 只顯示追蹤清單裡有 `attention.priority` 的股票，來自 `pipeline.build_watchlist_payloads()` | `static/index.html:536` `renderDecisionPanel()` |
 | 官方選股邏輯是哪一條 | `active_ranking_weights`（Phase 6d 自動套用）透過 `finlab_factors.composite_scores(weights=...)` 生效，**不是** `finlab_strategy.py` 的 finlab 版 `ranking_position()` | `docs/adr/0002` |
 | `finlab_factors.py` 依賴 | 純 stdlib，無 pandas/numpy/finlab 依賴；`finlab_strategy.py` 才拉 finlab（連帶 pandas/numpy），刻意跟其他部分隔離 | `requirements.txt:8-10`、`src/finlab_strategy.py` 檔案 docstring |
-| numpy 政策 | 專案維持 stdlib-only，用兩項架構重構（O(n²)→O(n) + 9 分項欄位化）換到 numpy 帶來的效益，不引入 numpy | `docs/https-...-lighthouse.md:21-24, 133-155` |
+| numpy 政策 | 專案維持 stdlib-only，用兩項架構重構（O(n²)→O(n) + 9 分項欄位化）換到 numpy 帶來的效益，不引入 numpy | `docs/lighthouse.md:21-24, 133-155` |
 | 全市場排名的計算成本 | `composite_scores()` 是 O(存活檔數 × log n) 的排序＋O(1) 查表，全市場 ~2000 檔一天算一次是毫秒級——**真正貴的是資料抓取，不是排名計算** | `src/finlab_factors.py:265-325` 程式碼本身 |
 | 全市場資料快取現況 | `cache/factor_run/*.json`（`report_factor_ic.load_cached_universe()` 讀取）目前**沒有增量更新機制**，只能靠手動全量抓取（~19-22 小時）刷新 | `.github/workflows/optimize.yml` 註解「KNOWN GAP」 |
 | FinMind 免費層限制 | 600 req/hr，不能批次查詢；全市場 2162 檔 stage-1（只抓日線）就要 ~2000 次請求 ≈ 3.3 小時 | `scripts/run_factor_backtest.py:10-19` |
-| GitHub Actions 額度 | `stock_tracker` 是 **private repo**（`lighthouse.md:322` 提及這點是拒絕「每月全量重拋」的理由之一，但該行本身沒寫出具體分鐘數）；2000 分鐘/月是 GitHub 官方公開的免費方案私有 repo 額度，需與 `snapshot.yml`/`optimize.yml` 共用 | `docs/https-...-lighthouse.md:322`（private repo 這點）＋ GitHub 官方文件（額度數字，實作前建議重新核對是否為當前方案） |
+| GitHub Actions 額度 | `stock_tracker` 是 **private repo**（`lighthouse.md:322` 提及這點是拒絕「每月全量重拋」的理由之一，但該行本身沒寫出具體分鐘數）；2000 分鐘/月是 GitHub 官方公開的免費方案私有 repo 額度，需與 `snapshot.yml`/`optimize.yml` 共用 | `docs/lighthouse.md:322`（private repo 這點）＋ GitHub 官方文件（額度數字，實作前建議重新核對是否為當前方案） |
 | `get_daily()` 沒有「只抓新資料」的參數 | 目前固定抓 `days` 天回溯窗，不支援「自某日期起」增量查詢；縮小 `days` 只減少單次請求的資料量，**不減少請求數**（600/hr 的限制是算請求次數，不是資料量） | `src/data_sources.py:313` |
 | `target_price` 欄位**目前不存在於程式碼裡**（fresh-context read-back 抓到的錯誤，已修正） | `docs/adr/0001`（2026-08-21 已接受）設計了 `analyze()` 該回傳 `target_price: {level, basis: "VAH"\|"VAL", as_of} \| None`，但 ADR 本文明講「這次調查/決策記錄本身不含程式碼變更…實作留給後續的 build 階段」——**至今未實作**。`CONTEXT.md`「目標價」詞條用現在式描述這個欄位，容易誤導成「已經存在」；`static/index.html:559-562` 現在仍是舊的前端自算邏輯（`score` 正負選 `vpVah`/`vpVal`）。本計畫 Phase 2 會把 ADR 0001 的實作補上——本來就是這次新增的兩個消費端（推薦卡片／追蹤清單標籤）要用到的東西，不是額外加戲 | 實測 `src/analysis.py:792-1044` `analyze()` 的 `return` 語句確認無此欄位；`docs/adr/0001` 全文 |
 | `build_watchlist_payloads(codes=None)` 不限定追蹤清單 | 接受任意 `codes` 清單，回傳含 `vp`/`score` 的完整 payload（`target_price` 要等 Phase 2 實作 ADR 0001 後才會出現在這份 payload 裡）；RS 排名（跨股比較）在單碼／任意清單呼叫時會被跳過，不影響目標價判斷 | `src/pipeline.py:148-163` |

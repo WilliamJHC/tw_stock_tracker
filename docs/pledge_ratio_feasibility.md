@@ -23,4 +23,4 @@
 
 **現階段不建議投入工程時間**——不是因為因子構想沒有價值，而是免費資料源沒有歷史回溯能力（只能拿到「現在」，沒辦法算過去的 rank-IC，這個專案的評估方法論（`evaluate_candidate_factor()`）需要歷史序列才能跑），要嘛自己從今天開始按月存快照（等於用時間換歷史深度，這條路徑跟 `docs/factor_timeframe_optimization_directions.md` §3.4 對空頭樣本說的「等時間、不是等工程」是同一類限制，但更極端——現在存快照要等好幾年才有像樣的樣本數），要嘛付費訂閱 TEJ/CMoney（需要使用者決定要不要花這筆錢，不是工程判斷能決定的事）。
 
-列為候選池裡的「付費資料源決策」項目，跟 `docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md` 裡「Fugle/finlab 這類新資料源該不該接」的既有討論同一量級——需要使用者對是否付費做決定，本查證不代為決定。
+列為候選池裡的「付費資料源決策」項目，跟 `docs/lighthouse.md` 裡「Fugle/finlab 這類新資料源該不該接」的既有討論同一量級——需要使用者對是否付費做決定，本查證不代為決定。

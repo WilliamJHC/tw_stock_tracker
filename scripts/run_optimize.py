@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 """CLI for src/optimize.py's purged walk-forward parameter sweep, off the
 existing backtest DB (no network, no refetch -- same DB run_backtest.py
-already populated). See docs/https-finlab-finance-blog-python-get-tai-
-memoized-lighthouse.md Phase 5.
+already populated). See docs/lighthouse.md Phase 5.
 
 >>> Scope note <<<
 This only wires up backtest.STRATEGY_PARAMS' single-code knobs

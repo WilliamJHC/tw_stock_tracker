@@ -376,7 +376,7 @@ def _random_daily(n=200, seed=7, p0=80.0):
 
 
 def test_analyze_ctx_at_bit_identical_to_full_rebuild():
-    """docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md
+    """docs/lighthouse.md
     Phase 2a: build_backtest_ctx() built once over full history + at=i must
     give bit-identical analyze() output to the old per-bar rebuild (ctx
     rebuilt fresh from a [:i+1] prefix each time)."""

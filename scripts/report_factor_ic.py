@@ -2,7 +2,7 @@
 """Rank-IC / ICIR / decay-curve report for the ranking strategy's three
 factors (revenue-YoY/ROE/momentum), off scripts/run_factor_backtest.py's
 per-code cache (cache/factor_run/*.json) -- no network, no re-fetch. See
-docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md Phase 4
+docs/lighthouse.md Phase 4
 ("自建 rank-IC 因子評估，取代 Qlib") -- this is the report that verification
 step asks for, backed by src/factor_eval.py's evaluate_factors().
 
