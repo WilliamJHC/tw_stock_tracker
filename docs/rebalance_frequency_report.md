@@ -2,6 +2,8 @@
 
 2026-09-24。回應 `docs/factor_timeframe_optimization_directions.md` §3.3：`portfolio_backtest.py` 的月頻 rebalance 是沿用 FinLab 原文章慣例，這個專案自己從沒驗證過是不是最好的頻率。這份報告用專案既有的 purged walk-forward + DSR/PBO 門檔，對照月頻（現況）／雙週頻／週頻三種 rebalance 頻率。
 
+> **2026-11-18 補註（相關）**：同一問題的另一組對照（月／雙月／季頻，方法不同）見 `docs/rebalance_frequency_comparison_2026-10.md`；兩組結論都維持月頻（見 `docs/research_round_closeout_2026-09.md`）。
+
 ## 串接
 
 `src/portfolio_backtest.py` 的 `_rebalance_dates(calendar)` 原本寫死「每個自然月的第一個交易日」。擴充為 `_rebalance_dates(calendar, freq="monthly")`，新增 `freq="weekly"`（ISO 曆週第一個交易日）與 `freq="biweekly"`（每兩個 ISO 曆週一組，用 `week // 2` 分組，是行事曆的確定性函式，不是滾動固定天數的窗口，才不會因為假日調整而位移）。`simulate()` 讀 `params.get("rebalance_freq", "monthly")`，預設值不變，既有呼叫端行為完全不受影響。`PORTFOLIO_PARAMS` 新增 `"rebalance_freq": "monthly"` 這個 key 供文件化，同樣是預設值、不影響現況。單元測試見 `tests/test_portfolio_backtest.py`（`_rebalance_dates` 的三種 freq 各自的分組行為 + `simulate()` 接受這個新 param 不出錯）。

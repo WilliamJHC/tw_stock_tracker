@@ -2,6 +2,8 @@
 
 2026-09-29，`scripts/report_factor_candidates_and_momentum.py` 用完整快取實跑，再對 PBR 走 ADR 0003 的 `run_strategy_search.py --pbr` walk-forward + DSR/PBO。這是 `docs/factor_timeframe_optimization_directions.md` §2.1（Phase 6b 候選因子）與 §3.1（動能 formation window）兩個「立即」項目的執行結果。**評估報告，不是採用決策**——沒有任何一項在這裡被採用。
 
+> **2026-11-18 補註（重疊）**：同一批實驗的較早版本見 `docs/factor_ic_candidate_and_momentum_window_report.md`（2026-09-22，未含 PBR walk-forward）。
+
 > 修訂紀錄：本文初版用的是 209 檔系統抽樣，結論是「PBR 值得追蹤、可接進 ADR 0003」。完整快取（1821 檔）重跑後 PBR 單因子 IC 變顯著，但進 walk-forward 的組合層檢定**沒過**（§4）。§1-3 已改用完整重跑數字，初版的抽樣數字不再引用。
 
 ## 樣本與限制（先看這段）

@@ -2,6 +2,8 @@
 
 2026-09-22。回應 `docs/factor_timeframe_optimization_directions.md` §2.1、§3.1 的建議，用 `cache/factor_run/`（1821 檔、173 個月頻 rebalance 日，2012-05-02 ~ 2026-09-01）跑出的實測結果。零新資料成本、零 pipeline 改動——`RANKING_WEIGHTS`、`finlab_factors.MOMENTUM_DAYS` 都未變動，本文件只是證據，不是決策。
 
+> **2026-11-18 補註（重疊）**：本報告的 §2.1 候選因子 IC 與 §3.1 動能視窗，同一批實驗在 `docs/factor_candidates_momentum_ic_2026-09.md`（2026-09-29，另加 PBR walk-forward）有後續版本；兩份數字不一致時請以較新的為準。本文保留作初版紀錄。
+
 ## §2.1：三個 Phase 6b 候選因子的 rank-IC
 
 跑法：`python scripts/report_factor_ic.py`（既有腳本，此前從未執行過）。

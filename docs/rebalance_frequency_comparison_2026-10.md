@@ -2,6 +2,8 @@
 
 2026-10-01，`scripts/run_rebalance_comparison.py`。這是**評估報告，不是採用決策**：沒有任何東西被套用，也沒有改現行月頻。起點是 `docs/factor_candidates_momentum_ic_2026-09.md` §3 的觀察——現行三因子綜合分數在 h=60 的 ICIR（+0.31）高於 h=20（+0.14），暗示持有期拉長可能不輸月頻、還能降換手成本。
 
+> **2026-11-18 補註（相關）**：週／雙週頻對照見 `docs/rebalance_frequency_report.md`（2026-09-24，方法不同）；兩組結論都維持月頻。
+
 ## 設計（跑之前就固定，腳本檔頭有同一份文字）
 
 - 3 個候選：月頻（每 1 個月）、雙月頻（每 2 個月）、季頻（每 3 個月）；**權重相同**，只有 `portfolio_backtest` 的 `rebalance_every_months` 不同。不試其他間隔。
