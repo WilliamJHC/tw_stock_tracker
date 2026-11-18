@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Unit tests for the async push-adapter wiring (Phase 3 crypto path).
 
-Replaces scripts/verify_phase3_binance_alert.py, a throwaway harness that proved
+Replaces scripts/verify_phase3_binance_alert.py (since deleted; see git history), a throwaway harness that proved
 this path against live Binance data and real Telegram on 2026-07-21 (log:
 docs/spike_phase3_verify_log.txt, 78 alerts delivered) but was never a test.
 

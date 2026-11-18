@@ -2,7 +2,7 @@
 
 Subscribes to aggTrade + depth for 2-3 pairs for 30 minutes, logs
 connect/disconnect/reconnect events with timestamps and message counts.
-Not part of the shipped codebase -- throwaway spike artifact per dev_plan_intraday.md Phase 0.
+Not part of the shipped codebase -- throwaway spike artifact per docs/archive/dev_plan_intraday.md Phase 0.
 """
 import asyncio
 import datetime

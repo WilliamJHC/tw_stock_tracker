@@ -329,7 +329,7 @@ def fetch_universe_data(codes, days, limiter, market_by_code, twse_by_code):
                 cached = {**cached, "institutional_flow_series": ff.institutional_flow_series(inst_rows or [], bars)}
                 cache_dirty = True
             # accrual_quality_series (S2.3, docs/institutional_and_accrual_
-            # factor_plan.md) is NOT cheap to backfill like per_pbr_series/
+            # factor_plan_2026-09.md) is NOT cheap to backfill like per_pbr_series/
             # institutional_flow_series above -- it needs financials_rows,
             # which the fundamentals-lead-in block below only re-fetches when
             # fundamentals_days is stale, so an already-current cache entry
@@ -450,7 +450,7 @@ def fetch_universe_data(codes, days, limiter, market_by_code, twse_by_code):
 
         # Zero extra requests -- financials_rows was already fetched above
         # for roe_series() (docs/lighthouse.md Phase 6b / docs/institutional_and_accrual_
-        # factor_plan.md S2.3 for accrual_quality_series).
+        # factor_plan_2026-09.md S2.3 for accrual_quality_series).
         gross_margin_trend = ff.gross_margin_trend_series(financials_rows or [])
         operating_margin_trend = ff.operating_margin_trend_series(financials_rows or [])
         accrual_quality = ff.accrual_quality_series(financials_rows or [])

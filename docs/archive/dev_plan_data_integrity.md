@@ -1,6 +1,6 @@
 # 計畫：資料正確性與管線可靠度修復（稽核報告查證後）
 
-> **2026-11-18 補註**：文中的 `verify_factor_run_long_adjfactors.py`、`merge_factor_run_long_history.py`、`reevaluate_skip_revival_candidates.py`、`diagnose_mismatch_codes.py` 已完成任務並從 `scripts/` 刪除；需要時可用 `git show 0afe97f:scripts/<檔名>` 取回。
+> **2026-11-18 補註**：文中的 `verify_factor_run_long_adjfactors.py`、`merge_factor_run_long_history.py`、`reevaluate_skip_revival_candidates.py`、`diagnose_mismatch_codes.py` 已完成任務並從 `scripts/` 刪除；需要時先用 `git log --diff-filter=D --format=%h -1 -- scripts/<檔名>` 找到刪除它的 commit，再用 `git show <該 hash>^:scripts/<檔名>` 取回。
 
 狀態：**2026-09-09 已開工**。以下四項主張已逐一對照目前程式碼與 `cache/factor_run/`、`cache/factor_run_long/` 實際檔案內容核實。目前進度：
 - 優先序 1：**全量作業已跑完並驗證**。2149 檔快取中 428 檔為 skip（下市/無資料），可用 1721 檔裡 c_adj 覆蓋 1709 檔（99.3%），per_pbr_series 覆蓋 1721 檔（100%）。剩 12 檔 c_adj 缺失，經查是 yfinance 對這些代號回傳「possibly delisted / no data」，屬真實資料源缺口（非程式邏輯問題），best-effort 設計下會在下次執行再嘗試。

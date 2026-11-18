@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Pluggable intraday realtime data layer (Phase 1 of dev_plan_intraday.md).
+"""Pluggable intraday realtime data layer (Phase 1 of docs/archive/dev_plan_intraday.md).
 
 Re-exports the common models/interface and the three adapters so callers can
 do `from realtime import MISSource, BinanceSource, KGISource, Quote, Trade,

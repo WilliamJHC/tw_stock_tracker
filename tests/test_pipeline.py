@@ -229,7 +229,7 @@ def test_build_recommendations_marks_untracked_code_and_degrades_on_per_code_fai
     """A code that failed inside build_watchlist_payloads() comes back as
     {"error": ...} (build_watchlist_payloads()'s own per-code try/except
     convention) -- must not crash, just leave quote/target_price as None. A
-    code not in the watchlist must report tracked=False (docs/dev_plan_
+    code not in the watchlist must report tracked=False (docs/archive/dev_plan_
     recommendations.md scope decision 6: recommendations aren't excluded
     from overlapping the watchlist, but an untracked one must say so)."""
     monkeypatch.setattr(db, "DB_PATH", str(tmp_path / "backtest.db"))

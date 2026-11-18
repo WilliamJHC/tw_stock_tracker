@@ -4,6 +4,8 @@
 
 已接受（2026-08-24，`docs/archive/dev_plan_recommendations.md` grill-me 收斂）
 
+> **編號說明（2026-11-18）**：本文原編號 0003，與 `0003-manual-review-for-strategy-logic-search.md` 撞號，改為 0008。舊 commit、issue、memory 或程式註解裡寫的「ADR 0003（推薦管線範圍／不寫交易紀錄／不每日全量重抓）」指的是本文。
+
 ## 背景
 
 `docs/adr/0002-auto-apply-ranking-weights.md` 於 2026-08-24 定案時，背景段與「考慮過但拒絕的方案」都明確假設 Phase 6 這條多因子選股管線是純內部研究工具：「這條管線目前又是純內部研究管線（見 lighthouse.md Phase 6 範圍界定，`portfolio_backtest.py` 沒有被 `app.py` 引用過）」。
