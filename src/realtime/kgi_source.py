@@ -5,7 +5,7 @@ Not implemented this phase: the real integration depends on the SUPER PY
 Python API (superpy.kgieworld.com.tw), which wraps a Windows-only .NET
 component via pythonnet. It requires the user to sign the online API
 consent form and confirm fees with KGI customer service before any code
-here can be exercised (see docs/dev_plan_intraday.md Phase 0 / row "凱基
+here can be exercised (see docs/archive/dev_plan_intraday.md Phase 0 / row "凱基
 KGI SUPER PY" in section 1).
 
 The interface below is shaped to match MISSource/BinanceSource so that once
@@ -18,7 +18,7 @@ from .base import RealtimeSource
 
 _NOT_READY = (
     "KGI SUPER PY adapter 待使用者完成簽約與費用確認後實作，"
-    "見 docs/dev_plan_intraday.md Phase 0"
+    "見 docs/archive/dev_plan_intraday.md Phase 0"
 )
 
 

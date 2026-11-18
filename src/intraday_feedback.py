@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Phase 5.4 of docs/dev_plan_intraday.md: feed monitor.py's persisted intraday
+"""Phase 5.4 of docs/archive/dev_plan_intraday.md: feed monitor.py's persisted intraday
 snapshots (cache/intraday_{code}_{date}.json, written by monitor._persist_snapshot())
 back into analysis.of_from_minutes()'s minute-bar input shape, so pipeline.py's
 build_stock_payload() can prefer same-day, higher-frequency local data over

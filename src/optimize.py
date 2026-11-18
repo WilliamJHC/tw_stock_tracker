@@ -335,7 +335,7 @@ def _pbo_and_dsr(scores_by_key, usable_folds, chosen_key, n_trials):
     point_best (highest MEAN out-of-sample return), which can be a different
     candidate. (Before 2026-10 the ranking-weights sweep passed point_best,
     so its DSR could describe a candidate other than the adopted one; see
-    docs/plan_dsr_target_plateau_winner_2026-10.md.)
+    docs/archive/plan_dsr_target_plateau_winner_2026-10.md.)
 
     scores_by_key: {key: [per-fold score%, ...]}, one entry per usable
     fold; a None score (candidate had no trades that fold) is treated as

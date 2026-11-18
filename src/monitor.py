@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Standing intraday monitor loop. Phase 3 of docs/dev_plan_intraday.md.
+"""Standing intraday monitor loop. Phase 3 of docs/archive/dev_plan_intraday.md.
 
 Wires realtime/ (Phase 1) -> intraday.py (Phase 2) -> alerts.py (Phase 3
 sibling module) into one loop: fetch -> accumulate per-code history ->

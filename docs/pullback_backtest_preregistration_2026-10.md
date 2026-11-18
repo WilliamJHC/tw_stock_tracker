@@ -2,7 +2,7 @@
 
 2026-10-14 起草，**2026-10-19 鎖定**（§8）。鎖定之後本文件的參數與成功標準不改；要改就另開一份登記、n_trials 重算。
 
-對應 `docs/pullback_strategy.md` §6「下一步：怎麼驗證」。同一種格式的姊妹文件：`docs/factor_round_preregistration_2026-10.md`。
+對應 `docs/pullback_strategy.md` §6「下一步：怎麼驗證」。同一種格式的姊妹文件：`docs/archive/factor_round_preregistration_2026-10.md`。
 
 ## 1. 要回答的問題
 

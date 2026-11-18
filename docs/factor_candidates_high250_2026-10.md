@@ -72,7 +72,7 @@ purged anchored walk-forward 4 個 fold（訓練段 2012-05 ~ 2026-01），各 f
 | 平均 | 72.9 | **103.2** | 91.9 |
 
 - 高原勝者與 point_best 都是 `high250`；它 4 個 fold 全部贏過 baseline，3 個 fold 為各候選最佳。PBO 0.17。
-- **閘門 DSR 0.92 < 0.95，未過**（對象是高原勝者 `high250` 自己，見 `docs/plan_dsr_target_plateau_winner_2026-10.md`）→ 沒有待審候選，held-out test 段**沒有被使用**。預先寫死的閘門不事後放寬。
+- **閘門 DSR 0.92 < 0.95，未過**（對象是高原勝者 `high250` 自己，見 `docs/archive/plan_dsr_target_plateau_winner_2026-10.md`）→ 沒有待審候選，held-out test 段**沒有被使用**。預先寫死的閘門不事後放寬。
 - 勝出幅度集中在 fold 1、2（各 +55、+50 個百分點），fold 3 只贏 3.7 個百分點；4 個 fold 的估計很粗。
 - 這個比賽的 baseline（平均 +72.9%）是在「至少有 250 根歷史」的名單上算的（`used_extra_factors()` 對所有候選套同一個過濾），與其他模式的 baseline 不能直接比。
 - 搜尋用的 `ROLLING_MOMENTUM_LOOKBACK_BUFFER_DAYS` 是 120 個日曆日（約 80 根），不夠 250 根。anchored 模式用全期歷史所以沒影響；但若日後有候選通過閘門，`run_strategy_search.py` 對 test 段的重算是從 `buffered_start`（test 起日往前 120 個日曆日）切資料，緩衝約 80 根加上 test 段約 6 個月（約 125 根）合計約 205 根，不到 250，實測確認整個 test 段算不出 high250、持股是空的（2026-04-01 合格檔數 0、成交 0 筆）。**已修（code-review 後）：** `ff.extra_factor_lookback_days()` 讓含 high250 的候選用 400 個日曆日緩衝，同樣情境合格 1,028 檔、成交 177 筆；test 段 winner／baseline 也改成各自只套用自己權重用到的額外因子（不再共用聯集）；`build_high250_candidates()` 在 active 權重已含 high250 時直接報錯。

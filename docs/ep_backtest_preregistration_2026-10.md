@@ -2,7 +2,7 @@
 
 2026-10-21 起草，**2026-10-24 已鎖定**（§8 四項由使用者確認，鎖定 commit 見 §8）。鎖定之後參數與成功標準不改，要改就另開一份登記、n_trials 重算。
 
-對應 `docs/martin_luk_expansion_plan_2026-10-20.md` 的 §5（規格）、§6（關卡）、§7 步驟 1–2。姊妹文件：`docs/pullback_backtest_preregistration_2026-10.md`（回調，已鎖定並已跑完，結果見 `docs/pullback_backtest_result_2026-10.md`）。**本草稿起草與測試時沒有讀取任何真實快取資料**，程式只用合成資料跑過 pytest；EP 的任何數字都還不存在。
+對應 `docs/archive/martin_luk_expansion_plan_2026-10-20.md` 的 §5（規格）、§6（關卡）、§7 步驟 1–2。姊妹文件：`docs/pullback_backtest_preregistration_2026-10.md`（回調，已鎖定並已跑完，結果見 `docs/pullback_backtest_result_2026-10.md`）。**本草稿起草與測試時沒有讀取任何真實快取資料**，程式只用合成資料跑過 pytest；EP 的任何數字都還不存在。
 
 ## 1. 要回答的問題
 

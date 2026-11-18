@@ -12,7 +12,7 @@
 | 動能跳過最近 21 根（60／120 跳 21） | 不採用 | h=60 單因子 t 約 +3（全期），但綜合分數 ICIR 僅 +0.31 → +0.32 ~ +0.34；2021-12 起子樣本不顯著；walk-forward 中 mom120_skip21 對基準 3 勝 1 負但平均仍低於基準（+67.6% 對 +71.4%），閘門 DSR 0.76 < 0.95 是 point_best（基準）的數字，不是 mom120_skip21 自己的 | 單因子與綜合 IC 為雲端實跑；walk-forward 為本機回報（因子文件 §5.2） |
 | 法人買賣超 | 不採用（證據不足，**未做 walk-forward**） | 完整 1821 檔單因子 IC：h=20 為負（全期 t −2.01，2021-12 起不顯著）、h=60 為正（全期 t +3.02，重疊折減後約 1.7，2021-12 起 t +1.29 不顯著），兩個持有期符號相反；沒做增量 IC、相關性與 walk-forward | 本機評估，未在雲端重現（因子文件 §6） |
 
-> **2026-10-04 註**：表中的「閘門 DSR」是**改動前**的算法（對 point_best 計算）。此後權重掃描的閘門 DSR 改為對高原勝者計算（`docs/plan_dsr_target_plateau_winner_2026-10.md`）。用本機快取重跑後，PBR 另一組權重的勝者 with_pbr_15 自己的 DSR 是 0.86、skip-21 的勝者 mom120_skip21 是 0.47，都仍 < 0.95，兩項「不採用」結論不變；.3 權重那次勝者與 point_best 同為基準，DSR 不變。
+> **2026-10-04 註**：表中的「閘門 DSR」是**改動前**的算法（對 point_best 計算）。此後權重掃描的閘門 DSR 改為對高原勝者計算（`docs/archive/plan_dsr_target_plateau_winner_2026-10.md`）。用本機快取重跑後，PBR 另一組權重的勝者 with_pbr_15 自己的 DSR 是 0.86、skip-21 的勝者 mom120_skip21 是 0.47，都仍 < 0.95，兩項「不採用」結論不變；.3 權重那次勝者與 point_best 同為基準，DSR 不變。
 
 ## 這一輪學到的
 
@@ -36,7 +36,7 @@
 3. **PBR 資料過期問題（29 檔超過 30 天）**：因 PBR 不採用，暫不需處理；日後重啟 PBR 才要定義。
 4. **【已完成】文件同步**：本地 `main` 上的 `docs/factor_candidates_momentum_ic_2026-09.md`（888f3e2 版）沒有 §5（後續兩輪 walk-forward）與 §6（法人買賣超），且寫著 skip-21「尚未進 walk-forward」；分支版已補上，合併後以分支版為準。
 
-5. **【已完成：2026-10-09，本地】自動套用／rollback 補上「勝者平均報酬須嚴格高於 active」。** 之前排程只看 DSR／PBO／高原三條，勝者可能過閘門但平均較低仍被換上去。`resolve_ranking_weights_action()` 現在要 `adoption_scores`（無法算分的 fold 當 0%，與 DSR／PBO 一致），`ic_suggested`／`previous` 的平均須 > `active`，否則 `keep`（見 ADR 0002 修訂記錄、`docs/plan_adopt_requires_beating_active_2026-10.md`）。這一輪所有「不採用」結論不變。策略搜尋（人工審核）沒套用，仍可能送來平均低於 baseline 的待審候選。
+5. **【已完成：2026-10-09，本地】自動套用／rollback 補上「勝者平均報酬須嚴格高於 active」。** 之前排程只看 DSR／PBO／高原三條，勝者可能過閘門但平均較低仍被換上去。`resolve_ranking_weights_action()` 現在要 `adoption_scores`（無法算分的 fold 當 0%，與 DSR／PBO 一致），`ic_suggested`／`previous` 的平均須 > `active`，否則 `keep`（見 ADR 0002 修訂記錄、`docs/archive/plan_adopt_requires_beating_active_2026-10.md`）。這一輪所有「不採用」結論不變。策略搜尋（人工審核）沒套用，仍可能送來平均低於 baseline 的待審候選。
 
 ## 尚未開始的方向（沒有被否決，只是這一輪沒做）
 

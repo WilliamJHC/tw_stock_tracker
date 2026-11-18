@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Alert rule engine + Telegram push. Phase 3 of docs/dev_plan_intraday.md.
+"""Alert rule engine + Telegram push. Phase 3 of docs/archive/dev_plan_intraday.md.
 
 evaluate_alerts() is a pure function (dict indicators in, alert dicts out),
 mirroring the "event trigger + priority" pattern in

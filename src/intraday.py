@@ -2,7 +2,7 @@
 """Intraday day-trading indicator engine. Pure functions only: arrays/dataclass
 lists in, JSON-ready dicts out. No network, no file I/O.
 
-Phase 2 of docs/dev_plan_intraday.md section 3.1. Consumes the Quote/Trade/Depth
+Phase 2 of docs/archive/dev_plan_intraday.md section 3.1. Consumes the Quote/Trade/Depth
 dataclasses produced by realtime/ (Phase 1) adapters. Callers are responsible
 for filtering out TW pre-open call-auction data (08:30-09:00, Quote.is_pretrade
 == True) before feeding continuous-session accumulators such as vwap_bands(),

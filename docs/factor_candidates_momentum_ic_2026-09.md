@@ -72,7 +72,7 @@
 
 - with_pbr 只贏 fold 3（差 1.2 個百分點），其餘 3 個 fold 都輸；per-fold argmax 為 baseline 3 次、with_pbr 1 次（plateau 0.75）。
 - PBO 0.33；閘門的 **DSR 0.91 < 0.95，未過**（`decision.accept=False`），不產生待審候選、不發 Telegram。**這個 DSR 不是 with_pbr 的**：`sweep_ranking_weights_walk_forward()` 是對 `point_best`（平均樣本外報酬最高者）算 DSR（`optimize.py` 的 `_pbo_and_dsr(..., point_best_name, ...)`），這次 point_best 是 baseline，所以 0.91 是 baseline 的、扣掉 n_trials 後的顯著性；with_pbr 自己的 DSR 沒有被計算。不採用的依據是：平均報酬（+13.5% 對 +35.8%）與逐 fold 紀錄（只贏 1 個 fold）都不如 baseline，閘門數字只是被擋下的機制。（註：該函式 docstring 寫成「被選中的候選」，與實際傳入 `point_best_name` 不一致，這裡以實際程式為準。）
-- **【2026-10-04 更新】** 上面描述的是**改動前**的算法。權重掃描的閘門 DSR 已改為對高原勝者（`plateau["most_common"]`）計算，結果多一個 `dsr_of` 欄位標明對象（`docs/plan_dsr_target_plateau_winner_2026-10.md`）。這一次勝者與 point_best 同為 baseline，DSR 不受影響。
+- **【2026-10-04 更新】** 上面描述的是**改動前**的算法。權重掃描的閘門 DSR 已改為對高原勝者（`plateau["most_common"]`）計算，結果多一個 `dsr_of` 欄位標明對象（`docs/archive/plan_dsr_target_plateau_winner_2026-10.md`）。這一次勝者與 point_best 同為 baseline，DSR 不受影響。
 - 兩個候選的平均樣本外報酬都低於母體買進持有的 +55.8%。
 - 單因子 IC 顯著卻在組合層變差，原因**沒有驗證**。可能的解釋（純猜測）：價值股在這段期間逆風、top-20 的集中持股放大差異、0.3 的權重動到了原本有效的營收/ROE 訊號。
 - **這個否定結論的檢定力不高**：只有 4 個 fold、train 區間約 4.3 年（樣本外 fold 合計 2022-08 ~ 2026-01，約 3.4 年）、n_trials=8；換權重（例如 0.1-0.15）可能得到不同結果，但每多試一組就要再付 DSR 的試驗次數懲罰，不應用同一批資料調到過為止。

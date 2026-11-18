@@ -5,7 +5,7 @@ Batches every subscribed code into a single request (MIS accepts `|`-joined
 ex_ch values, e.g. `tse_2330.tw|tse_2317.tw`) so N codes cost 1 HTTP call per
 poll, not N. Throttle default is a *conservative Phase 0 placeholder*: MIS
 was never load-tested during live trading hours while this module was built
-(see docs/dev_plan_intraday.md Phase 0), so poll_interval defaults to 10s
+(see docs/archive/dev_plan_intraday.md Phase 0), so poll_interval defaults to 10s
 between batches -- to be recalibrated ("待下一交易日盤中補測校正") once the
 spike in docs/spike_notes.md has real numbers.
 

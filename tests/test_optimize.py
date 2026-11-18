@@ -165,7 +165,7 @@ def test_evaluate_decision_none_plateau_rejects():
 
 # ---------------------------------- resolve_ranking_weights_action (6d) --
 # Since 2026-10 a switch/rollback also needs the winner's mean OOS return to
-# be strictly above "active"'s (docs/plan_adopt_requires_beating_active_2026-10.md).
+# be strictly above "active"'s (docs/archive/plan_adopt_requires_beating_active_2026-10.md).
 
 _ACCEPT = {"accept": True, "reasons": []}
 
@@ -601,7 +601,7 @@ def test_sweep_ranking_weights_walk_forward_shares_ranks_cache_across_candidates
 
 
 # --- DSR target: plateau winner, not point_best -------------------------------
-# docs/plan_dsr_target_plateau_winner_2026-10.md. The accept gate's DSR must
+# docs/archive/plan_dsr_target_plateau_winner_2026-10.md. The accept gate's DSR must
 # describe the candidate the plateau vote picks (the one the scheduled scripts
 # adopt), even when a different candidate has the higher MEAN OOS return.
 
@@ -708,7 +708,7 @@ def test_ranking_sweep_dsr_unchanged_when_winner_is_point_best():
 
 
 def test_ranking_sweep_dsr_is_none_when_winner_has_zero_variance():
-    # Pins current behavior (docs/plan_dsr_target_plateau_winner_2026-10.md
+    # Pins current behavior (docs/archive/plan_dsr_target_plateau_winner_2026-10.md
     # "known boundary"): a flat winner has no Sharpe, so the DSR rule can't
     # fire and evaluate_decision() treats None as "no evidence", not a veto.
     scripted = {"A": [0.0, 0.0, 0.0, 0.0], "B": [-1.0, -2.0, -1.0, -2.0]}
