@@ -1,6 +1,6 @@
 name: update-universe-bars-part1
 
-# Phase 0 (docs/dev_plan_recommendations.md): weekly incremental refresh of
+# Phase 0 (docs/archive/dev_plan_recommendations.md): weekly incremental refresh of
 # cache/factor_run/*.json's daily bars, so scripts/run_ranking_optimize.py
 # (via optimize.yml) and the daily recommendation ranking
 # (scripts/run_daily_recommendations.py, Phase 1) don't keep re-evaluating

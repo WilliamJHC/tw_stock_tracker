@@ -110,7 +110,7 @@ def factor_ic_series(universe_data, dates, factor_name, horizon, raw_by_date=Non
 def evaluate_factors(universe_data, dates=None, horizons=DEFAULT_HORIZONS):
     """{factor_name: {horizon: ic_stats_dict}} for every RANKING_WEIGHTS
     factor x every horizon in `horizons` -- reading one factor across all
-    horizons IS its decay curve (docs/.../lighthouse.md Phase 4). `dates`
+    horizons IS its decay curve (docs/lighthouse.md Phase 4). `dates`
     defaults to this universe's own month-boundary rebalance dates (see
     rebalance_dates())."""
     dates = dates if dates is not None else rebalance_dates(universe_data)

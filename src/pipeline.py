@@ -186,7 +186,7 @@ def build_watchlist_payloads(codes=None):
 
 def build_suggestions(codes=None):
     """Rank-list of today's live decisions with backtest-backed confidence
-    (docs/backtest_plan.md Phase 5): for each code, today's action/priority
+    (docs/archive/backtest_plan.md Phase 5): for each code, today's action/priority
     (from build_watchlist_payloads(), so RS ranking is included) plus this
     code's signal_stats/strategy_runs from the backtest DB, blended into a
     confidence score by backtest.compute_confidence().

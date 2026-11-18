@@ -78,7 +78,7 @@ def purged_walk_forward_splits(n_bars, n_folds=4, purge_bars=PURGE_BARS_DEFAULT,
     start are EXCLUDED from that fold's train range: a trade opened there
     could still be open (up to max_hold_days bars later) once the test
     fold begins, so training on it would leak test-adjacent price action
-    (docs/.../lighthouse.md Phase 5: "訓練/測試邊界必須 purge >=120 根，
+    (docs/lighthouse.md Phase 5: "訓練/測試邊界必須 purge >=120 根，
     否則同一筆交易橫跨兩折 = 洩漏").
 
     Splits n_bars into n_folds+1 equal-ish contiguous blocks: block 0 seeds
@@ -110,7 +110,7 @@ def coordinate_descent(objective, param_grid, init=None, max_rounds=10):
     Each round sweeps one dimension at a time, holding the others at their
     current best, moving to the next dimension only after finishing the
     current one -- O(rounds * sum(len(candidates))) evaluations, not
-    O(prod(len(candidates))) like a full grid (docs/.../lighthouse.md
+    O(prod(len(candidates))) like a full grid (docs/lighthouse.md
     Phase 5: "每輪只動一維，O(k·v) 而非 O(v^k)"). Stops early once a full
     round makes no improvement.
 
@@ -118,7 +118,7 @@ def coordinate_descent(objective, param_grid, init=None, max_rounds=10):
     [{"params": {...}, "score": float|None}, ...] for EVERY trial
     evaluated, winners and losers alike -- DSR's n_trials must be the real
     count including discarded trials, or "少試就是少罰" doesn't hold
-    (docs/.../lighthouse.md Phase 5)."""
+    (docs/lighthouse.md Phase 5)."""
     names = list(param_grid)
     if init is None:
         init = {name: param_grid[name][0] for name in names}
@@ -154,7 +154,7 @@ def coordinate_descent(objective, param_grid, init=None, max_rounds=10):
 def random_restart(objective, param_grid, n_restarts, rng, max_rounds=10):
     """Runs coordinate_descent() from `n_restarts` different random
     starting points and keeps the best -- guards against a single run
-    converging to a local optimum (docs/.../lighthouse.md Phase 5:
+    converging to a local optimum (docs/lighthouse.md Phase 5:
     "random restart 防局部解"). `rng` is a caller-supplied random.Random
     instance so results are reproducible/testable; this module never seeds
     its own randomness.
@@ -188,7 +188,7 @@ def detect_plateau(values, scores, tolerance_frac=0.1):
     "width_frac": width / (max(values) - min(values))}, or None if fewer
     than 2 valid (value, score) pairs.
 
-    docs/.../lighthouse.md Phase 5: "回報高原而非單點" -- the single best
+    docs/lighthouse.md Phase 5: "回報高原而非單點" -- the single best
     value chases noise near the top of a flat region; the plateau's
     CENTER is the more robust pick (see backtest.STRATEGY_PARAMS'
     exit_composite=-40, chosen exactly this way in Phase 3 over the
@@ -298,7 +298,7 @@ def _mean_beats(adoption_scores, challenger, incumbent):
 
 
 def evaluate_decision(plateau, pbo_value, dsr_value, plateau_width_min_frac=PLATEAU_WIDTH_MIN_FRAC):
-    """Applies docs/.../lighthouse.md Phase 5's three accept/reject rules.
+    """Applies docs/lighthouse.md Phase 5's three accept/reject rules.
     Returns {"accept": bool, "reasons": [str, ...]} -- reasons lists every
     rule that fired (rejection can have more than one cause). A rule whose
     input is None (couldn't be computed) does not fire -- absence of

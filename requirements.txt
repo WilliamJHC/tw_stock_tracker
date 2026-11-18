@@ -6,5 +6,5 @@ websockets>=14
 pytest>=8.0
 
 # finlab_strategy.py only -- pulls in pandas/numpy, deliberately isolated
-# from the rest of the app which stays stdlib-only (see docs/optimization_plan.md)
+# from the rest of the app which stays stdlib-only (see docs/archive/optimization_plan.md)
 finlab

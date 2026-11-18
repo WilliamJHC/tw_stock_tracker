@@ -59,7 +59,7 @@ jobs:
       - run: pip install -r requirements-actions.txt
       # src/data/backtest.db 進 .gitignore，只能靠 cache 傳遞：restore-only 讀
       # optimize.yml/daily_recommendations.yml 寫入的 optimize-state- 血統，
-      # 拿到 meta.daily_recommendations（docs/dev_plan_recommendations.md
+      # 拿到 meta.daily_recommendations（docs/archive/dev_plan_recommendations.md
       # Phase 1）與 meta.active_ranking_weights（Phase 6d/ADR 0002）。這個
       # job 從不呼叫 db.set_meta()，所以只 restore（預設 save: 'false'）、不存
       # 回去——避免跟那兩個 job 的寫入互相打架，見

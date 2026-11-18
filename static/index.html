@@ -74,7 +74,7 @@ body.static-mode #backtestStatus, body.static-mode #backtestDisclaimerLines { di
 .action-sell { background: #D5F0E4; color: #1E7A5E; }
 .action-watch { background: #FCEACB; color: #92600A; }
 .action-observe { background: #eaeaea; color: #666666; }
-/* 推薦股票（docs/dev_plan_recommendations.md Phase 3, 取代舊決策面板） */
+/* 推薦股票（docs/archive/dev_plan_recommendations.md Phase 3, 取代舊決策面板） */
 .reco-panel { border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px; margin-bottom: 1.5rem; }
 .reco-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .reco-card { border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 12px 14px; }
@@ -558,7 +558,7 @@ function updateStats() {
     ? `<span style="color:#B03A2E;">${bulls}</span> / <span style="color:#1E7A5E;">${bears}</span>` : '—';
 }
 
-// 推薦股票（docs/dev_plan_recommendations.md Phase 3, 取代舊決策面板）：全市場
+// 推薦股票（docs/archive/dev_plan_recommendations.md Phase 3, 取代舊決策面板）：全市場
 // 選股結果，跟 recoList/recoAsOf 一起由 loadRecommendations()（即時模式）或
 // applyStaticSnapshot()（靜態模式）填入 -- 兩種模式讀的是同一個 pl.build_
 // recommendations() 形狀（見 app.py /api/recommendations、snapshot.py
@@ -937,7 +937,7 @@ function buildDetailRow(code) {
   </td></tr>`;
 }
 
-// docs/backtest_plan.md Phase 6 point 3: strategy summary + signal win-rate
+// docs/archive/backtest_plan.md Phase 6 point 3: strategy summary + signal win-rate
 // table for the expanded row. Entirely absent in static-snapshot mode (the
 // backtest DB isn't part of the snapshot -- see point 1).
 function buildBacktestSection(code) {

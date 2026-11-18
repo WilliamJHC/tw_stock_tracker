@@ -63,7 +63,7 @@ def api_analysis(code: str):
 
 @app.get("/api/suggestions")
 def api_suggestions():
-    """Backtest-backed confidence ranking for the watchlist (docs/backtest_plan.md
+    """Backtest-backed confidence ranking for the watchlist (docs/archive/backtest_plan.md
     Phase 5). Degrades gracefully (confidence=None, last_run_at=None) if
     run_backtest.py hasn't been run yet -- see pl.build_suggestions()."""
     conn = db.connect()

@@ -1,6 +1,6 @@
 name: update-universe-bars-part2
 
-# Phase 0 (docs/dev_plan_recommendations.md): Sunday sibling of
+# Phase 0 (docs/archive/dev_plan_recommendations.md): Sunday sibling of
 # _part1.yml -- see that file's header comment for the full "why split
 # into two" derivation. This half only differs by cron day and --half 2.
 on:

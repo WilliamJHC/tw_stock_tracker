@@ -12,7 +12,7 @@ Source: https://finlab.finance/blog/ai-agent-quant-trading-guide
 Deliberately separate from src/data_sources.py: FinLab is a distinct data
 source and library (whole-market, pandas-based) with its own login, not an
 extension of the FinMind/watchlist-scoped pipeline used by the rest of the
-app -- see docs/optimization_plan.md for why the app otherwise stays
+app -- see docs/archive/optimization_plan.md for why the app otherwise stays
 stdlib-only.
 """
 import os

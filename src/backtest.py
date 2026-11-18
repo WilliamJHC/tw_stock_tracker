@@ -3,14 +3,14 @@
 
 Pure functions over daily bars / score rows -- no I/O, no FinMind, no DB
 access. run_backtest.py orchestrates data flow between this module and
-db.py. See docs/backtest_plan.md Phase 3/4.
+db.py. See docs/archive/backtest_plan.md Phase 3/4.
 
 >>> What this engine is for (docs/lighthouse.md Phase 3 item 4) <<<
 This single-code, single-position engine is the dashboard's entry/reduce
 ALERT and risk-control layer, not a return-generating strategy -- it is not
 meant to, and (per the Phase 0 evaluation baseline, see below) structurally
 does not, beat plain buy & hold. Every parameter combination in
-STRATEGY_PARAMS' space was walk-forward tested (docs/.../lighthouse.md
+STRATEGY_PARAMS' space was walk-forward tested (docs/lighthouse.md
 Phase 0/3); none closes the gap. Phase 0's real-data numbers (23-code
 watchlist, 10y, pre-adjustment prices):
     mean strategy total_return 177.3% vs mean buy&hold 2520.4%, beat 1/23
@@ -18,7 +18,7 @@ watchlist, 10y, pre-adjustment prices):
 After Phase 1's price-adjustment fix and this phase's parameter changes,
 mean total_return moves to the ~300% range (see scripts/report_backtest.py)
 but buy&hold still wins on most codes -- expected and reported honestly, not
-chased by further tuning (docs/.../lighthouse.md explicitly warns against
+chased by further tuning (docs/lighthouse.md explicitly warns against
 optimizing toward beat_buy&hold; see its "明確不做" table). Alpha generation
 is this project's OTHER engine's job: portfolio_backtest.py's multi-factor,
 multi-position ranking strategy (src/finlab_factors.py), meant to be
@@ -36,7 +36,7 @@ DEFAULT_HORIZONS = (5, 10, 20)
 
 # Phase 3/4 strategy knobs -- product judgment calls, not derived. Serialized
 # whole into strategy_runs.params_json so a stored run's numbers stay
-# traceable to the parameters that produced them (see docs/backtest_plan.md
+# traceable to the parameters that produced them (see docs/archive/backtest_plan.md
 # Phase 4). fee_pct is a flat round-trip cost: 0.1425% commission x2
 # (buy+sell) + 0.3% securities transaction tax = 0.585%, rounded to 0.6.
 #
@@ -204,7 +204,7 @@ def _epoch(date_str):
     """ISO date -> epoch seconds. analyze() reads daily["t"] to build a
     date-keyed close lookup for OF divergence -- unused here since replay
     always passes minute=None/tick_days=None (OF can't be reconstructed
-    2 years back, see docs/backtest_plan.md Phase 4), but the field must
+    2 years back, see docs/archive/backtest_plan.md Phase 4), but the field must
     still be a valid timestamp or analyze() would raise on the conversion."""
     return int(dt.datetime.strptime(date_str, "%Y-%m-%d").timestamp())
 
@@ -215,7 +215,7 @@ def compute_rs_by_date(bars_by_code):
     rank). Point-in-time safe: date D's ranking only uses each code's close
     up to and including D -- available after D's close, same as the live
     build_watchlist_payloads() path, so it's safe to act on at D+1's open
-    (protection #4 in docs/backtest_plan.md Phase 4).
+    (protection #4 in docs/archive/backtest_plan.md Phase 4).
 
     bars_by_code: {code: [{date,c,...}, ...]} sorted ascending by date.
     Returns {code: {date: rs_info}}, i.e. per-code slices ready to pass as
@@ -244,7 +244,7 @@ def compute_rs_by_date(bars_by_code):
 
 def replay_scores(bars, inst, margin, shareholding, sbl, rs_by_date=None, warmup=120):
     """Recompute tech/chip/composite scores bar-by-bar over history for one
-    code (docs/backtest_plan.md Phase 4). Every anti-lookahead rule lives
+    code (docs/archive/backtest_plan.md Phase 4). Every anti-lookahead rule lives
     here so it can't be bypassed by a caller:
 
     - bar i's daily series is sliced to [:i+1] (protection #1) -- analyze()
@@ -405,7 +405,7 @@ def _resolve_params(explicit_override, regime=None, by_regime=None):
 
 def simulate(score_rows, bars, params=None, bar_index=None, regime_by_date=None, by_regime=None):
     """Long-only, single-position, no-leverage strategy simulation over one
-    code's replayed scores (docs/backtest_plan.md Phase 4). Pure function --
+    code's replayed scores (docs/archive/backtest_plan.md Phase 4). Pure function --
     no I/O.
 
     Entry: `action == "準備進場"` while flat AND params["allow_entry"] is
@@ -568,7 +568,7 @@ def simulate(score_rows, bars, params=None, bar_index=None, regime_by_date=None,
 
 def compute_confidence(signals, signal_stats, horizon=CONFIDENCE_HORIZON, min_samples=MIN_SAMPLES):
     """Sample-weighted confidence that today's triggered signals are backed
-    by real historical edge (docs/backtest_plan.md Phase 5).
+    by real historical edge (docs/archive/backtest_plan.md Phase 5).
 
     signals: today's result["signals"] list ({..., "bt": str|None}). VP/OF
         signals have bt=None (no backtest evidence exists for them -- see

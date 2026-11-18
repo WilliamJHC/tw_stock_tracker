@@ -5,7 +5,7 @@ or a project-local .env file.
 Both data_sources.py (FINMIND_TOKEN) and alerts.py (TELEGRAM_*) used to
 carry their own near-identical copy of this loader; they now share
 load_env_value() here. No python-dotenv dependency -- a hand-rolled parser
-keeps the project's zero-extra-dependency policy (see docs/optimization_plan.md).
+keeps the project's zero-extra-dependency policy (see docs/archive/optimization_plan.md).
 """
 import os
 

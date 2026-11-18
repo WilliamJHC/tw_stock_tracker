@@ -1,6 +1,6 @@
 name: daily-recommendations
 
-# Phase 1 (docs/dev_plan_recommendations.md): daily top-5 all-market
+# Phase 1 (docs/archive/dev_plan_recommendations.md): daily top-5 all-market
 # recommendation ranking, recomputed from whatever cache/factor_run/*.json
 # currently holds (kept <=1-2 weeks fresh by update_universe_bars_part1/2.yml,
 # Phase 0) and meta.active_ranking_weights (kept current by optimize.yml,

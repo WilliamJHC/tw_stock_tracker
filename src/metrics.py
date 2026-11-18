@@ -6,7 +6,7 @@ backtest.simulate() and portfolio_backtest._compute_metrics(), and adds
 the metrics neither of those needed yet: Sharpe/Sortino, exposure
 (time-in-market), turnover, rank-IC (for Phase 4's factor evaluation),
 and Deflated Sharpe Ratio / PBO (for Phase 5's overfitting guardrails).
-See docs/backtest_plan.md Phase 0.
+See docs/archive/backtest_plan.md Phase 0.
 
 Only math/statistics/itertools -- math.erf gives the normal CDF, Newton's
 method inverts it (no scipy), matching the project's stdlib-only policy.
@@ -191,7 +191,7 @@ def deflated_sharpe_ratio(observed_sharpe, n_trials, n_obs, skew=0.0, kurtosis=3
     Prado 2014's Deflated Sharpe Ratio). Returns a probability in [0, 1]
     that observed_sharpe genuinely beats a skill-less null, after
     accounting for having picked the best of `n_trials` tries -- more
-    trials raises the bar (see docs/backtest_plan.md Phase 5's "少試就是
+    trials raises the bar (see docs/archive/backtest_plan.md Phase 5's "少試就是
     少罰"). None if there's fewer than 1 trial or 2 observations.
 
     trial_sharpe_std: cross-trial std of Sharpe ratios (in the same units

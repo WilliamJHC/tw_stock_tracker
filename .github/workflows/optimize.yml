@@ -7,7 +7,7 @@ name: optimize
 #
 # cache/factor_run/*.json's daily bars are kept fresh (<=1 week stale) by
 # .github/workflows/update_universe_bars_part1.yml/_part2.yml (Phase 0,
-# docs/dev_plan_recommendations.md) -- this job restores that lineage
+# docs/archive/dev_plan_recommendations.md) -- this job restores that lineage
 # read-only below (a separate actions/cache/restore@v4 step, distinct key
 # prefix) rather than re-fetching it itself. Before 2026-08-24 this job
 # bundled cache/factor_run into its OWN "optimize-state-" cache key

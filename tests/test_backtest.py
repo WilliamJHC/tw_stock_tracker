@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Unit tests for backtest.py (Phase 3/4/5 of docs/backtest_plan.md), all on
+"""Unit tests for backtest.py (Phase 3/4/5 of docs/archive/backtest_plan.md), all on
 hand-computed/scripted fixtures -- no network, no DB."""
 import datetime as dt
 import os
@@ -248,7 +248,7 @@ def test_replay_scores_ctx_built_once_matches_per_bar_rebuild():
 
 
 def test_replay_scores_components_weighted_sum_equals_tech_score():
-    """docs/.../lighthouse.md Phase 2b identity test."""
+    """docs/lighthouse.md Phase 2b identity test."""
     bars = _random_bars(seed=21)
     rows = bt.replay_scores(bars, [], [], [], [], warmup=120)
     assert rows

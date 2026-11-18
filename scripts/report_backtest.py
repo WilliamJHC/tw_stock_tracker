@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Phase 0 evaluation baseline: per-code strategy-vs-buy&hold report off the
 existing backtest DB (10 years x 23 watchlist codes, no refetch, no
-network). See docs/backtest_plan.md Phase 0 -- this is the "trustworthy
+network). See docs/archive/backtest_plan.md Phase 0 -- this is the "trustworthy
 ruler" every later phase's numbers get compared against, so "vs buy&hold"
 and exposure are the headline columns, not n_trades/win_rate.
 
@@ -10,7 +10,7 @@ Usage:
 
 Without --run-id, uses the most recently computed strategy_runs run
 (max(computed_at)) -- the same run backtest.STRATEGY_PARAMS' defaults
-would have produced, per docs/backtest_plan.md Phase 0's expected values.
+would have produced, per docs/archive/backtest_plan.md Phase 0's expected values.
 """
 import argparse
 import os

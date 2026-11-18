@@ -8,7 +8,7 @@
 
 三個方向，優先序由高到低：
 
-1. **有一個已經寫好但從未評估過的洞先填**：`finlab_factors.py` 裡 `gross_margin_trend_series()`／`operating_margin_trend_series()`／`value_series()`（PBR）三個候選因子，連同 `factor_eval.evaluate_candidate_factor()` 這個現成的評估函式，都是 Phase 6b 就寫好的（見 `docs/.../lighthouse.md:270-283`），但全專案文件（`docs/` 全文搜尋）找不到任何一份報告記錄過它們的實際 rank-IC 結果——跟 `regime_strategy_research_2026-09.md` 有實跑報告的規格完全不對稱。這是零新資料成本、幾小時工作量、應該最先做的事。
+1. **有一個已經寫好但從未評估過的洞先填**：`finlab_factors.py` 裡 `gross_margin_trend_series()`／`operating_margin_trend_series()`／`value_series()`（PBR）三個候選因子，連同 `factor_eval.evaluate_candidate_factor()` 這個現成的評估函式，都是 Phase 6b 就寫好的（見 `docs/lighthouse.md:270-283`），但全專案文件（`docs/` 全文搜尋）找不到任何一份報告記錄過它們的實際 rank-IC 結果——跟 `regime_strategy_research_2026-09.md` 有實跑報告的規格完全不對稱。這是零新資料成本、幾小時工作量、應該最先做的事。
 2. **因子面：籌碼流（法人買賣超）目前只活在個股即時決策面板，從未進過全市場排名引擎**；再加上應計盈餘品質（accrual quality）這個台股少見的品質因子，是兩個資料已在手（或只差幾個既有 dataset 的欄位）、值得走一次完整 `evaluate_candidate_factor → walk-forward → DSR/PBO` 流程的新候選。
 3. **時間架構面：真正該做的不是「新增一個時間週期」，是重新檢視動能因子本身的 formation window**——`regime_strategy_research_2026-09.md` 發現 momentum 在三種盤勢的 ICIR 都是負的，而 `MOMENTUM_DAYS=60` 這個視窗涵蓋了最近一個月（學界普遍認為這段最容易被短期反轉污染）。這極可能是根因，值得用專案自己現成的 `evaluate_factors()` 對比不同視窗，而不是急著丟掉動能因子或引入新的時間框架。另外，月頻選股（`portfolio_backtest.py`）與日頻個股評分（`analysis.py`）、盤中監控（`monitor.py`）三層時間架構目前彼此獨立、互不餵資料，這裡有一個具體、低風險的整合實驗可做。
 
@@ -34,7 +34,7 @@
 
 `gross_margin_trend_series()`（毛利率年增趨勢）、`operating_margin_trend_series()`（營益率年增趨勢）都吃 `get_financials()` 已經在抓的欄位（`revenue`/`gross_profit`/`operating_income`，零額外 request）；`value_series()`（PBR，取負號後方向一致）吃 `get_per_pbr()`。三者都已經是 `factor_eval.evaluate_candidate_factor()` 的設計目標（該函式的 docstring 明確點名這三個）。
 
-**建議動作**：寫一個對照 `scripts/research/report_regime_factor_ic.py` 規格的小腳本（或擴充既有的 `scripts/report_factor_ic.py`，若存在），對這三個候選跑 `evaluate_candidate_factor(universe_data, series_key, value_key)`，horizon 1/5/20/60 都跑，產出跟 `regime_strategy_research_2026-09.md` 同等級的報告。IC 的 t-stat 沒過顯著性門檻的直接排除，跟現有三因子受到的把關標準一致（`docs/.../lighthouse.md:214`「這條規則跟 Phase 4 對既有三因子做的把關一致，不因為是『新』因子就放寬」）。
+**建議動作**：寫一個對照 `scripts/research/report_regime_factor_ic.py` 規格的小腳本（或擴充既有的 `scripts/report_factor_ic.py`，若存在），對這三個候選跑 `evaluate_candidate_factor(universe_data, series_key, value_key)`，horizon 1/5/20/60 都跑，產出跟 `regime_strategy_research_2026-09.md` 同等級的報告。IC 的 t-stat 沒過顯著性門檻的直接排除，跟現有三因子受到的把關標準一致（`docs/lighthouse.md:214`「這條規則跟 Phase 4 對既有三因子做的把關一致，不因為是『新』因子就放寬」）。
 
 品質因子（毛利率/營益率趨勢）在學理上跟現有的 ROE 同屬「獲利品質」象限但角度不同（ROE 是水準值，margin trend 是變化率），過去 IC 研究對「邊際改善」類因子的解釋力常常不輸「水準值」因子，值得驗證是否與 ROE 有增量訊號而非重複。PBR value 因子則補上目前完全缺席的「價值」象限——`RANKING_WEIGHTS` 三個因子（成長/獲利/動能）裡沒有一個是價值類，在半導體/PCB 這種資本密集、景氣循環股權重高的 watchlist／全市場組成下，價值因子與動能/成長因子的相關性通常較低，若 IC 顯著，加入後對組合的分散化效益可能大於單看 IC 數字本身。
 
@@ -46,7 +46,7 @@
 
 法人買超的資訊含量與現有三因子（營收/ROE/動能）機制不同——法人買賣超反映的是「有更多資訊的參與者當下在做什麼」，跟財報端的基本面因子（落後於財報揭露日）、價格端的動能因子（落後於價格本身）是不同的資訊來源，理論上與現有三因子的相關性較低，是值得測試增量價值的候選。具體做法：仿造 `revenue_yoy_series()`/`roe_series()` 的形狀，寫一個 `institutional_net_persistence_series(institutional_rows)`，用月度視窗算「過去 N 個交易日法人（或僅外資）淨買超金額 / N 日均量」這類已在 `CHIP_THRESHOLDS["inst_net_full"]` 用過的正規化方式，`usable_date` 用資料本身的公告時間（法人買賣超是隔日公布，沒有 `REVENUE_LAG_DAYS` 這種級別的揭露延遲問題，比照 `value_series()` 的「當日可用」處理）。
 
-**資料成本**：零——`get_institutional()` 已經在抓；但要注意全市場規模下每檔多一次 `TaiwanStockInstitutionalInvestorsBuySell` request，會疊加進 Phase 4 已經很吃緊的抓取時數預算（`docs/.../lighthouse.md` 的 ~22 小時表），需要跟 6a/6c 的排程週期一起評估，不是純函式層面零成本。
+**資料成本**：零——`get_institutional()` 已經在抓；但要注意全市場規模下每檔多一次 `TaiwanStockInstitutionalInvestorsBuySell` request，會疊加進 Phase 4 已經很吃緊的抓取時數預算（`docs/lighthouse.md` 的 ~22 小時表），需要跟 6a/6c 的排程週期一起評估，不是純函式層面零成本。
 
 **治理軌道**：全新因子邏輯，走 ADR 0003 人工審核，先 `evaluate_candidate_factor` 拿 IC 證據再進 `run_strategy_search.py`。
 
@@ -60,11 +60,11 @@ Sloan 原始的 balance-sheet 法：`accruals = (ΔCurrentAssets − ΔCash) −
 
 ### 2.4 低優先、先做可行性調查：董監持股與股票質押比率（公司治理風險因子）
 
-台股市場對「董監事股票質押比率」偏高的公司有長期關注——質押比率高代表大股東把股票拿去融資，一旦股價重挫容易觸發追繳／斷頭賣壓，形成自我強化的下跌螺旋，學術與實務文獻（如中山管理評論〈董監事股權質押與公司治理之研究〉）都把這個指標當作治理風險與潛在崩盤風險的預警信號。公開資訊觀測站（`mopsov.twse.com.tw`）有「董監事持股餘額明細資料」可查，但**目前看不到 FinMind 有直接對應的 dataset**（`data_sources.py` 現有的 `get_` 函式清單裡沒有董監持股/設質相關項目）——這點在動工前必須先花 1-2 小時查證 FinMind 的付費/免費層是否涵蓋，若沒有，要嘛放棄、要嘛評估另開一個資料來源（成本與 Fugle/finlab 這類「新資料源該不該接」的既有討論同一量級，見 `docs/.../lighthouse.md` 的「明確不做」表），不建議在資料可行性不明的狀態下排進工程排期。列為低優先，等前面幾項跑出結果、有餘裕再評估。
+台股市場對「董監事股票質押比率」偏高的公司有長期關注——質押比率高代表大股東把股票拿去融資，一旦股價重挫容易觸發追繳／斷頭賣壓，形成自我強化的下跌螺旋，學術與實務文獻（如中山管理評論〈董監事股權質押與公司治理之研究〉）都把這個指標當作治理風險與潛在崩盤風險的預警信號。公開資訊觀測站（`mopsov.twse.com.tw`）有「董監事持股餘額明細資料」可查，但**目前看不到 FinMind 有直接對應的 dataset**（`data_sources.py` 現有的 `get_` 函式清單裡沒有董監持股/設質相關項目）——這點在動工前必須先花 1-2 小時查證 FinMind 的付費/免費層是否涵蓋，若沒有，要嘛放棄、要嘛評估另開一個資料來源（成本與 Fugle/finlab 這類「新資料源該不該接」的既有討論同一量級，見 `docs/lighthouse.md` 的「明確不做」表），不建議在資料可行性不明的狀態下排進工程排期。列為低優先，等前面幾項跑出結果、有餘裕再評估。
 
 ### 2.5 更長期、暫不建議現在做：低波動 / sector-neutral 排名
 
-低波動異常（低波動股票的風險調整後報酬historically優於高波動股票，違背 CAPM 的高風險高報酬假設）與產業中立化排名（避免半導體/電子供應鏈權重股系統性主導 ROE/動能排名）都是成熟的研究方向，但都需要更大的全市場樣本與更細的分層驗證，且與現有「先擴大 universe、再做最佳化」的既定順序（`docs/.../lighthouse.md`「已確認的決策」）不衝突但不急迫。放進候選池，不建議這次投入工程時間。
+低波動異常（低波動股票的風險調整後報酬historically優於高波動股票，違背 CAPM 的高風險高報酬假設）與產業中立化排名（避免半導體/電子供應鏈權重股系統性主導 ROE/動能排名）都是成熟的研究方向，但都需要更大的全市場樣本與更細的分層驗證，且與現有「先擴大 universe、再做最佳化」的既定順序（`docs/lighthouse.md`「已確認的決策」）不衝突但不急迫。放進候選池，不建議這次投入工程時間。
 
 ---
 

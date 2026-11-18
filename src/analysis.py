@@ -738,7 +738,7 @@ def compute_attention(tech_score, chip, result):
 
     Returns {"priority": 0..100, "action": str, "reason": str, "triggers": [str],
     "composite": float}. `composite` is exposed (not just used internally) so
-    callers replaying historical scores (docs/backtest_plan.md Phase 4) can
+    callers replaying historical scores (docs/archive/backtest_plan.md Phase 4) can
     persist it without recomputing the tech/chip blend themselves.
     Weights/thresholds below (0.6/0.4 blend, 40/50/25 action cutoffs, per-trigger
     points) are a product judgment call, not derived — tune here if needed.
@@ -876,7 +876,7 @@ def analyze(daily, minute=None, tick_days=None, inst=None,
     price = closes[last]
     w = SCORE_WEIGHTS
     signals = []
-    # Unweighted per-dimension raw values (docs/.../lighthouse.md Phase 2b):
+    # Unweighted per-dimension raw values (docs/lighthouse.md Phase 2b):
     # score == sum(components[k] * w[k]) + order_flow_override always (see
     # "finalize" below) -- replay_scores() persists components so re-weighting
     # SCORE_WEIGHTS becomes a dot product over stored rows instead of a full
