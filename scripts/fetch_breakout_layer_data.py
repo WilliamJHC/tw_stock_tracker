@@ -4,7 +4,7 @@ fetches the full-OHLC daily bars + raw daily institutional net-buy rows that
 src/breakout_strategy.py's technical_signal()/chip_signal() need, for the
 bounded set of codes that ever appeared in the monthly top-N selection
 across cache/factor_run/'s full rebalance-date history -- NOT the whole
-1821-code universe (see docs/breakout_entry_layer_report.md's "資料範圍"
+1821-code universe (see docs/breakout_entry_layer_report_2026-09.md's "資料範圍"
 section for why the bound exists and how big it turned out to be, ~616
 codes as of 2026-09-24).
 
@@ -17,7 +17,7 @@ backfilled, so coverage can be partial; the chip data below is still absent
 from it either way. technical_signal() needs full OHLC
 (Donchian breakout needs highs/lows, big_candle_signal() needs opens), and
 chip_signal() needs raw per-investor-type daily net buy/sell (inst_window),
-not the aggregated inst_net_5d docs/institutional_and_accrual_factor_plan.md
+not the aggregated inst_net_5d docs/institutional_and_accrual_factor_plan_2026-09.md
 S2.2 already cached. Neither exists anywhere in this repo's cache yet.
 
 Uses cache=False on both data_sources.get_daily()/get_institutional() calls

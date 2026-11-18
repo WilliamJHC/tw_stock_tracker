@@ -322,7 +322,7 @@ def test_get_financials_total_assets_rides_along_cashflow_is_one_extra_request()
     ]) as mock_get:
         result = ds.get_financials("2330")
     # total_assets rides along on the equity request; only operating_cash_flow
-    # (docs/institutional_and_accrual_factor_plan.md S2.3) is a genuinely new
+    # (docs/institutional_and_accrual_factor_plan_2026-09.md S2.3) is a genuinely new
     # 3rd request beyond the original 2 this function used to make.
     assert mock_get.call_count == 3
     assert result == [{

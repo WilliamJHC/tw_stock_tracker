@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Regime-bucketed factor-IC and signal-win-rate report (docs/
-regime_strategy_research.md Phase B) -- the evidence behind the bull/bear/
+regime_strategy_research_2026-09.md Phase B) -- the evidence behind the bull/bear/
 consolidation weight and STRATEGY_PARAMS proposals in that doc.
 
 Two independent halves, printed by one script because they share the same

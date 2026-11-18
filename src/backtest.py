@@ -74,7 +74,7 @@ STRATEGY_PARAMS = {
 }
 
 # Regime-conditional overrides on top of STRATEGY_PARAMS (docs/
-# regime_strategy_research.md Phase B, backed by pooled watchlist signal
+# regime_strategy_research_2026-09.md Phase B, backed by pooled watchlist signal
 # win-rates from scripts/report_regime_factor_ic.py -- NOT the same
 # walk-forward/PBO/DSR rigor RANKING_WEIGHTS gets, see that doc's
 # methodology section for why a lighter bar is appropriate here). Only a
@@ -96,7 +96,7 @@ STRATEGY_PARAMS = {
 # regime-specific re-evaluation of it is future work, not backed by this
 # data).
 # bull/consolidation: the same data showed no clear divergence from the
-# global default worth acting on (docs/regime_strategy_research.md's
+# global default worth acting on (docs/regime_strategy_research_2026-09.md's
 # "訊號勝率分盤勢結果" table) -- deliberately left unlisted here rather than
 # repeating STRATEGY_PARAMS's values, so a future change to STRATEGY_PARAMS
 # doesn't also require updating an unchanged duplicate.
@@ -155,7 +155,7 @@ def signal_win_rates_by_regime(daily, raw_regime_series, horizons=DEFAULT_HORIZO
     of market_regime.py's three market regimes: {"bull": [...], "bear":
     [...], "consolidation": [...]}, each value the same flat list of
     {signal, horizon, n, wins, win_rate, avg_ret} rows, restricted to bars
-    whose calendar date fell in that regime (docs/regime_strategy_research.md
+    whose calendar date fell in that regime (docs/regime_strategy_research_2026-09.md
     Phase B).
 
     raw_regime_series: market_regime.regime_series()'s [(date, regime_or_

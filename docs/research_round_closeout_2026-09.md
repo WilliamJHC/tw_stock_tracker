@@ -19,13 +19,13 @@
 1. **單因子 IC 顯著不等於組合層會賺更多。** PBR 是最清楚的例子：單因子 t +3.88，放進 top-20 加權（權重 .3）卻在 4 個 fold 裡輸 3 個（權重 .15 為輸 2 個，平均仍低於基準）。原因沒有驗證，不要寫成已知結論。
 2. **抽樣結論會被完整樣本翻轉。** 209 檔抽樣時 PBR 看起來「值得追蹤」、120 跳 21 動能「明顯最好」；完整 1821 檔下前者變顯著但組合層失敗，後者與 60 跳 21 沒有差別。以後候選因子的第一步直接用完整快取。
 3. **「現行動能被最近一個月短期反轉污染」這個假說有支持**（mom20 h=20 t −3.06；跳過 21 根後 h=20 符號翻正），但改善幅度太小、近期子樣本消失，不足以支持更換定義。
-4. 現行動能在 h=20 為負、拿掉動能的綜合 IC 不比現行差（h=60 ICIR +0.32 vs +0.31），與 `regime_strategy_research.md` 一致，但這同樣只是 IC 層證據，沒有走 walk-forward，**不構成移除動能的理由**。
+4. 現行動能在 h=20 為負、拿掉動能的綜合 IC 不比現行差（h=60 ICIR +0.32 vs +0.31），與 `regime_strategy_research_2026-09.md` 一致，但這同樣只是 IC 層證據，沒有走 walk-forward，**不構成移除動能的理由**。
 
 ## 這份結論的檢定力限制
 
 - 候選因子（PBR、margin 趨勢）資料只有 2021-10 起，walk-forward 只有 4 個 fold、樣本外合計約 3.4 年；否定結論的檢定力不高。
 - h=60 的報酬視窗與月頻再平衡約 3 倍重疊，IC 的 t 值因此被高估（粗估約 √3 ≈ 1.7 倍，不是 3 倍；例：PBR t +3.88 折減後約 2.2），h=60 的 t 只能當方向參考。
-- 報酬為未含息收盤價報酬、未做產業中立、有生存者偏差（同 `regime_switch_vs_0050.md` 已知限制）。
+- 報酬為未含息收盤價報酬、未做產業中立、有生存者偏差（同 `regime_switch_vs_0050_2026-09.md` 已知限制）。
 - 若要重試 PBR：等歷史變長、或先弄清楚單因子與組合層為何背離，**不要在現有 4 個 fold 上繼續調權重**（每多試一組都要付 DSR 的試驗次數懲罰）。
 
 ## 未結事項
@@ -42,8 +42,8 @@
 
 > **2026-10-09 更正**：下面這份清單寫成時，我不知道另一條研究線（9/22–9/26，原本只存在本地分支 `worktree-serene-puzzling-otter`，同日併入主線）已經做過其中大部分。以下是對照後的實際狀態，全部沒有被採用。
 
-- ~~月頻選股 + `breakout_strategy` 進場濾網（方向清單 §3.2）~~ 已做完，見 `docs/breakout_entry_layer_report.md`：DSR 0.39 遠低於門檻，明確不採用。
-- ~~rebalance 頻率對照（§3.3）~~ 已做兩組，都維持月頻：月／雙月／季頻見 `docs/rebalance_frequency_comparison_2026-10.md`；月／雙週／週頻見 `docs/rebalance_frequency_report.md`（含 2026-10-09 的 DSR 對象補註）。`portfolio_backtest._rebalance_dates()` 現在同時支援兩種維度。
-- ~~應計品質（accrual）因子~~ 已做完，見 `docs/factor_ic_candidate_and_momentum_window_report.md` §2.3：pooled IC 是各候選裡最強的（h=60 t=-4.78），但 walk-forward DSR 0.9477 差一點沒過門檻（該腳本本來就對高原勝者算 DSR，不受 2026-10-04 的閘門變更影響），暫不採用，標記為歷史累積後優先重跑的對象。
-- ~~董監事質押比~~ 可行性已查：FinMind 沒有對應 dataset，證交所只有當月快照，見 `docs/pledge_ratio_feasibility.md`，現階段不投入。
+- ~~月頻選股 + `breakout_strategy` 進場濾網（方向清單 §3.2）~~ 已做完，見 `docs/breakout_entry_layer_report_2026-09.md`：DSR 0.39 遠低於門檻，明確不採用。
+- ~~rebalance 頻率對照（§3.3）~~ 已做兩組，都維持月頻：月／雙月／季頻見 `docs/rebalance_frequency_comparison_2026-10.md`；月／雙週／週頻見 `docs/rebalance_frequency_report_2026-09.md`（含 2026-10-09 的 DSR 對象補註）。`portfolio_backtest._rebalance_dates()` 現在同時支援兩種維度。
+- ~~應計品質（accrual）因子~~ 已做完，見 `docs/factor_ic_candidate_and_momentum_window_report_2026-09.md` §2.3：pooled IC 是各候選裡最強的（h=60 t=-4.78），但 walk-forward DSR 0.9477 差一點沒過門檻（該腳本本來就對高原勝者算 DSR，不受 2026-10-04 的閘門變更影響），暫不採用，標記為歷史累積後優先重跑的對象。
+- ~~董監事質押比~~ 可行性已查：FinMind 沒有對應 dataset，證交所只有當月快照，見 `docs/pledge_ratio_feasibility_2026-09.md`，現階段不投入。
 - 仍未做：低波動因子、sector-neutral 排名（方向清單 §2.5，文件本身建議暫不做）。

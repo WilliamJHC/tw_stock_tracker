@@ -45,7 +45,7 @@ def universe_item_from_cache_entry(data):
         "value_series": data.get("per_pbr_series", []),
         "gross_margin_trend_series": data.get("gross_margin_trend_series", []),
         "operating_margin_trend_series": data.get("operating_margin_trend_series", []),
-        # S2.2/S2.3 candidates (docs/institutional_and_accrual_factor_plan.md)
+        # S2.2/S2.3 candidates (docs/institutional_and_accrual_factor_plan_2026-09.md)
         # -- same absent-on-old-cache-entry tolerance as the Phase 6b keys.
         "institutional_flow_series": data.get("institutional_flow_series", []),
         "accrual_quality_series": data.get("accrual_quality_series", []),

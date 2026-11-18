@@ -50,7 +50,7 @@ stock_tracker 專案的詞彙表。只收「這個詞在這個專案裡精確指
 
 ## 盤勢／市場狀態（market regime）
 
-`src/market_regime.py` 的 `classify_regime()`/`regime_series()` 對**大盤（TAIEX）**算出的三態分類：`"bull"`（多頭）/`"bear"`（空頭）/`"consolidation"`（盤整），依大盤收盤價 vs MA20 vs MA60 排列 + MA20 斜率判斷，細節與門檻值見該模組 docstring、`docs/adr/0004-regime-adaptive-strategy.md`、`docs/regime_strategy_research.md`。
+`src/market_regime.py` 的 `classify_regime()`/`regime_series()` 對**大盤（TAIEX）**算出的三態分類：`"bull"`（多頭）/`"bear"`（空頭）/`"consolidation"`（盤整），依大盤收盤價 vs MA20 vs MA60 排列 + MA20 斜率判斷，細節與門檻值見該模組 docstring、`docs/adr/0004-regime-adaptive-strategy.md`、`docs/regime_strategy_research_2026-09.md`。
 
 **`_Avoid_`：不要跟「均線多頭/空頭排列」搞混——那是 `src/analysis.py`/`src/breakout_strategy.py` 既有的**個股**層級判斷（`ma5 > ma20 > ma60`），跟這裡的「盤勢」是完全不同層級的概念：一支個股可以在大盤「空頭」盤勢裡仍然呈現「均線多頭排列」，兩者不互相蘊含。
 

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Unit tests for benchmark.py, on hand-built synthetic curves (no network,
 no cache) -- see src/benchmark.py's module docstring and
-docs/regime_switch_vs_0050.md for what these functions are for."""
+docs/regime_switch_vs_0050_2026-09.md for what these functions are for."""
 import datetime as dt
 import os
 import sys

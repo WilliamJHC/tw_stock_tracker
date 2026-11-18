@@ -87,7 +87,7 @@ CANDIDATES = {
     "gated (最長等40個交易日)": {"max_wait_days": 40},
 }
 """candidate name -> gate params (None = baseline, no gate at all) --
-2026-09-25 追加 docs/breakout_entry_layer_report.md 提出的下一步構想：無限期
+2026-09-25 追加 docs/breakout_entry_layer_report_2026-09.md 提出的下一步構想：無限期
 等待訊號會讓大量候選永遠不成交（428 筆買入只有 243 筆真的等到確認），改成
 「等到 max_wait_days 個交易日還沒確認就照現況價格買」，用幾個窗口長度測試
 這個機制能不能在「保留一點濾網」和「不要放掉太多選股訊號的效益」之間找到
@@ -135,7 +135,7 @@ def simulate_with_entry_gate(universe_data, breakout_data, params=None, ranks_ca
     (counted from when it first became pending, not reset by later
     rebalances that keep re-selecting it while still waiting) is bought at
     the next trading day's price regardless of whether entry_signal() ever
-    confirmed -- "逾期就照現況買" per docs/breakout_entry_layer_report.md's
+    confirmed -- "逾期就照現況買" per docs/breakout_entry_layer_report_2026-09.md's
     下一步 note."""
     p = dict(pb.PORTFOLIO_PARAMS)
     if params:

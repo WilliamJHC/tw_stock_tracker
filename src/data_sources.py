@@ -413,7 +413,7 @@ def get_index_daily(index_id="TAIEX", days=1825, cache=True):
     longer than get_daily()'s 730-day default because src/market_regime.py's
     regime_series() and the regime-bucketed factor-IC report need enough
     history to see multiple bull/bear/consolidation cycles, see
-    docs/regime_strategy_research.md; verified 2026-09-06 against live
+    docs/regime_strategy_research_2026-09.md; verified 2026-09-06 against live
     FinMind data that 3y (1095 days) landed entirely inside TAIEX's 2023-2026
     bull run and missed 2022's bear market almost completely -- 5y is what
     scripts/run_factor_backtest.py's own per-code cache already carries
@@ -974,7 +974,7 @@ def get_financials(code, days=900, cache=True):
 
     operating_cash_flow (FinMind type NetCashInflowFromOperatingActivities,
     dataset TaiwanStockCashFlowsStatement) is ONE extra request per call --
-    added for docs/institutional_and_accrual_factor_plan.md §2.3's accrual
+    added for docs/institutional_and_accrual_factor_plan_2026-09.md §2.3's accrual
     quality candidate factor. Confirmed via a live 2330 check that this
     dataset's `date` values line up exactly with income_rows/equity_rows'
     quarter-end dates (all three use the same quarter-end date to represent

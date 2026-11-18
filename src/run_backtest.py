@@ -210,7 +210,7 @@ def run_replay_and_simulate(conn, codes, run_id=None):
     Phase 1), so this only happens once the full pipeline has actually run,
     not after the raw data import in Phase 2.
 
-    Each code's simulate() call is regime-aware (docs/regime_strategy_research.md,
+    Each code's simulate() call is regime-aware (docs/regime_strategy_research_2026-09.md,
     src/backtest.py's STRATEGY_PARAMS_BY_REGIME) via one shared TAIEX regime
     lookup fetched once for the whole run -- see _taiex_regime_by_date()."""
     run_id = run_id or dt.datetime.now().strftime("%Y%m%d_%H%M%S")

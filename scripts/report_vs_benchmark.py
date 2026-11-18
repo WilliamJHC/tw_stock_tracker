@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Does a fixed, event-driven "hold the multi-factor strategy, switch to
 the benchmark on a pre-determined market-regime signal" rule actually beat
-holding the benchmark outright -- see docs/regime_switch_vs_0050.md and
+holding the benchmark outright -- see docs/regime_switch_vs_0050_2026-09.md and
 plans/0050-all-time-optimized-wolf.md (/grill-me, 2026-09-07) for the full
 design (that design used 0050 specifically; --benchmark-symbol below lets
 this same report run against any other yfinance-listed TW ticker, e.g. 0051,

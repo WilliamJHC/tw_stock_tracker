@@ -2,7 +2,7 @@
 """Formal purged walk-forward test for the accrual_quality candidate factor
 that passed pooled rank-IC significance in scripts/report_factor_ic.py
 (h=5 t=-2.92, h=20 t=-3.83, h=60 t=-4.78, all icir magnitude > 0.4 -- see
-docs/factor_ic_candidate_and_momentum_window_report.md S2.3). Same
+docs/factor_ic_candidate_and_momentum_window_report_2026-09.md S2.3). Same
 motivation/method as scripts/report_value_walkforward.py: a pooled IC can't
 rule out a lucky sub-period, so this reruns it as an honest OOS test across
 purged, non-overlapping time folds through src/optimize.py's existing

@@ -2,7 +2,7 @@
 """Formal purged walk-forward test for the value/pbr candidate factor that
 passed pooled rank-IC significance in scripts/report_factor_ic.py (h=60,
 t=+3.88, icir=+0.518, n=... -- see docs/
-factor_ic_candidate_and_momentum_window_report.md S2.1). Per that report's
+factor_ic_candidate_and_momentum_window_report_2026-09.md S2.1). Per that report's
 "下一步" list and docs/factor_timeframe_optimization_directions.md S4's ADR
 0003 governance note ("evaluate_factors() report first, formal candidate
 review only if the report justifies it"): a single pooled IC number can't

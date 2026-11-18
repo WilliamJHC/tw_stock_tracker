@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Human-reviewed candidate step for regime-conditional RANKING_WEIGHTS
-(docs/regime_strategy_research.md, docs/adr/0004-regime-adaptive-strategy.md)
+(docs/regime_strategy_research_2026-09.md, docs/adr/0004-regime-adaptive-strategy.md)
 -- same manual-review posture as scripts/run_strategy_search.py's
 docs/adr/0003-manual-review-for-strategy-logic-search.md, deliberately NOT
 docs/adr/0002-auto-apply-ranking-weights.md's auto-apply: this is a brand-new,
@@ -15,7 +15,7 @@ scripts/apply_regime_weights_candidate.py.
 
 A regime whose bucket has fewer than --min-sample-dates rebalance dates is
 skipped entirely rather than proposing weights derived from too few points
-to mean anything -- docs/regime_strategy_research.md's Phase B found bear's
+to mean anything -- docs/regime_strategy_research_2026-09.md's Phase B found bear's
 h=20 bucket had only 2-3 rebalance dates in the current cache, nowhere near
 enough to trust. This gate lives in code, not just in that doc's prose, so a
 future run with more accumulated history (particularly more bear-market
@@ -101,7 +101,7 @@ def main():
     for regime, reason in candidate["skipped"].items():
         print(f"[skip] {regime}: {reason}")
     if not candidate["weights_by_regime"]:
-        print("\n沒有任何盤勢通過樣本數門檻，沒有候選可提案（見 docs/regime_strategy_research.md）")
+        print("\n沒有任何盤勢通過樣本數門檻，沒有候選可提案（見 docs/regime_strategy_research_2026-09.md）")
         return
 
     run_id = dt.datetime.now().strftime("%Y%m%d_%H%M%S")

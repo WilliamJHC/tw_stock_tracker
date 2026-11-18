@@ -22,7 +22,7 @@ commit 紀錄：`da1a6df`（優先序 4）→ `cb21e54`（優先序 2 程式修�
 
 ## 優先序 1：c_adj 靜默降級（資料正確性最上游，其他分析都建立在這之上）
 
-**現況**：`src/finlab_factors.py:273-277` 的 `_close()` 邏輯是「`c_adj` 有就用、沒有就退回原始 `c`」，不記錄警告、不拋錯。抽驗 `cache/factor_run/2330.json`、`2317.json`、`5315.json` 三檔，bars 的 key 都只有 `date`/`c`/`v`，0 筆有 `c_adj`。`docs/regime_switch_vs_0050.md:133,143` 專案自己也記錄過同一個數字（全庫 2148 檔皆無 `c_adj`）。動能因子權重 0.3（`src/finlab_factors.py:44`）確認屬實，除權息日會產生假跌幅，汙染 rank-IC 評估、`portfolio_backtest`、以及 `regime_switch_vs_0050.md` 報告的全部數字。
+**現況**：`src/finlab_factors.py:273-277` 的 `_close()` 邏輯是「`c_adj` 有就用、沒有就退回原始 `c`」，不記錄警告、不拋錯。抽驗 `cache/factor_run/2330.json`、`2317.json`、`5315.json` 三檔，bars 的 key 都只有 `date`/`c`/`v`，0 筆有 `c_adj`。`docs/regime_switch_vs_0050_2026-09.md:133,143` 專案自己也記錄過同一個數字（全庫 2148 檔皆無 `c_adj`）。動能因子權重 0.3（`src/finlab_factors.py:44`）確認屬實，除權息日會產生假跌幅，汙染 rank-IC 評估、`portfolio_backtest`、以及 `regime_switch_vs_0050_2026-09.md` 報告的全部數字。
 
 **查證時的新發現（報告未提）**：
 - `scripts/run_factor_backtest.py` 的 `fetch_universe_data()`（271-280 行）已經內建「快取缺 c_adj 就自動補算並回寫」的邏輯。也就是說架構上不是做不到，是 `cache/factor_run/*.json` 這批檔案自從加了這個補算邏輯後就沒有被重新跑過整批。
@@ -35,9 +35,9 @@ commit 紀錄：`da1a6df`（優先序 4）→ `cb21e54`（優先序 2 程式修�
 
 ---
 
-## 優先序 2：基本面覆蓋起點過晚（直接決定 regime_switch_vs_0050.md 的結論是否定案）
+## 優先序 2：基本面覆蓋起點過晚（直接決定 regime_switch_vs_0050_2026-09.md 的結論是否定案）
 
-**現況**：三檔快取 `revenue_series` 均從 2022-10-10 開始、`roe_series` 均從 2022-08-29 開始（僅 17 季），`bars` 從 2021-08-16（2330/2317）或 2021-09-15（5315，與另兩檔起點不同）開始。因果鏈已確認：`src/finlab_factors.py:429-466` 的 `factor_ranks()` 要求 momentum/yoy/roe 三者同時非 None，`src/portfolio_backtest.py:98-104` 的 `_rebalance_dates()` 抓每月第一個交易日再平衡，兩者疊加後把第一筆交易死死卡在 2022-11-01——不是流動性篩選、也不是動能暖機期（兩者用 2021-08-16 起算最晚 2021 年底就滿足），是 revenue/roe 快取覆蓋率不足造成的。`docs/regime_switch_vs_0050.md:24,137,141` 已自行記錄「0050 全期基準 363.4% 被墊高、對規則不利」，但原文用「懷疑」「原因待查」，未下定論——本次查證確認了因果鏈，不再是待查。
+**現況**：三檔快取 `revenue_series` 均從 2022-10-10 開始、`roe_series` 均從 2022-08-29 開始（僅 17 季），`bars` 從 2021-08-16（2330/2317）或 2021-09-15（5315，與另兩檔起點不同）開始。因果鏈已確認：`src/finlab_factors.py:429-466` 的 `factor_ranks()` 要求 momentum/yoy/roe 三者同時非 None，`src/portfolio_backtest.py:98-104` 的 `_rebalance_dates()` 抓每月第一個交易日再平衡，兩者疊加後把第一筆交易死死卡在 2022-11-01——不是流動性篩選、也不是動能暖機期（兩者用 2021-08-16 起算最晚 2021 年底就滿足），是 revenue/roe 快取覆蓋率不足造成的。`docs/regime_switch_vs_0050_2026-09.md:24,137,141` 已自行記錄「0050 全期基準 363.4% 被墊高、對規則不利」，但原文用「懷疑」「原因待查」，未下定論——本次查證確認了因果鏈，不再是待查。
 
 **根因已進一步查明（2026-09-09 補查）**：直接用 `days=1800` 呼叫 `ds.get_monthly_revenue('2330')`/`ds.get_financials('2330')`（`src/data_sources.py:871,914`），原始資料其實從 2021-10-01／2021-12-31 開始，只比 `bars` 晚 2-4 個月，**不是**上游資料源供應不到更早資料。「usable 序列」看起來從 2022-08~10 才開始，是 `src/finlab_factors.py:90-135` 的 `revenue_yoy_series()`（需要往前比對 12 個月）與 `src/finlab_factors.py:140-168` 的 `roe_series()`（TTM 需要 4 季）本身結構性的 lead-in 損耗，不是快取或資料源問題。**已用 `days=2500` 實測驗證**：2330 的原始 revenue/financials 資料可回溯到 2019-11／2019-12，算出的 usable 序列起點也跟著提前到 2020-11~12，早於 bars 現在的起點——證實 FinMind 能供應足夠早的資料，原本「資料源本身可能供應不到」的懸念可以排除。
 
@@ -53,14 +53,14 @@ commit 紀錄：`da1a6df`（優先序 4）→ `cb21e54`（優先序 2 程式修�
 
 **已完成**：優先序 1、2 兩輪全量作業（`python scripts/run_factor_backtest.py --universe all --days 1800`）都已跑完並驗證，見文件開頭狀態列與上方「全量套用」段落。97.3% 的可用代號 `fundamentals_days` 已補到位，剩 46 檔為真實資料不足的殘餘案例。
 
-**已完成（2026-09-10）**：用預設參數重跑 `python scripts/report_vs_benchmark.py`（乾淨快取，`--lot-size 0` 預設值）。**整體結論不變：仍是「沒有任何候選×規則三項門檻同時通過，繼續抱 0050」**，跟 `docs/regime_switch_vs_0050.md` 現有版本記錄的結論一致。但個別門檻的通過情形有變化——原文件記錄全部候選×規則都是「✗✗✗」三項全不過；這次重跑後，`baseline_top10/rule_a`、`baseline_top20/rule_a` 的留出測試期門檻轉為通過（`x x V`），`baseline_top20/rule_b` 的滾動勝率門檻轉為通過（`x V x`）——基本面覆蓋起點提前確實讓部分候選的樣本外表現改善，但沒有任何一組三項同時過關，整體採用建議不受影響。`docs/regime_switch_vs_0050.md` 本身的完整報告（含逐月數字、敏感度分析等）尚未依這次結果重新產生/改寫——是否要整份重新產生是後續任務，這裡先記錄「結論不變、個別門檻有改善」這個查證結果，原始輸出存在 scratchpad `report_vs_benchmark_out.json`。
+**已完成（2026-09-10）**：用預設參數重跑 `python scripts/report_vs_benchmark.py`（乾淨快取，`--lot-size 0` 預設值）。**整體結論不變：仍是「沒有任何候選×規則三項門檻同時通過，繼續抱 0050」**，跟 `docs/regime_switch_vs_0050_2026-09.md` 現有版本記錄的結論一致。但個別門檻的通過情形有變化——原文件記錄全部候選×規則都是「✗✗✗」三項全不過；這次重跑後，`baseline_top10/rule_a`、`baseline_top20/rule_a` 的留出測試期門檻轉為通過（`x x V`），`baseline_top20/rule_b` 的滾動勝率門檻轉為通過（`x V x`）——基本面覆蓋起點提前確實讓部分候選的樣本外表現改善，但沒有任何一組三項同時過關，整體採用建議不受影響。`docs/regime_switch_vs_0050_2026-09.md` 本身的完整報告（含逐月數字、敏感度分析等）尚未依這次結果重新產生/改寫——是否要整份重新產生是後續任務，這裡先記錄「結論不變、個別門檻有改善」這個查證結果，原始輸出存在 scratchpad `report_vs_benchmark_out.json`。
 
 ---
 
 ## 優先序 3：run_strategy_search.py／run_ranking_optimize.py 的整張捨入扭曲——**兩支腳本都受影響，不是只有前者**
 
 **現況**：
-- `scripts/run_strategy_search.py:164-166,220-221` 呼叫 `opt.sweep_ranking_weights_walk_forward()` 與 `pb.simulate()` 時，`params` 只帶 `ranking_weights`/`extra_factors`，未覆寫 `initial_capital`、`lot_size`。`src/portfolio_backtest.py:54-58,193-195` 確認未覆寫的鍵吃預設值：`initial_capital=1_000_000`、`lot_size=1000`。`docs/regime_switch_vs_0050.md:21,105` 已記錄這組設定下多數個股連一張都買不起，數字被整張捨入嚴重扭曲（`lot_size=1000` 下 baseline_top20 全期僅 4.9%，`lot_size=0` 則是 252.2%）。
+- `scripts/run_strategy_search.py:164-166,220-221` 呼叫 `opt.sweep_ranking_weights_walk_forward()` 與 `pb.simulate()` 時，`params` 只帶 `ranking_weights`/`extra_factors`，未覆寫 `initial_capital`、`lot_size`。`src/portfolio_backtest.py:54-58,193-195` 確認未覆寫的鍵吃預設值：`initial_capital=1_000_000`、`lot_size=1000`。`docs/regime_switch_vs_0050_2026-09.md:21,105` 已記錄這組設定下多數個股連一張都買不起，數字被整張捨入嚴重扭曲（`lot_size=1000` 下 baseline_top20 全期僅 4.9%，`lot_size=0` 則是 252.2%）。
 - **原報告主張「`run_ranking_optimize.py` 走 rank-IC、不呼叫 `pb.simulate()`，不受影響」——查證後不成立。** `scripts/run_ranking_optimize.py:195` 一樣呼叫 `opt.sweep_ranking_weights_walk_forward()`，其內部（`src/optimize.py:671`）最終仍是 `pb.simulate(sliced, params=p, ...)`，同樣沒有覆寫 `initial_capital`/`lot_size`。該腳本雖然第一步用 rank-IC（`fe.suggest_weights()`）挑候選權重，但第三步（purged walk-forward 比較）一樣會被整張捨入扭曲。
 
 **便宜驗證已完成，結果確認排序會翻轉（2026-09-09，用目前部分遷移中的快取跑，見下方警示）**：直接呼叫兩支腳本自己的 `build_candidates()` 產生真實候選組合，對 `opt.sweep_ranking_weights_walk_forward()` 帶 `sim_params={"lot_size": ...}` 各跑一次 `lot_size=1000`（現行預設）與 `lot_size=0`：
@@ -138,7 +138,7 @@ commit 紀錄：`da1a6df`（優先序 4）→ `cb21e54`（優先序 2 程式修�
 ## 本次查證的假設與限制
 
 - 最初的四項主張查證階段是唯讀的：讀程式碼、讀 JSON 快取內容、讀既有文件，沒有執行任何腳本、沒有連網、沒有改動任何檔案。使用者「開工」後才開始的優先序 1/2/4 修復與驗證動作有真的跑腳本、連網（FinMind/TWSE/Yahoo）、寫入 `cache/factor_run/*.json`、以及 3 個 git commit，細節見各優先序章節。
-- 抽驗樣本限定 2330、2317、5315 三檔，未逐一核對全庫 2148 檔（但 `docs/regime_switch_vs_0050.md` 裡的既有記錄與抽驗結果一致，交叉印證了全庫層級的說法）。
+- 抽驗樣本限定 2330、2317、5315 三檔，未逐一核對全庫 2148 檔（但 `docs/regime_switch_vs_0050_2026-09.md` 裡的既有記錄與抽驗結果一致，交叉印證了全庫層級的說法）。
 - `cache/factor_run_long/` 的資料新鮮度與可用性：優先序 5 已全量查證完成，2021-08 後的重疊區間抽驗一致（0 筆不符），2012~2021-08 這段已用 `scripts/verify_factor_run_long_adjfactors.py` 全量重算比對，1901/1914 檔乾淨，13 檔已知例外排除在合併之外，細節見優先序 5「執行結果」。
 - 第三優先（盤勢分桶歸因，選股 alpha vs 再平衡成本拆解）與低優先（MIS 輪詢壓測）維持原報告的判斷，本次未展開查證——這兩項本身就是「下一步該做什麼」的研究提案，不是可查證的既存事實主張。
 

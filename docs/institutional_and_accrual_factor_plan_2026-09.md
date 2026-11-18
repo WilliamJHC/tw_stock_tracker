@@ -1,6 +1,6 @@
 # §2.2 法人買賣超 + §2.3 應計盈餘品質因子 — 串接計畫
 
-2026-09-22。回應 `docs/factor_timeframe_optimization_directions.md` §2.2/§2.3，接續 `docs/factor_ic_candidate_and_momentum_window_report.md` 已做的 §2.1/§3.1 零成本實驗。前置的 API 小規模探索已完成（見對話紀錄，用 2330 在 free tier 不帶 token 直接打通），本檔只規劃「怎麼串」，不包含實作——照這個專案的既有規矩，計畫寫完就停，等使用者看過再決定要不要開工、要不要調整順序。
+2026-09-22。回應 `docs/factor_timeframe_optimization_directions.md` §2.2/§2.3，接續 `docs/factor_ic_candidate_and_momentum_window_report_2026-09.md` 已做的 §2.1/§3.1 零成本實驗。前置的 API 小規模探索已完成（見對話紀錄，用 2330 在 free tier 不帶 token 直接打通），本檔只規劃「怎麼串」，不包含實作——照這個專案的既有規矩，計畫寫完就停，等使用者看過再決定要不要開工、要不要調整順序。
 
 ## 現況與探索結論
 
@@ -44,7 +44,7 @@
 | h=20 | -0.010 | -1.07 | -0.141 |
 | h=60 | -0.003 | -0.30 | -0.040 |
 
-**結論：`inst_net_5d` 在所有 horizon 都不顯著**（`|t|` 全部 < 2，比對此專案既有的顯著性門檻），甚至方向偏負（跟 momentum 因子在短天期的負向類似，不是 revenue/roe/value 那種穩定正向訊號）。跟同一輪測試的 value/pbr（h=60 時 t=+3.88, icir=+0.518，見 `docs/factor_ic_candidate_and_momentum_window_report.md` §2.1）對比明顯較弱。
+**結論：`inst_net_5d` 在所有 horizon 都不顯著**（`|t|` 全部 < 2，比對此專案既有的顯著性門檻），甚至方向偏負（跟 momentum 因子在短天期的負向類似，不是 revenue/roe/value 那種穩定正向訊號）。跟同一輪測試的 value/pbr（h=60 時 t=+3.88, icir=+0.518，見 `docs/factor_ic_candidate_and_momentum_window_report_2026-09.md` §2.1）對比明顯較弱。
 
 **判斷：不採用**——`inst_net_5d`（近 5 日三大法人淨買賣超/均量）這個具體定義沒有可用的預測力，不進入候選因子清單，也不需要再走 §2.1 追加那種正式 walk-forward + DSR/PBO 檢驗（第一關 rank-IC 顯著性就沒過，見「共同事項」的兩關流程）。若未來想重新嘗試法人買賣超這個方向，建議先換定義（例如「連續買超天數」「外資持股比例變動」，見上面「因子定義」段落列出的替代方案），而不是重跑同一個定義期待不同結果。
 
@@ -65,7 +65,7 @@
 
 - ~~三個財報 dataset 分開 request~~：實作結果比預期省——`total_assets`（`TaiwanStockBalanceSheet` 的 `TotalAssets` type）搭 `equity_rows` 既有 request 免費拿到，只有 `operating_cash_flow`（`TaiwanStockCashFlowsStatement`）是真正新增的第 3 個 request，`get_financials()` 從 2 個 request 變 3 個（不是原本估的可能要 4 個）。全市場 1821 檔重抓已完成。
 - ~~`TotalAssets` 欄位字串未確認~~：已用 2330 實測確認型別字串是 `TotalAssets`，且與 `NetCashInflowFromOperatingActivities`（`TaiwanStockCashFlowsStatement`）的 `date` 對得上同一個財報期。全市場 983/1821 檔算出非空 `accrual_quality_series`（其餘因缺 `operating_cash_flow`/`total_assets` 被跳過，屬預期內的資料覆蓋率限制，非 bug）。
-- accrual 公式沿用簡化版（分母用當季 `TotalAssets`，非期初期末均值）——結果見 `docs/factor_ic_candidate_and_momentum_window_report.md` §2.3，暫不需要加精度：pooled IC 已經顯著，卡關的是 walk-forward 折數不夠，不是公式精度問題。
+- accrual 公式沿用簡化版（分母用當季 `TotalAssets`，非期初期末均值）——結果見 `docs/factor_ic_candidate_and_momentum_window_report_2026-09.md` §2.3，暫不需要加精度：pooled IC 已經顯著，卡關的是 walk-forward 折數不夠，不是公式精度問題。
 
 ## 共同事項
 
@@ -75,8 +75,8 @@
 ## 建議順序（2026-09-24 更新）
 
 1. ~~§2.2（法人買賣超）：資料形狀已經確認乾淨、複雜度低，建議先做。~~ 已做完，結果不顯著（見上方「結果」），不進候選。
-2. ~~§2.3（應計盈餘品質）~~ 已做完，見 `docs/factor_ic_candidate_and_momentum_window_report.md` §2.3——pooled rank-IC 是四個已測候選因子裡最強的（h=60 t=-4.78），方向為負（高應計比＝未來報酬更差，符合 Sloan accrual anomaly），但正式 walk-forward + DSR/PBO 檢驗（`scripts/report_accrual_walkforward.py`）的 DSR 差一點沒過門檻（0.9477 vs 0.95）。**現階段不採用**，但標記為四個候選裡最接近通過、資料累積後優先重跑的對象。
+2. ~~§2.3（應計盈餘品質）~~ 已做完，見 `docs/factor_ic_candidate_and_momentum_window_report_2026-09.md` §2.3——pooled rank-IC 是四個已測候選因子裡最強的（h=60 t=-4.78），方向為負（高應計比＝未來報酬更差，符合 Sloan accrual anomaly），但正式 walk-forward + DSR/PBO 檢驗（`scripts/report_accrual_walkforward.py`）的 DSR 差一點沒過門檻（0.9477 vs 0.95）。**現階段不採用**，但標記為四個候選裡最接近通過、資料累積後優先重跑的對象。
 
 ---
 
-§2.2、§2.3 都已做完並記錄結論（皆不採用，§2.3 保留「資料累積後重跑」的路）。`docs/factor_timeframe_optimization_directions.md` §2.4（董監質押比率）另有獨立的可行性查證，見 `docs/pledge_ratio_feasibility.md`。
+§2.2、§2.3 都已做完並記錄結論（皆不採用，§2.3 保留「資料累積後重跑」的路）。`docs/factor_timeframe_optimization_directions.md` §2.4（董監質押比率）另有獨立的可行性查證，見 `docs/pledge_ratio_feasibility_2026-09.md`。

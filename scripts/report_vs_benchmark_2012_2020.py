@@ -2,7 +2,7 @@
 """One-off window slice: does any of the 4 existing candidate strategies
 (see scripts/report_vs_benchmark.py's CANDIDATES) beat 0050 (含息) over
 2012-01-01..2020-12-31 -- the stretch scripts/report_vs_benchmark.py /
-docs/regime_switch_vs_0050.md never covered, because that report's 0050
+docs/regime_switch_vs_0050_2026-09.md never covered, because that report's 0050
 benchmark cache (cache/benchmark_0050.json) only went back to 2021-07-01
 and cache/factor_run/*.json's fundamentals used to only go back to 2021.
 

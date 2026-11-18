@@ -105,7 +105,7 @@ PORTFOLIO_PARAMS = {
 # rationale: only a regime with real walk-forward evidence to deviate gets an
 # entry here). Empty until a candidate invest_pct discount actually clears
 # src/optimize.py's DSR/PBO/plateau gates for some regime -- see
-# docs/regime_strategy_research.md's methodology and simulate()'s
+# docs/regime_strategy_research_2026-09.md's methodology and simulate()'s
 # `by_regime` parameter for how a candidate is tested first without editing
 # this table.
 PORTFOLIO_PARAMS_BY_REGIME = {}

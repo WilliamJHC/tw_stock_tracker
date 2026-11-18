@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Regime-bucketed rank-IC for the same three momentum formation windows as
 scripts/report_momentum_window_ic.py -- the follow-up docs/
-factor_ic_candidate_and_momentum_window_report.md's "下一步" section asks
+factor_ic_candidate_and_momentum_window_report_2026-09.md's "下一步" section asks
 for: does 120d-skip-21's h=60 improvement over the current 60d window
 (t=+2.94 pooled) hold up in EACH of bull/bear/consolidation separately, or
 is it one regime's effect dominating a pooled average?

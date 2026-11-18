@@ -6,7 +6,7 @@
 
 排程的權重最佳化（`scripts/run_ranking_optimize.py`，`optimize.yml` 每月 2、16 日台北 06:00）現在決定「換不換權重」只看 `evaluate_decision()` 的三條規則：高原寬度（勝者贏了夠多折）、PBO、勝者自己的 DSR。**沒有任何一條要求勝者的樣本外平均報酬比現行權重（`active`）高。**
 
-所以會出現這種情況：勝者贏的折數最多、DSR 也過，但把各折報酬平均，它比現行權重低，系統照樣自動換上去（`adopt_suggested`）或退回舊權重（`rollback_to_previous`）。實例：週／雙週頻對照（`docs/rebalance_frequency_report.md`），高原勝者雙週頻 DSR 0.9669 會過 0.95，但 4 折平均 94.41% < 月頻（現況）107.74%。那次是手動腳本，沒有真的換；排程不會有人看。
+所以會出現這種情況：勝者贏的折數最多、DSR 也過，但把各折報酬平均，它比現行權重低，系統照樣自動換上去（`adopt_suggested`）或退回舊權重（`rollback_to_previous`）。實例：週／雙週頻對照（`docs/rebalance_frequency_report_2026-09.md`），高原勝者雙週頻 DSR 0.9669 會過 0.95，但 4 折平均 94.41% < 月頻（現況）107.74%。那次是手動腳本，沒有真的換；排程不會有人看。
 
 注意這個例子只是**類比**：排程路徑上的候選只有 `active`／`previous`／`ic_suggested` 三個，差別在權重，不在 `rebalance_freq`，所以雙週頻的情境不會在排程裡原樣重現；它說明的是「DSR 過了、平均較低」這種結構在現行閘門下會被放行。
 

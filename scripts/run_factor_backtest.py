@@ -42,7 +42,7 @@ operating_margin_trend_series()) for scripts/report_factor_ic.py to
 evaluate via factor_eval.evaluate_candidate_factor() -- these are NOT part
 of RANKING_WEIGHTS/composite_scores(), evaluation only.
 
-docs/institutional_and_accrual_factor_plan.md S2.2 adds one more Stage-2
+docs/institutional_and_accrual_factor_plan_2026-09.md S2.2 adds one more Stage-2
 request per surviving code (get_institutional()) -- universe_data now also
 carries "institutional_flow_series" (see finlab_factors.py's
 institutional_flow_series()), same evaluation-only status as the Phase 6b
@@ -321,7 +321,7 @@ def fetch_universe_data(codes, days, limiter, market_by_code, twse_by_code):
                 cached = {**cached, "per_pbr_series": ff.value_series(per_pbr_rows or [])}
                 cache_dirty = True
             # institutional_flow_series is another standalone 1-request
-            # backfill (S2.2, docs/institutional_and_accrual_factor_plan.md)
+            # backfill (S2.2, docs/institutional_and_accrual_factor_plan_2026-09.md)
             # -- same cheap-to-add-later pattern as per_pbr_series above.
             if "institutional_flow_series" not in cached:
                 limiter.before_request()

@@ -182,4 +182,4 @@ Luk 在美股的交易成本近乎為零，所以 1% 停損照樣可行；在台
 - [訪談摘要：2024 年交易規則與統計（YouTube Summary）](https://youtubesummary.com/summary/lS9zbnLi1Gg)
 - [訪談摘要：回調策略（YouTube Summary）](https://youtubesummary.com/summary/F0vssXyWizc)
 - [2025 U.S. Investing Championship 結果報導（MEXC News）](https://www.mexc.com/news/616112)
-- 專案文件：`docs/pullback_strategy.md`、`docs/pullback_backtest_preregistration_2026-10.md`、`docs/delisted_survivorship_result_2026-10.md`、`docs/breakout_entry_layer_report.md`、`docs/regime_switch_vs_0050.md`
+- 專案文件：`docs/pullback_strategy.md`、`docs/pullback_backtest_preregistration_2026-10.md`、`docs/delisted_survivorship_result_2026-10.md`、`docs/breakout_entry_layer_report_2026-09.md`、`docs/regime_switch_vs_0050_2026-09.md`

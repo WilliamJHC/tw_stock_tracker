@@ -107,7 +107,7 @@ def build_recommendations(conn, universe_data, top_n):
     # adaptive-strategy.md) -- default {} makes every lookup below a no-op
     # until then, so this ranking is byte-identical to before regime-
     # adaptive weights existed. A regime the candidate skipped for
-    # insufficient sample size (docs/regime_strategy_research.md) is simply
+    # insufficient sample size (docs/regime_strategy_research_2026-09.md) is simply
     # absent from the dict too, falling through the same way.
     weights_by_regime = db.get_meta_json(conn, REGIME_META_KEY, default={})
     weights = weights_by_regime.get(regime) if regime else None

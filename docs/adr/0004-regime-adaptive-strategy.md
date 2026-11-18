@@ -24,7 +24,7 @@
 **3. 治理分兩套，依風險高低——這是本 ADR 的核心決策。**
 
 - **`RANKING_WEIGHTS` 分盤勢：人工審核，比照 ADR 0003。** 這是即時自動化的 alpha 引擎，`scripts/propose_regime_weights.py` 只產生候選（寫 `meta.pending_regime_weights_candidate`），`scripts/apply_regime_weights_candidate.py`（`workflow_dispatch`-only）人工核准/拒絕。
-- **`STRATEGY_PARAMS` 分盤勢：不建審核流程，沿用它現有的「敘述統計後寫死進 code」模式。** `src/backtest.py` 的 `STRATEGY_PARAMS`（`:64-69`）本來就是「一次性 walk-forward 調校後寫死在常數裡、附註解說明依據」的做法，不是像 `RANKING_WEIGHTS` 那樣有 meta 存值＋即時審核的系統。`STRATEGY_PARAMS_BY_REGIME` 依同樣模式，用 `signal_win_rates_by_regime()` 的敘述統計驗證後直接寫進常數（見 `docs/regime_strategy_research.md`），不需要另一套 `pending_*`/`apply_*` 機制。
+- **`STRATEGY_PARAMS` 分盤勢：不建審核流程，沿用它現有的「敘述統計後寫死進 code」模式。** `src/backtest.py` 的 `STRATEGY_PARAMS`（`:64-69`）本來就是「一次性 walk-forward 調校後寫死在常數裡、附註解說明依據」的做法，不是像 `RANKING_WEIGHTS` 那樣有 meta 存值＋即時審核的系統。`STRATEGY_PARAMS_BY_REGIME` 依同樣模式，用 `signal_win_rates_by_regime()` 的敘述統計驗證後直接寫進常數（見 `docs/regime_strategy_research_2026-09.md`），不需要另一套 `pending_*`/`apply_*` 機制。
 
 **4. 防抖（連續 N 天同一原始分類才算切換）是純函式，不用 `meta` 持久化狀態。**
 
@@ -38,7 +38,7 @@
 
 `RANKING_WEIGHTS` 走人工審核而 `STRATEGY_PARAMS` 不用，理由跟 ADR 0003 分辨「既有已驗證因子的權重調整」vs.「全新未驗證邏輯」是同一套判斷邏輯，只是這次的分界線畫在「這組參數本來就有沒有審核機制」而非「因子新不新」：`RANKING_WEIGHTS` 是即時讀 `meta`、每天自動生效的排名系統，任何權重改動當天就影響全市場推薦；`STRATEGY_PARAMS` 一直以來就是改 code、跑 walk-forward 驗證、commit 進版本控制，本來就要經過 PR 這道人的關卡，重複建一套 `pending_*`/`apply_*` meta 機制只是把同一件事再做一次，屬於過度工程化。
 
-**空頭 `RANKING_WEIGHTS` 目前沒有候選，是證據不足，不是決策排除。** `docs/regime_strategy_research.md` 的 Phase B 實測：空頭桶在 h=20 只有 2-3 個再平衡日，`propose_regime_weights.py` 的樣本數門檻（`DEFAULT_MIN_SAMPLE_DATES`，預設 20）會自動跳過它，不是這份 ADR 刻意不做空頭——等 `cache/factor_run` 累積更多空頭月份的歷史後，重跑 `propose_regime_weights.py` 就有機會產生候選。這個門檻寫在 code 裡（`propose_regime_weights.build_candidate()`），不是只寫在文件的 prose 裡，好處是未來樣本變多時會自動重新評估，不需要有人記得這個限制。
+**空頭 `RANKING_WEIGHTS` 目前沒有候選，是證據不足，不是決策排除。** `docs/regime_strategy_research_2026-09.md` 的 Phase B 實測：空頭桶在 h=20 只有 2-3 個再平衡日，`propose_regime_weights.py` 的樣本數門檻（`DEFAULT_MIN_SAMPLE_DATES`，預設 20）會自動跳過它，不是這份 ADR 刻意不做空頭——等 `cache/factor_run` 累積更多空頭月份的歷史後，重跑 `propose_regime_weights.py` 就有機會產生候選。這個門檻寫在 code 裡（`propose_regime_weights.build_candidate()`），不是只寫在文件的 prose 裡，好處是未來樣本變多時會自動重新評估，不需要有人記得這個限制。
 
 ## 考慮過但拒絕的方案
 

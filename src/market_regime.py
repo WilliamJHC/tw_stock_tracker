@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Bull/bear/consolidation market-regime classification for TAIEX (see
-docs/regime_strategy_research.md and docs/adr/0004-regime-adaptive-strategy.md).
+docs/regime_strategy_research_2026-09.md and docs/adr/0004-regime-adaptive-strategy.md).
 Pure functions over src/data_sources.py's get_index_daily() output -- no I/O,
 no FinMind, no DB access, same split as analysis.py/backtest.py/
 finlab_factors.py.
@@ -46,7 +46,7 @@ MA_SHORT = 20
 MA_MID = 60
 SLOPE_LOOKBACK = 10
 # MA_SHORT must move at least this fraction (1%) over SLOPE_LOOKBACK bars to
-# count as "trending" rather than flat -- see docs/regime_strategy_research.md
+# count as "trending" rather than flat -- see docs/regime_strategy_research_2026-09.md
 # for how this initial value was checked against real TAIEX history.
 SLOPE_THRESHOLD = 0.01
 CONFIRM_DAYS = 3

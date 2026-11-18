@@ -207,7 +207,7 @@ Secrets 沿用「手機雲端版」同一個 Environment「Cloudflare」底下�
 有人工核准的候選，或該盤勢樣本數不足被跳過）就 fallback 回上面這組全域
 `active_ranking_weights`，行為不變。候選同樣走人工審核，不是 ADR 0002 的
 自動套用——見 `docs/adr/0004-regime-adaptive-strategy.md`、
-`docs/regime_strategy_research.md`（因子在各盤勢下的實測 IC/勝率）。
+`docs/regime_strategy_research_2026-09.md`（因子在各盤勢下的實測 IC/勝率）。
 
 ### 故障排查（Actions 紅燈看哪裡）
 

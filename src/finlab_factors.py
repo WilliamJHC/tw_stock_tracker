@@ -244,7 +244,7 @@ def accrual_quality_series(financials_rows):
     accrual_ratio = worse", the opposite of every other factor in this
     module's "bigger number ranks higher" convention -- deliberately NOT
     flipped here (unlike value_series()'s -pbr) because this is still an
-    unevaluated candidate (docs/institutional_and_accrual_factor_plan.md
+    unevaluated candidate (docs/institutional_and_accrual_factor_plan_2026-09.md
     §2.3): the sign should be decided from the measured IC's sign, not
     guessed in advance the way value_series() could be (value/PBS's sign is
     settled finance theory; the accrual anomaly's sign in THIS market/
@@ -258,7 +258,7 @@ def accrual_quality_series(financials_rows):
     convention as roe_series()/_margin_trend_series() -- all three ride the
     same get_financials() quarterly rows. Skips a quarter missing
     total_assets, operating_cash_flow (both None on FinMind's response
-    before docs/institutional_and_accrual_factor_plan.md §2.3, or on a row
+    before docs/institutional_and_accrual_factor_plan_2026-09.md §2.3, or on a row
     where that specific type happened to be absent -- see get_financials()'s
     docstring) or with non-positive total_assets."""
     out = []
@@ -346,7 +346,7 @@ def institutional_flow_series(inst_rows, bars, window=INSTITUTIONAL_FLOW_WINDOW)
     usable_date = the next trading day AFTER the window's last flow date,
     not that date itself: TaiwanStockInstitutionalInvestorsBuySell is a
     same-day-close disclosure with an unconfirmed exact publish time (see
-    docs/institutional_and_accrual_factor_plan.md §2.2's flagged open risk),
+    docs/institutional_and_accrual_factor_plan_2026-09.md §2.2's flagged open risk),
     so treating `date` as already-usable the way value_series() does for
     FinMind's intraday-updated PER series would risk look-ahead here.
 

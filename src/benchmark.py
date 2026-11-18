@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Strategy-vs-0050 comparison and regime-conditional switch-rule evaluation
-(see docs/regime_switch_vs_0050.md and plans/0050-all-time-optimized-wolf.md
+(see docs/regime_switch_vs_0050_2026-09.md and plans/0050-all-time-optimized-wolf.md
 for the /grill-me-derived design this implements).
 
 Pure functions over already-computed value curves -- no I/O, no FinMind/

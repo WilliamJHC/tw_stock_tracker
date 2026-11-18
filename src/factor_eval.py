@@ -161,7 +161,7 @@ def evaluate_factors_by_regime(universe_data, raw_regime_series, dates=None, hor
     "consolidation" rebalance dates in the sample window) makes its own
     ic_stats() numbers unreliable -- the report must say so explicitly, not
     just print a number that looks the same shape as a well-sampled one
-    (docs/regime_strategy_research.md).
+    (docs/regime_strategy_research_2026-09.md).
 
     raw_regime_series: market_regime.regime_series()'s ascending [(date,
     regime_or_None), ...] for the market index (TAIEX), looked up "as of"

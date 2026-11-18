@@ -43,11 +43,11 @@ window                                                         h=1              
   - 20 日短期動能（更貼近最近一個月）**訊號更差**：h=1/5/20 全部顯著為負（t=-3.14/-2.31/-3.06），沒有一格轉正。這排除了「短期動能本身有效、只是被 60 日窗稀釋」的假說——短期動能在台股就是負的。
   - 跳過最近 21 個交易日的 120 日窗（近似傳統 12-1 動能）**幾乎完全消除了短 horizon 的負訊號**（h=1/5/20 都接近零、不顯著），且**在 h=60 轉為顯著正值**（t=+2.94, icir=+0.230）——三組窗口裡唯一一組長 horizon ICIR 顯著為正的。
 - 這證實「momentum ICIR 三盤勢皆負」的根因高度可能就是 formation window 涵蓋了容易被短期反轉污染的最近一個月，而非動能因子本身在台股不成立。傳統 12-1 動能的「跳過最近一個月」規則，至少在這個資料集上是對的（§3.1 原文提到的 Alpha Architect 反例在此未複現，可能是產業層級 vs 個股層級樣本的差異，不在本報告範圍內深究）。
-- **治理判斷（依 §3.1 原文的灰色地帶指引）**：這是「既有已驗證因子的參數調整」而非新因子類別，證據已經到位（h=60 t=+2.94 顯著）。**建議下一步**：用 `evaluate_factors_by_regime()` 對 120d-skip-21 窗口重跑一次三盤勢分桶（呼應 `regime_strategy_research.md` 的既有格式），確認三種盤勢下 ICIR 是否都轉正或至少不再全負，再決定是否正式走 ADR 0003 候選審核把 `MOMENTUM_DAYS`/momentum 計算方式換成這組窗口。本報告本身不觸發自動套用。
+- **治理判斷（依 §3.1 原文的灰色地帶指引）**：這是「既有已驗證因子的參數調整」而非新因子類別，證據已經到位（h=60 t=+2.94 顯著）。**建議下一步**：用 `evaluate_factors_by_regime()` 對 120d-skip-21 窗口重跑一次三盤勢分桶（呼應 `regime_strategy_research_2026-09.md` 的既有格式），確認三種盤勢下 ICIR 是否都轉正或至少不再全負，再決定是否正式走 ADR 0003 候選審核把 `MOMENTUM_DAYS`/momentum 計算方式換成這組窗口。本報告本身不觸發自動套用。
 
 ## §3.1 追加：動能 formation window 的三盤勢分桶重跑
 
-跑法：新增 `scripts/report_momentum_window_regime_ic.py`，用 `market_regime.regime_series(TAIEX)` 對 173 個 rebalance 日分桶（同 `docs/regime_strategy_research.md` 的既有分類方式），三組動能窗口分別在 bull/bear/consolidation 各自重跑。
+跑法：新增 `scripts/report_momentum_window_regime_ic.py`，用 `market_regime.regime_series(TAIEX)` 對 173 個 rebalance 日分桶（同 `docs/regime_strategy_research_2026-09.md` 的既有分類方式），三組動能窗口分別在 bull/bear/consolidation 各自重跑。
 
 ```
 -- bull (sample_dates=24) --
@@ -69,9 +69,9 @@ window                                                         h=1              
 
 **這一步把上面「h=60 顯著轉正（t=+2.94, n=163）」的結論打了折扣，必須誠實記錄**：
 
-- 三桶合計只有 24+6+28=58 個 rebalance 日有明確盤勢分類，遠少於全樣本的 173 個（同 `regime_strategy_research.md` 已知的限制——TAIEX 分類需要足夠歷史 K 棒，樣本前段與過渡期不可分類）。換句話說，pooled 版本的 h=60 顯著正值，**有約三分之二的樣本來自「未分類」區間**，不能簡單套用「三種盤勢都改善」的敘述。
+- 三桶合計只有 24+6+28=58 個 rebalance 日有明確盤勢分類，遠少於全樣本的 173 個（同 `regime_strategy_research_2026-09.md` 已知的限制——TAIEX 分類需要足夠歷史 K 棒，樣本前段與過渡期不可分類）。換句話說，pooled 版本的 h=60 顯著正值，**有約三分之二的樣本來自「未分類」區間**，不能簡單套用「三種盤勢都改善」的敘述。
 - 在**已分類**的三桶裡，120d-skip-21 沒有一桶在 h=60 顯著為正（bull t=+1.00、bear t=-0.56、consolidation t=-0.19，全不顯著）。bull 桶在 h=5/h=20 甚至還是負的（h=5 t=-2.40，比 60d 的 t=-2.68 略好但仍顯著負）。
-- 唯一乾淨的正面訊號在 **bear 桶的短 horizon**：h=1 從 60d 的 t=-4.36（強烈顯著負）變成 120d-skip-21 的 t=+0.80（不顯著，但至少不再是強烈負訊號），20d 窗口在 bear 桶則是三者最差（h=1 t=-4.23）。但 bear 桶 n=6，`regime_strategy_research.md` 已經把空頭樣本標記為「不可用」等級的小樣本，這裡的 t/icir 數字本身也不該當作定論。
+- 唯一乾淨的正面訊號在 **bear 桶的短 horizon**：h=1 從 60d 的 t=-4.36（強烈顯著負）變成 120d-skip-21 的 t=+0.80（不顯著，但至少不再是強烈負訊號），20d 窗口在 bear 桶則是三者最差（h=1 t=-4.23）。但 bear 桶 n=6，`regime_strategy_research_2026-09.md` 已經把空頭樣本標記為「不可用」等級的小樣本，這裡的 t/icir 數字本身也不該當作定論。
 
 **結論修正**：§3.1 原本的「pooled h=60 顯著正值」結論**成立但範圍有限**——它主要反映的是尚未分類的樣本期間（多半是早期歷史），而非「在每種已知盤勢下都成立」的訊號。這不否定 120d-skip-21 優於 60d／20d 的相對排序（三桶橫向比較，120d-skip-21 多數情況下不比另外兩者差，bear 桶短 horizon 明顯較好），但**不足以支撐「motion window 換成 120d-skip-21 就能解決三盤勢動能訊號皆負」這個更強的宣稱**。要拿到更乾淨的答案，需要等 `cache/factor_run` 累積更多空頭月份樣本（`docs/factor_timeframe_optimization_directions.md` §3.4 已指出這是「等時間、不是等工程」），現在的 n=6 不足以下定論。
 
@@ -109,7 +109,7 @@ DSR（winner=value30%, n_trials=30, n_obs=4）=0.82
 
 ## §2.3：應計盈餘品質（accrual_quality）候選因子
 
-跑法：`docs/institutional_and_accrual_factor_plan.md` §2.3 串接完成（`data_sources.get_financials()` 擴充 `total_assets`/`operating_cash_flow`，`finlab_factors.accrual_quality_series()`，全市場 1821 檔重抓，`accrual_quality_series` 非空 983 檔），跑 `python scripts/report_factor_ic.py`：
+跑法：`docs/institutional_and_accrual_factor_plan_2026-09.md` §2.3 串接完成（`data_sources.get_financials()` 擴充 `total_assets`/`operating_cash_flow`，`finlab_factors.accrual_quality_series()`，全市場 1821 檔重抓，`accrual_quality_series` 非空 983 檔），跑 `python scripts/report_factor_ic.py`：
 
 ```
 accrual_quality accrual_ratio (候選)   -0.029  t= -1.72  icir=-0.239  n=52   -0.036  t= -2.92  icir=-0.405  n=52   -0.034  t= -3.83  icir=-0.536  n=51   -0.043  t= -4.78  icir=-0.683  n=49
@@ -147,9 +147,9 @@ accrual_quality accrual_ratio (候選)   -0.029  t= -1.72  icir=-0.239  n=52   -
 
 ## 下一步（未在本次執行範圍內，留給後續）
 
-1. ~~§2.2（法人買賣超）~~ 已完成，見 `docs/institutional_and_accrual_factor_plan.md`——`inst_net_5d` 各 horizon 都不顯著，不採用。
+1. ~~§2.2（法人買賣超）~~ 已完成，見 `docs/institutional_and_accrual_factor_plan_2026-09.md`——`inst_net_5d` 各 horizon 都不顯著，不採用。
 2. ~~§2.3（應計盈餘品質）~~ 已完成，見上一節——pooled IC 顯著且是這輪最強，但正式 walk-forward 的 DSR 差一點沒過（0.9477 vs 0.95 門檻），暫不提案採用，標記為資料累積後優先重跑對象。
 3. ~~120d-skip-21 動能窗口的三盤勢分桶重跑~~ 已完成，見上一節——結論比預期保守，不建議僅憑本報告就正式提案更換 `MOMENTUM_DAYS`。
 4. ~~value/pbr 因子的正式 walk-forward + DSR/PBO 檢驗~~ 已完成，見上一節——OOS 方向一致但可用折數太少（value_series 僅約 5 年歷史），DSR/PBO 門檻未通過，建議等資料累積更長再重跑，暫不提案正式採用。
 5. 若要對「未分類樣本」（占 173 個 rebalance 日中的多數）做進一步歸因，可以另開一份報告單獨看這批日期落在哪個時間區間、是否集中在 2012-2015 年 TAIEX 歷史不足分類的早期樣本——不在本次範圍內。
-6. ~~`docs/factor_timeframe_optimization_directions.md` §2.4（董監質押比率）資料可行性查證~~ 已完成，見 `docs/pledge_ratio_feasibility.md`——FinMind 沒有這個 dataset，證交所開放資料 CSV 只有當月快照、無歷史回溯，可回測的歷史資料只能靠付費源（TEJ／CMoney），現階段不建議投入工程時間，是否要付費訂閱留給使用者決定。
+6. ~~`docs/factor_timeframe_optimization_directions.md` §2.4（董監質押比率）資料可行性查證~~ 已完成，見 `docs/pledge_ratio_feasibility_2026-09.md`——FinMind 沒有這個 dataset，證交所開放資料 CSV 只有當月快照、無歷史回溯，可回測的歷史資料只能靠付費源（TEJ／CMoney），現階段不建議投入工程時間，是否要付費訂閱留給使用者決定。
