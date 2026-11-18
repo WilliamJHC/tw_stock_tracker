@@ -63,7 +63,7 @@ tw_stock_tracker/
 ├─ src/              應用程式碼（app / analysis / data_sources / monitor / snapshot …）
 │  └─ realtime/      即時報價來源（MIS、KGI、Binance）
 ├─ tests/            pytest（conftest.py 負責把 src/ 掛上 sys.path）
-├─ scripts/          一次性驗證／spike 腳本，不進 pytest
+├─ scripts/          入口腳本：排程／workflow 執行、研究報告與回測、維運與一次性驗證；不進 pytest 收集（部分腳本會被 tests 與其他腳本 import）
 ├─ docs/             設計文件與 spike 紀錄（只放 .md/.txt）
 ├─ static/           前端（index.html、icon、manifest）
 │  └─ vendor/        第三方前端函式庫（Lightweight Charts），進版控以保離線可用
