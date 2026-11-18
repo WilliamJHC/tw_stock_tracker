@@ -572,7 +572,7 @@ def position_size(account, entry, stop, risk_pct=None, lot_size=None, odd_lot=Tr
 def management_signal(entry, stop, price, ema9, atr=None, partials_taken=0, params=None):
     """Step 4 for an open position. partials_taken: how many of the r_targets
     have already been sold into. Returns {"r_now", "actions": [str, ...]}
-    -- advice text, no orders, no state (ADR 0003: this app never records
+    -- advice text, no orders, no state (ADR 0008: this app never records
     trades)."""
     p = {**PULLBACK_PARAMS, **(params or {})}
     if stop >= entry:

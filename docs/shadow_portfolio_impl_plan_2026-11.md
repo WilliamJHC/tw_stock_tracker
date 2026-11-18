@@ -1,7 +1,7 @@
 # 前瞻影子組合（A 線）實作計畫（2026-11-16）
 
 > 規格：`docs/shadow_portfolio_spec_2026-11.md`（定稿，A1–A9 全部經使用者確認）。本計畫只講「怎麼做、先後順序、驗收」，不重述規則；條號（A5b-3、A5d-1 等）都指規格。
-> 狀態：**計畫，未開工**。等使用者看過並明確說開工。
+> 狀態：**施工中**（2026-11-18）。階段 1–4 的程式與 workflow 已實作（`src/shadow_*.py`、`scripts/run_shadow_portfolio.py`、`.github/workflows/shadow_portfolio.yml`）；階段 5 雲端演練進行中；階段 6 鎖定尚未做。各階段實際進度以 `git log` 與測試為準。
 
 ## 1. 目標與限制
 

@@ -85,7 +85,7 @@ commit 紀錄：`da1a6df`（優先序 4）→ `cb21e54`（優先序 2 程式修�
 **結論與建議動作**：
 1. ~~等優先序 1、2 的兩輪全量作業都跑完、快取穩定後，重跑取得最終數字~~ — 已完成，見上方最終數字。
 2. ~~要不要調整 `PORTFOLIO_PARAMS` 預設值（`initial_capital`/`lot_size`）~~ — 已決策並實作：零股、本金 100 萬（commit `1fda8cc`），意外附帶修好零股模式的滑價超支 bug。
-3. ~~`run_strategy_search.py` 與 `run_ranking_optimize.py` 產出的任何既有結論（包括已經寫進 ADR 的審核輸入，例如 `docs/adr/0003-manual-review-for-strategy-logic-search.md`——repo 裡還有另一份同編號但主題不同的 `docs/adr/0003-recommendation-pipeline-user-facing-scope.md`，注意不要對錯檔案）都要標記為「需要用修正後的參數重跑」~~ — **已重跑並驗證（2026-09-14，用加入 100 檔復活候選後的 1821 檔快取）**：`run_strategy_search.py --dry-run`（1821 碼載入，`winner=baseline, accept=False`，PBO 1.00／DSR 0.85 未過門檻）、`run_ranking_optimize.py --dry-run`（`winner=active, action=keep`，`dsr=0.979, pbo=0.33`）、`report_vs_benchmark.py`（三道門檻判定全部維持「繼續抱 0050」）——三支腳本結論皆與 100 檔復活候選加入前一致，本次未觸發任何自動套用/Telegram（全程 `--dry-run` 或本來就唯讀）。`docs/adr/0003-manual-review-for-strategy-logic-search.md` 本身只記錄設計決策，不含具體數字結論，故不需要更新。
+3. ~~`run_strategy_search.py` 與 `run_ranking_optimize.py` 產出的任何既有結論（包括已經寫進 ADR 的審核輸入，例如 `docs/adr/0003-manual-review-for-strategy-logic-search.md`——repo 裡還有另一份同編號但主題不同的 `docs/adr/0008-recommendation-pipeline-user-facing-scope.md`（撰寫當時編號也是 0003，後來改號為 0008），注意不要對錯檔案）都要標記為「需要用修正後的參數重跑」~~ — **已重跑並驗證（2026-09-14，用加入 100 檔復活候選後的 1821 檔快取）**：`run_strategy_search.py --dry-run`（1821 碼載入，`winner=baseline, accept=False`，PBO 1.00／DSR 0.85 未過門檻）、`run_ranking_optimize.py --dry-run`（`winner=active, action=keep`，`dsr=0.979, pbo=0.33`）、`report_vs_benchmark.py`（三道門檻判定全部維持「繼續抱 0050」）——三支腳本結論皆與 100 檔復活候選加入前一致，本次未觸發任何自動套用/Telegram（全程 `--dry-run` 或本來就唯讀）。`docs/adr/0003-manual-review-for-strategy-logic-search.md` 本身只記錄設計決策，不含具體數字結論，故不需要更新。
 
 ---
 

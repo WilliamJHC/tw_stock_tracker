@@ -1,4 +1,4 @@
-# 0003. 多因子選股管線從純內部研究升級為對外服務的一部分
+# 0008. 多因子選股管線從純內部研究升級為對外服務的一部分
 
 ## 狀態
 
@@ -53,6 +53,6 @@ Phase 0-3 實際新增/修改的檔案（`git diff --stat ca40a3e..a73b63d`）�
 - **Phase 2（後端 API／snapshot 串接 + `target_price` 實作 ADR 0001）**：修改 `src/analysis.py`（新增 `target_price_for()` 與 `analyze()` 的 `target_price` 欄位）、`src/app.py`（新增 `GET /api/recommendations`）、`src/pipeline.py`（新增 `build_recommendations()`，`app.py`／`snapshot.py` 共用）、`src/snapshot.py`（`run_full()`／`run_light()` 烘入並刷新 `recommendations`）；對應測試 `tests/test_analysis.py`、`tests/test_app.py`（新檔）、`tests/test_pipeline.py`、`tests/test_snapshot.py`。
 - **Phase 3（前端 UI 改版）**：修改 `static/index.html`——移除「今日決策面板」，新增「推薦股票」卡片區塊與追蹤清單表格的「標籤」欄。
 
-本 ADR（Phase 4）：新增 `docs/adr/0003-recommendation-pipeline-user-facing-scope.md`（本檔），記錄上述範圍升級本身；不含程式碼變更。
+本 ADR（Phase 4）：新增 `docs/adr/0008-recommendation-pipeline-user-facing-scope.md`（本檔），記錄上述範圍升級本身；不含程式碼變更。
 
 `docs/adr/0002` 與 `docs/https-finlab-finance-blog-python-get-tai-memoized-lighthouse.md` 兩份文件的背景段/表格描述的「純內部研究管線」現況，從本 ADR 接受之日起不再準確，後續讀者應以本 ADR 為準；兩份文件本身不回頭修改（保留當時決策的歷史脈絡，符合本專案「已知落差不要假裝已解決」的既有作法）。
