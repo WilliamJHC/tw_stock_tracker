@@ -120,12 +120,15 @@ def test_cli_returns_1_on_error_and_0_on_success(tmp_path, capsys):
         bsl.main(base + ["--write-lock", str(tmp_path / "l2")])
 
 
+def _lock_only_args(tmp_path, out_dir, start="2026-12-01"):
+    return ["--out-dir", out_dir, "--lock-only", "--write-lock", str(tmp_path / "ledger"), "--start-date", start]
+
+
 def test_lock_only_uses_the_existing_files_and_reads_no_cache(tmp_path):
     res = _build(tmp_path)                                           # as if the cloud workflow had built them
     out_dir = os.path.dirname(res["universe_file"])
     ledger = str(tmp_path / "ledger")
-    assert bsl.main(["--out-dir", out_dir, "--cache-dir", str(tmp_path / "no_such_cache"), "--lock-only",
-                     "--write-lock", ledger, "--start-date", "2026-11-18"]) == 0
+    assert bsl.main(_lock_only_args(tmp_path, out_dir, "2026-11-18") + ["--cache-dir", str(tmp_path / "no_such_cache")]) == 0
     lock = json.load(open(tmp_path / "ledger" / "meta" / "lock.json", encoding="utf-8"))
     assert lock["start_date"] == "2026-11-18" and lock["snapshot_date"] == "2026-11-27"
     assert (lock["universe_sha256"], lock["industries_sha256"]) == (res["sha"]["universe_sha256"], res["sha"]["industries_sha256"])
@@ -134,7 +137,7 @@ def test_lock_only_uses_the_existing_files_and_reads_no_cache(tmp_path):
 
 def test_lock_only_refuses_missing_or_broken_snapshots(tmp_path, capsys):
     out_dir = str(tmp_path / "shadow")
-    args = ["--out-dir", out_dir, "--lock-only", "--write-lock", str(tmp_path / "ledger"), "--start-date", "2026-11-18"]
+    args = _lock_only_args(tmp_path, out_dir, "2026-11-18")
     assert bsl.main(args) == 1                                       # nothing there
     res = _build(tmp_path)
     with open(res["industries_file"], "w", encoding="utf-8") as f:
@@ -156,13 +159,13 @@ def test_cache_file_that_is_not_a_json_object_counts_as_unreadable(tmp_path):
 def test_force_with_an_existing_lock_changes_nothing(tmp_path, capsys):
     cache, ind_file = _world(tmp_path)
     base = ["--cache-dir", cache, "--out-dir", str(tmp_path / "shadow"), "--industries-file", ind_file,
-            "--min-codes", "5", "--snapshot-date", "2026-11-27"]
+            "--min-codes", "5"]
     lock_args = ["--write-lock", str(tmp_path / "ledger"), "--start-date", "2026-12-01"]
-    assert bsl.main(base + lock_args) == 0
+    assert bsl.main(base + ["--snapshot-date", "2026-11-27"] + lock_args) == 0
     before = {n: (tmp_path / "shadow" / n).read_bytes() for n in os.listdir(tmp_path / "shadow")}
     lock_before = (tmp_path / "ledger" / "meta" / "lock.json").read_bytes()
     (tmp_path / "factor_run" / "1500.json").write_text(json.dumps({"bars": []}), encoding="utf-8")   # a new live code
-    assert bsl.main(base[:-2] + ["--snapshot-date", "2026-11-30", "--force"] + lock_args) == 1
+    assert bsl.main(base + ["--snapshot-date", "2026-11-30", "--force"] + lock_args) == 1
     assert {n: (tmp_path / "shadow" / n).read_bytes() for n in os.listdir(tmp_path / "shadow")} == before
     assert (tmp_path / "ledger" / "meta" / "lock.json").read_bytes() == lock_before
     assert "already exists" in capsys.readouterr().err
@@ -171,7 +174,7 @@ def test_force_with_an_existing_lock_changes_nothing(tmp_path, capsys):
 def test_lock_only_rejects_a_snapshot_date_that_differs_from_the_files(tmp_path):
     res = _build(tmp_path)                                               # files are from 2026-11-27
     out_dir = os.path.dirname(res["universe_file"])
-    args = ["--out-dir", out_dir, "--lock-only", "--write-lock", str(tmp_path / "ledger"), "--start-date", "2026-12-01"]
+    args = _lock_only_args(tmp_path, out_dir)
     assert bsl.main(args + ["--snapshot-date", "2026-11-18"]) == 1
     assert not os.path.exists(tmp_path / "ledger" / "meta" / "lock.json")
     assert bsl.main(args + ["--snapshot-date", "2026-11-27"]) == 0
@@ -182,6 +185,4 @@ def test_lock_only_universe_file_without_a_snapshot_date_is_an_error_not_a_trace
     res = _build(tmp_path)
     with open(res["universe_file"], "w", encoding="utf-8") as f:
         f.write(body)
-    args = ["--out-dir", os.path.dirname(res["universe_file"]), "--lock-only",
-            "--write-lock", str(tmp_path / "ledger"), "--start-date", "2026-12-01"]
-    assert bsl.main(args) == 1
+    assert bsl.main(_lock_only_args(tmp_path, os.path.dirname(res["universe_file"]))) == 1

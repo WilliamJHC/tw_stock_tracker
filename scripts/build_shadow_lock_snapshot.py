@@ -144,11 +144,20 @@ def existing_snapshot(out_dir, stamp):
                        "primary_groups": len(counts)}}, snap)
 
 
-def write_lock(ledger_dir, start_date, result, snapshot_date):
-    """Write <ledger dir>/meta/lock.json (never replaces an existing lock)."""
-    path = os.path.join(ledger_dir, "meta", "lock.json")
+def lock_path(ledger_dir):
+    return os.path.join(ledger_dir, "meta", "lock.json")
+
+
+def refuse_existing_lock(ledger_dir):
+    path = lock_path(ledger_dir)
     if os.path.exists(path):
         raise SnapshotError(f"{path} already exists: a lock is written once")
+
+
+def write_lock(ledger_dir, start_date, result, snapshot_date):
+    """Write <ledger dir>/meta/lock.json (never replaces an existing lock)."""
+    refuse_existing_lock(ledger_dir)
+    path = lock_path(ledger_dir)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     _dump(path, {"start_date": start_date.isoformat(), "snapshot_date": snapshot_date.isoformat(),
                  "universe_file": os.path.basename(result["universe_file"]),
@@ -179,9 +188,8 @@ def main(argv=None):
     try:
         # A lock is written once: refuse before any snapshot file is built or replaced, otherwise a failed
         # run would leave new files next to an old lock whose hashes no longer match (check_lock exit 3).
-        if args.write_lock and os.path.exists(os.path.join(args.write_lock, "meta", "lock.json")):
-            raise SnapshotError(f"{os.path.join(args.write_lock, 'meta', 'lock.json')} already exists: "
-                                "a lock is written once; nothing was changed")
+        if args.write_lock:
+            refuse_existing_lock(args.write_lock)
         if args.lock_only:
             res, stored = existing_snapshot(args.out_dir, args.stamp)
             if args.snapshot_date and snap != stored:
