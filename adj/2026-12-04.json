@@ -1,0 +1,1 @@
+{"date":"2026-12-04","factors":{"2024":{"factor":null,"source":"adj_missing"},"2345":{"factor":0.9948779069767442,"source":"twse"},"3701":{"factor":0.997005988023952,"source":"twse"},"4749":{"factor":0.9935897435897436,"source":"tpex"},"7780":{"factor":0.9895470383275261,"source":"twse"}},"tables_ok":{"twse":true,"tpex":true},"fetched_at":"2026-12-14T13:47:15+08:00"}

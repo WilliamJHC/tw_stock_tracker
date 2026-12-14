@@ -1,0 +1,27 @@
+{
+ "written_at": "2026-12-14T13:47:15+08:00",
+ "schema": 1,
+ "status": "active",
+ "start_date": "2026-11-18",
+ "start_wait": [],
+ "start_history": [],
+ "judgment_date": "2027-10-29",
+ "missing_days": [],
+ "missing_total": 0,
+ "consecutive_missing": 0,
+ "deferrals": [],
+ "impaired": false,
+ "impaired_reasons": [],
+ "void": null,
+ "last_processed": "2026-12-11",
+ "pending_retry": [],
+ "s2": {
+  "2026-11": {
+   "nominal_date": "2026-11-18",
+   "ratio": null,
+   "complete_day": "2026-11-18",
+   "forced": false
+  }
+ },
+ "judgment": null
+}
