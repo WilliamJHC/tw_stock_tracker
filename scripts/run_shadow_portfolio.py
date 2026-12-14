@@ -575,12 +575,29 @@ def merge_markets(twse, tpex):
     return out
 
 
-def build_adj(fetchers, day, twse, tpex, now_iso):
+def prev_twse_closes(ctx, day):
+    """[TWSE closes of the 1st, 2nd trading day before `day`] from the stored prices/ files (None where
+    not stored or not in the calendar); used by A5g-1 to recognise a TWSE "X" caused by a no-trade day."""
+    out, d = [], day
+    for _ in range(2):
+        try:
+            d = sr.prev_trading_day(ctx.cal, d)
+        except ValueError:
+            out.append(None)
+            continue
+        pf = ctx.inputs.read_json(f"prices/{d.isoformat()}.json")
+        out.append(pf.get("twse") if pf else None)
+    return out
+
+
+def build_adj(fetchers, day, twse, tpex, now_iso, twse_prev=None):
     """adj/<day>.json content: factors of the codes the day's quotes flag as ex-rights plus every code
-    in the day's ex-rights tables.  `twse` / `tpex` are the day's closes or None (market missing)."""
+    in the day's ex-rights tables.  `twse` / `tpex` are the day's closes or None (market missing);
+    `twse_prev` = prev_twse_closes() (A5g-1; None = unknown, the X rows stay adj_missing)."""
     tw_ex = fetchers.twse_exright(day, day)
     tp_ex = fetchers.tpex_exright(day, day)
-    tables = {"twse": tw_ex, "tpex": tp_ex, "twse_close": twse, "tpex_close": tpex}
+    tables = {"twse": tw_ex, "tpex": tp_ex, "twse_close": twse, "tpex_close": tpex,
+              "twse_prev_closes": twse_prev}
     codes = set()
     for q in (twse, tpex):
         if q:
@@ -944,7 +961,7 @@ def ensure_day_files(ctx, day):
             tw, tp = pf.get("twse"), pf.get("tpex")
         if af is None:
             # A5d / F6: the ex-rights tables are fetched even when the whole-market close is missing.
-            af = build_adj(ctx.fetchers, day, tw, tp, ctx.now_iso)
+            af = build_adj(ctx.fetchers, day, tw, tp, ctx.now_iso, prev_twse_closes(ctx, day))
             ctx.store.write_json(f"adj/{iso}.json", af)
     return pf, af
 
@@ -963,8 +980,9 @@ def fetch_repair(ctx, day, need_prices):
             return None
         if old_pf.get("benchmark"):
             pf["benchmark"] = old_pf["benchmark"]
-        return pf, build_adj(ctx.fetchers, day, tw, tp, ctx.now_iso), True
-    af = build_adj(ctx.fetchers, day, old_pf.get("twse"), old_pf.get("tpex"), ctx.now_iso)
+        return pf, build_adj(ctx.fetchers, day, tw, tp, ctx.now_iso, prev_twse_closes(ctx, day)), True
+    af = build_adj(ctx.fetchers, day, old_pf.get("twse"), old_pf.get("tpex"), ctx.now_iso,
+                   prev_twse_closes(ctx, day))
     if not all(af["tables_ok"].values()):
         return None
     return None, af, af["factors"] != old_af.get("factors")
@@ -1353,7 +1371,7 @@ def run_prefetch(store, now, fetchers, universe_file, industries_file, loader=No
         if not _prices_complete(pf):
             log(f"prefetch: whole-market data of {iso} not available")
             continue
-        write_repaired(ctx, d, pf, build_adj(fetchers, d, tw, tp, ctx.now_iso))
+        write_repaired(ctx, d, pf, build_adj(fetchers, d, tw, tp, ctx.now_iso, prev_twse_closes(ctx, d)))
         fetched += 1
         log(f"prefetch: stored {iso}")
     log(f"prefetch done: {fetched} day(s) stored (cache median end {end})")

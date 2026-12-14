@@ -612,6 +612,46 @@ class TestAdjFactor:
         t["twse"] = None
         assert smd.adj_factor(D, "1102", t, fallback=lambda d, c: 0.93) == (None, "adj_missing")
 
+    # A5g-1: a TWSE "X" caused by a no-trade previous day is not an ex-rights day
+    def _x_tables(self, prev1, prev2, twse_ex=None):
+        x = {"o": 27.45, "h": 27.45, "l": 26.9, "c": 26.9, "v": 3180, "status": "exright", "exright_kind": "unknown"}
+        tab = make_tables(twse_ex={} if twse_ex is None else twse_ex, tpex_ex={}, twse_close={"1439": x}, tpex_close={})
+        tab["twse_prev_closes"] = [prev1, prev2]
+        return tab
+
+    NO_CLOSE = {"1439": {"o": None, "h": None, "l": None, "c": None, "v": 0, "status": "no_close"}}
+    CLOSE = {"1439": {"o": 28.6, "h": 28.6, "l": 27.7, "c": 27.7, "v": 4337, "status": "ok"}}
+
+    def test_twse_x_after_single_no_trade_day_is_one(self):
+        tab = self._x_tables(self.NO_CLOSE, self.CLOSE)
+        assert smd.adj_factor(D, "1439", tab, fallback=lambda d, c: pytest.fail("no fallback")) == (1.0, "twse_nocompare")
+
+    def test_twse_x_after_longer_gap_stays_adj_missing(self):
+        # two no-close days in a row could be a halt (capital reduction): keep the alert
+        assert smd.adj_factor(D, "1439", self._x_tables(self.NO_CLOSE, self.NO_CLOSE)) == (None, "adj_missing")
+        # code absent from the previous day's quotes: unknown, keep the alert
+        assert smd.adj_factor(D, "1439", self._x_tables({}, self.CLOSE)) == (None, "adj_missing")
+
+    def test_twse_x_with_a_close_yesterday_stays_adj_missing(self):
+        assert smd.adj_factor(D, "1439", self._x_tables(self.CLOSE, self.CLOSE)) == (None, "adj_missing")
+
+    def test_twse_x_unknown_history_stays_adj_missing(self):
+        assert smd.adj_factor(D, "1439", self._x_tables(None, self.CLOSE)) == (None, "adj_missing")
+        assert smd.adj_factor(D, "1439", self._x_tables(self.NO_CLOSE, None)) == (None, "adj_missing")
+        tab = self._x_tables(self.NO_CLOSE, self.CLOSE)
+        del tab["twse_prev_closes"]
+        assert smd.adj_factor(D, "1439", tab) == (None, "adj_missing")
+
+    def test_twse_x_when_table_fetch_failed_stays_adj_missing(self):
+        tab = self._x_tables(self.NO_CLOSE, self.CLOSE)
+        tab["twse"] = None          # a real ex-rights day could be hidden behind the failed table
+        assert smd.adj_factor(D, "1439", tab) == (None, "adj_missing")
+
+    def test_table_entry_wins_over_no_trade_rule(self):
+        tab = self._x_tables(self.NO_CLOSE, self.CLOSE,
+                             twse_ex={(D, "1439"): {"pre_close": 27.7, "ref_price": 26.7}})
+        assert smd.adj_factor(D, "1439", tab) == (pytest.approx(26.7 / 27.7), "twse")
+
     def test_adj_missing_when_fallback_returns_none(self, serve):
         t = real_tables(serve)
         t["tpex"] = None

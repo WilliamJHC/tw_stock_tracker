@@ -946,6 +946,32 @@ def test_build_adj_marks_an_exright_day_missing_from_the_table_as_adj_missing():
     assert rsp.build_adj(fetch, date(2026, 12, 30), None, None, "now")["factors"]["1004"]["source"] == "twse"
 
 
+def test_build_adj_twse_x_after_a_no_trade_day_is_one():
+    """A5g-1: the previous days' TWSE quotes turn an X caused by a no-trade day into factor 1.0."""
+    world = World()
+    fetch = FakeFetchers(world)
+    x = {"o": 10, "h": 10, "l": 10, "c": 10, "v": 1, "status": "exright", "exright_kind": "unknown"}
+    tw = {"1000": x, "1001": dict(x)}
+    no_close = {"o": None, "h": None, "l": None, "c": None, "v": 0, "status": "no_close", "exright_kind": None}
+    ok = {"o": 9, "h": 9, "l": 9, "c": 9, "v": 1, "status": "ok", "exright_kind": None}
+    prev = [{"1000": no_close, "1001": ok}, {"1000": ok, "1001": ok}]
+    adj = rsp.build_adj(fetch, date(2026, 12, 2), tw, {}, "now", prev)
+    assert adj["factors"]["1000"] == {"factor": 1.0, "source": "twse_nocompare"}
+    assert adj["factors"]["1001"] == {"factor": None, "source": "adj_missing"}
+
+
+def test_prev_twse_closes_reads_the_stored_prices():
+    cal = [date(2026, 12, 1), date(2026, 12, 2), date(2026, 12, 3)]
+    files = {"prices/2026-12-02.json": {"twse": {"1000": "d2"}}, "prices/2026-12-01.json": {"twse": None}}
+
+    class Inputs:
+        def read_json(self, rel):
+            return files.get(rel)
+    ctx = type("C", (), {"cal": cal, "inputs": Inputs()})()
+    assert rsp.prev_twse_closes(ctx, date(2026, 12, 3)) == [{"1000": "d2"}, None]
+    assert rsp.prev_twse_closes(ctx, date(2026, 12, 2)) == [None, None]       # first day: nothing before
+
+
 # =========================================================================== #
 # Review round 2
 # =========================================================================== #

@@ -62,6 +62,14 @@ Interface notes
 * ``adj_factor``'s ``exright_tables`` argument is a dict with these optional keys:
     ``"twse"`` / ``"tpex"``              result of ``fetch_*_exright`` (``None`` = fetch failed)
     ``"twse_close"`` / ``"tpex_close"``  result of ``fetch_*_close`` for the same day (``None`` = failed)
+    ``"twse_prev_closes"``               ``[prev, prev2]``: TWSE closes of the 1st and 2nd trading day
+                                         before (each ``None`` = not available); see A5g-1 below.
+* A5g-1 (2026-12-14): TWSE MI_INDEX marks "X" (不比價) not only on ex-rights days but also when the
+  previous trading day had no regular close (thinly traded stock: no trade that day). Such a row is
+  not in TWT49U. ``adj_factor`` returns ``(1.0, "twse_nocompare")`` for a TWSE X code absent from a
+  successfully fetched TWT49U table when the code had no close on the previous trading day but did
+  have one on the day before that (a single no-trade day). Longer gaps (possible trading halts, e.g.
+  capital reduction) keep ``adj_missing``.
 """
 import datetime
 import functools
@@ -548,14 +556,26 @@ def yahoo_adj_ratio(date, code, market):
     return min(factor, 1.0)
 
 
+def _single_no_trade_day(code, tables):
+    """True when ``code`` had no close on the previous TWSE trading day but had one the day before
+    (A5g-1).  Unknown (missing quote files) = False."""
+    prevs = tables.get("twse_prev_closes")
+    if not isinstance(prevs, (list, tuple)) or len(prevs) < 2 or prevs[0] is None or prevs[1] is None:
+        return False
+    p1, p2 = prevs[0].get(code), prevs[1].get(code)
+    return (isinstance(p1, dict) and p1.get("status") == "no_close"
+            and isinstance(p2, dict) and p2.get("status") in ("ok", "exright"))
+
+
 @_never_raise((None, "adj_missing"))
 def adj_factor(date, code, exright_tables, fallback=None):
     """Day adjustment factor (ref_price / pre_close) for ``code`` on ``date``.
 
-    Returns ``(factor, source)`` with source in {"twse", "tpex", "yahoo", "adj_missing"}:
+    Returns ``(factor, source)`` with source in {"twse", "tpex", "yahoo", "twse_nocompare", "adj_missing"}:
       * (date, code) in the market's ex-rights table      -> (ref/pre, market)
       * not in the table, quote not flagged exright       -> (1.0, market)
       * not in the table, quote flagged exright:
+          - TWSE, TWT49U fetched OK, single no-trade day before (A5g-1)  -> (1.0, "twse_nocompare")
           - TPEx and ``exright_kind == "cash"`` (除息)    -> fallback(date, code) -> (f, "yahoo"); the
             fallback (``None`` = default ``yahoo_adj_ratio``) must return 0 < f < 0.9999, else adj_missing
           - anything else (TWSE X, TPEx 除權 / 除權息, unknown kind) -> (None, "adj_missing"), no fallback
@@ -596,6 +616,8 @@ def adj_factor(date, code, exright_tables, fallback=None):
         return 1.0, market
 
     kind = quote.get("exright_kind")
+    if market == "twse" and tables.get("twse") is not None and _single_no_trade_day(code, tables):
+        return 1.0, "twse_nocompare"    # A5g-1: X because yesterday had no close, not an ex-rights day
     if market != "tpex" or kind != "cash":
         logger.warning("adj_factor %s %s: exright day (market=%s kind=%s) missing from the table, "
                        "no safe fallback", code, date, market, kind)
