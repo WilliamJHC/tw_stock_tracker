@@ -1,5 +1,5 @@
 {
- "written_at": "2026-12-14T13:47:15+08:00",
+ "written_at": "2026-12-15T08:01:58+08:00",
  "schema": 1,
  "status": "active",
  "start_date": "2026-11-18",
@@ -13,13 +13,19 @@
  "impaired": false,
  "impaired_reasons": [],
  "void": null,
- "last_processed": "2026-12-11",
+ "last_processed": "2026-12-14",
  "pending_retry": [],
  "s2": {
   "2026-11": {
    "nominal_date": "2026-11-18",
    "ratio": null,
    "complete_day": "2026-11-18",
+   "forced": false
+  },
+  "2026-12": {
+   "nominal_date": "2026-12-14",
+   "ratio": 0.9726239669421488,
+   "complete_day": "2026-12-14",
    "forced": false
   }
  },
