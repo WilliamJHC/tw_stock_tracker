@@ -1,5 +1,5 @@
 {
- "written_at": "2026-12-15T08:01:58+08:00",
+ "written_at": "2026-12-16T08:01:48+08:00",
  "schema": 1,
  "status": "active",
  "start_date": "2026-11-18",
@@ -13,7 +13,7 @@
  "impaired": false,
  "impaired_reasons": [],
  "void": null,
- "last_processed": "2026-12-14",
+ "last_processed": "2026-12-15",
  "pending_retry": [],
  "s2": {
   "2026-11": {
