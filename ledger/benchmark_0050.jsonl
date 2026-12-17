@@ -18,3 +18,4 @@
 {"date":"2026-12-11","adj_close":86.1500015258789,"ret":-0.054335862,"source":"yahoo","flags":[],"written_at":"2026-12-14T13:47:15+08:00","supersedes":null}
 {"date":"2026-12-14","adj_close":87.05000305175783,"ret":0.0104469125,"source":"yahoo","flags":[],"written_at":"2026-12-15T08:01:58+08:00","supersedes":null}
 {"date":"2026-12-15","adj_close":87.05000305175783,"ret":0.0,"source":"carry","flags":["carry_forward"],"written_at":"2026-12-16T08:01:48+08:00","supersedes":null}
+{"date":"2026-12-16","adj_close":87.05000305175783,"ret":0.0,"source":"carry","flags":["carry_forward"],"written_at":"2026-12-17T08:01:47+08:00","supersedes":null}
