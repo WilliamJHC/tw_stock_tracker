@@ -1,13 +1,14 @@
 {
- "run_at": "2026-12-17T08:01:47+08:00",
+ "run_at": "2026-12-18T16:53:28+08:00",
  "exit_code": 0,
  "processed_days": [
+  "2026-12-17"
+ ],
+ "reran_days": [
+  "2026-12-15",
   "2026-12-16"
  ],
- "reran_days": [],
- "alerts": [
-  "0050 carry_forward on 2026-12-16"
- ],
+ "alerts": [],
  "missing_total": 0,
  "impaired": false,
  "void": null,
