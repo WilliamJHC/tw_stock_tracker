@@ -1026,6 +1026,86 @@ def test_0050_chain_survives_a_30_day_yahoo_gap_and_alerts(tmp_path):
     assert any("0050 carry_forward on 2026-12-03" in a for a in texts)
 
 
+# -- A5g-2: TWSE close as the 0050 fallback, corrected once Yahoo has the day ---- #
+
+def _q(c, status="ok"):
+    return {"o": c, "h": c, "l": c, "c": c, "v": 1000, "status": status, "exright_kind": "unknown" if status == "exright" else None}
+
+
+def test_twse_benchmark_close_rules():
+    pf = {"twse": {"0050": _q(85.0)}}
+    prev = {"twse": {"0050": _q(86.15)}}
+    d1 = date(2026, 12, 14)
+    f = rsp.twse_benchmark_close
+    assert f(pf, {}, prev, "active", 100.0, "2026-12-14", d1) == pytest.approx(100.0 * 85.0 / 86.15)
+    assert f(pf, {}, prev, "not_started", None, None, None) == 85.0           # start day: the origin
+    assert f(pf, {}, prev, "active", 100.0, "2026-12-11", d1) is None          # last real value is older
+    assert f(pf, {}, None, "active", 100.0, "2026-12-14", d1) is None          # no previous close
+    assert f({"twse": {}}, {}, prev, "active", 100.0, "2026-12-14", d1) is None
+    ex = {"twse": {"0050": _q(80.0, "exright")}}
+    assert f(ex, {"factors": {"0050": {"factor": 0.95, "source": "twse"}}}, prev, "active", 100.0,
+             "2026-12-14", d1) == pytest.approx(100.0 * 80.0 / (86.15 * 0.95))
+    assert f(ex, {"factors": {"0050": {"factor": None, "source": "adj_missing"}}}, prev, "active", 100.0,
+             "2026-12-14", d1) is None
+    assert f(ex, {"factors": {}}, prev, "active", 100.0, "2026-12-14", d1) is None
+
+
+class LateYahooWorld(World):
+    """Yahoo publishes a day's 0050 bar only after the next job (the 2026-12-15/16 rehearsal case)."""
+
+    def __init__(self, late):
+        super().__init__()
+        self.fails = []
+        self.bench_missing = set()
+        self.late = set(late)
+
+    def benchmark_series(self, T, lookback=rsp.BENCH_LOOKBACK_DAYS):
+        out = super().benchmark_series(T, lookback)
+        for d in self.late:
+            if self.job_day is not None and self.job_day <= d + timedelta(days=1 if d.weekday() < 4 else 3):
+                out.pop(d.isoformat(), None)
+        return out
+
+
+class With0050(FakeFetchers):
+    def twse_close(self, d):
+        out = super().twse_close(d)
+        if out is not None:
+            out["0050"] = _q(round(0.5 * self.w.index(d), 4))
+        return out
+
+
+def test_0050_late_yahoo_uses_twse_then_is_corrected(tmp_path):
+    late = [date(2026, 12, 15), date(2026, 12, 16)]
+    world = LateYahooWorld(late)
+    ledger, uni, ind = make_ledger(tmp_path)
+    runs = {}
+    for d in weekdays(START, date(2026, 12, 22)):
+        if d == START:
+            assert job(world, ledger, uni, ind, d, extra=["--prefetch"], fetchers=With0050(world)) == 0
+        assert job(world, ledger, uni, ind, d, fetchers=With0050(world)) == 0
+        runs[d] = json.load(open(os.path.join(ledger, "meta", "last_run.json"), encoding="utf-8"))
+    raw = rsp.load_ledger_rows(rsp.Store(ledger), "benchmark")
+    first = {r["date"]: r for r in raw if r.get("supersedes") is None and r["date"] in ("2026-12-15", "2026-12-16")}
+    assert first["2026-12-15"]["source"] == "twse" and "carry_forward" not in first["2026-12-15"]["flags"]
+    rows = {r["date"]: r for r in sp.effective_rows(raw, "benchmark")}
+    origin = rows["2026-12-01"]["adj_close"]
+    for d in weekdays(START, date(2026, 12, 21)):
+        assert rows[d.isoformat()]["source"] == "yahoo", d                       # corrected inside the window
+        assert rows[d.isoformat()]["adj_close"] == pytest.approx(origin * world.index(d) / world.index(START), rel=1e-9)
+    assert not any("carry_forward" in a for r in runs.values() for a in r["alerts"])
+    assert "2026-12-15" in runs[date(2026, 12, 17)]["reran_days"]
+    # the replay (stored inputs only) reproduces the corrected ledger
+    out = str(tmp_path / "out")
+    world.forbid_fetch = True
+    assert rsp.main(["--ledger-dir", ledger, "--replay", "--out", out, "--now", now_str(date(2026, 12, 22)),
+                     "--universe-file", uni, "--industries-file", ind]) == 0
+    a, b = rsp.nav_series(rsp.Store(ledger)), rsp.nav_series(rsp.Store(out))
+    assert rsp.first_difference(a, b) is None
+    rb = {r["date"]: r["adj_close"] for r in sp.effective_rows(rsp.load_ledger_rows(rsp.Store(out), "benchmark"), "benchmark")}
+    assert rb == {k: v["adj_close"] for k, v in rows.items()}
+
+
 def test_bench_lookback_grows_with_the_gap_and_is_capped(tmp_path):
     st = rsp.Store(str(tmp_path))
     assert rsp.bench_lookback(st, date(2026, 12, 2)) == 14

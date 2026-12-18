@@ -670,6 +670,41 @@ def benchmark_close_for(raw, day, status, last_close, last_real_date):
     return last_close * (a_day / a_ref)
 
 
+BENCH_CODE = "0050"
+
+
+def twse_benchmark_close(pf, af, prev_pf, status, last_close, last_real_date, prev_day):
+    """A5g-2: the ``benchmark_close`` from the TWSE close of 0050 when Yahoo lacks the day.
+    ``last_close x close(day) / (close(prev trading day) x ex-rights factor(day))``; only when the
+    ledger's last real 0050 value is the previous trading day (or on the start day, where the TWSE
+    close is the origin: the series is only ever used as ratios).  An ex-rights day without a factor
+    gives None (carry_forward, as before).  None when anything needed is missing."""
+    def close_of(p):
+        q = ((p or {}).get("twse") or {}).get(BENCH_CODE) or {}
+        c = q.get("c")
+        return (float(c), q) if isinstance(c, (int, float)) and c > 0 else (None, q)
+    c_day, q_day = close_of(pf)
+    if c_day is None:
+        return None
+    if status == "not_started":
+        return c_day
+    if last_close is None or prev_day is None or last_real_date != prev_day.isoformat():
+        return None
+    c_prev, _ = close_of(prev_pf)
+    if c_prev is None:
+        return None
+    factors = (af or {}).get("factors") or {}
+    if BENCH_CODE in factors:
+        f = factors[BENCH_CODE].get("factor")
+        if not (isinstance(f, (int, float)) and f > 0):
+            return None
+    elif q_day.get("status") == "exright":
+        return None
+    else:
+        f = 1.0
+    return last_close * c_day / (c_prev * float(f))
+
+
 # --------------------------------------------------------------------------- #
 # Ranking (A5b-1, A5d-3, A5c-8, A5d-2)
 # --------------------------------------------------------------------------- #
@@ -1036,8 +1071,20 @@ def day_inputs(ctx, state, day):
     prices = merge_markets(pf["twse"], pf["tpex"]) if _prices_complete(pf) else None
     adj = {c: v["factor"] for c, v in ((af or {}).get("factors") or {}).items()}
     meta = state["meta"]
+    last_real = last_real_benchmark_date(ctx.store, day)
     bench = benchmark_close_for((pf or {}).get("benchmark"), day, meta["status"], state["benchmark"]["last_close"],
-                                last_real_benchmark_date(ctx.store, day))
+                                last_real)
+    bench_source = ((pf or {}).get("benchmark") or {}).get("source", "yahoo")
+    if bench is None and prices is not None:          # A5g-2: TWSE close as the fallback
+        try:
+            prev_day = sr.prev_trading_day(ctx.cal, day)
+        except ValueError:
+            prev_day = None
+        prev_pf = ctx.inputs.read_json(f"prices/{prev_day.isoformat()}.json") if prev_day else None
+        bench = twse_benchmark_close(pf, af, prev_pf, meta["status"], state["benchmark"]["last_close"],
+                                     last_real, prev_day)
+        if bench is not None:
+            bench_source = "twse"
     s2 = ctx.inputs.read_json(f"s2/{iso}.json")
     if s2 is None and ctx.live:
         # ASSUMPTION: a missing s2 file (the job did not run that day) means "revenue refresh not
@@ -1068,7 +1115,7 @@ def day_inputs(ctx, state, day):
         rankings[n] = {"asof": v["asof"], "ranked": v["ranked"], "detail": v.get("detail") or []}
     late = sorted(n for n, v in stored.items() if v.get("late_ranking"))
     inputs = {"date": iso, "calendar": ctx.cal_iso, "prices": prices, "adj": adj, "benchmark_close": bench,
-              "benchmark_source": ((pf or {}).get("benchmark") or {}).get("source", "yahoo"),
+              "benchmark_source": bench_source,
               "rankings": rankings, "s2_status": s2_status, "written_at": ctx.now_iso}
     return inputs, late
 
@@ -1095,7 +1142,7 @@ def collect_alerts(ctx, rows):
                     break
                 n += 1
             if n > BENCH_GAP_ALERT:
-                ctx.report.alert(f"0050 carry_forward for {n} consecutive days (no Yahoo value)")
+                ctx.report.alert(f"0050 carry_forward for {n} consecutive days (no Yahoo or TWSE value)")
             else:
                 ctx.report.alert(f"0050 carry_forward on {r['date']}")
 
@@ -1233,14 +1280,41 @@ def repair_candidates(ctx, state, today, done):
     return out
 
 
+def bench_repair_candidates(ctx, today, done):
+    """A5g-2: processed days inside the retry window whose effective 0050 row is not from Yahoo
+    (TWSE fallback or carried) on a day with whole-market data."""
+    if done is None:
+        return []
+    out = []
+    for r in sp.effective_rows(load_ledger_rows(ctx.store, "benchmark"), "benchmark"):
+        d = date.fromisoformat(r["date"])
+        if r.get("source") == "yahoo" or "missing_day" in (r.get("flags") or []) or r["date"] > done:
+            continue
+        if 0 < sr.trading_days_between(ctx.cal, d, today) <= ADJ_RETRY_DAYS:
+            out.append(r["date"])
+    return out
+
+
 def run_repairs(ctx, state, lock, primary, today, done):
-    """A5d-1 / A5e-6.  Returns the (possibly re-run) state."""
+    """A5d-1 / A5e-6 / A5g-2.  Returns the (possibly re-run) state."""
     fetched = {}
     for iso, need in sorted(repair_candidates(ctx, state, today, done).items()):
         res = fetch_repair(ctx, date.fromisoformat(iso), need)
         if res:
             fetched[iso] = res
             log(f"repair: {'whole-market data' if need else 'ex-rights tables'} of {iso} fetched")
+    for iso in bench_repair_candidates(ctx, today, done):
+        d = date.fromisoformat(iso)
+        raw = fetch_benchmark_raw(ctx.fetchers, d, bench_lookback(ctx.store, d))
+        if not raw or not (raw.get("series") or {}).get(iso):
+            continue
+        pf, af, _ = fetched.get(iso) or (None, None, False)
+        pf = dict(pf or ctx.inputs.read_json(f"prices/{iso}.json") or {})
+        if not _prices_complete(pf):
+            continue
+        pf["benchmark"] = raw
+        fetched[iso] = (pf, af or ctx.inputs.read_json(f"adj/{iso}.json") or {}, True)
+        log(f"repair: 0050 Yahoo value of {iso} fetched")
     if not fetched or done is None:
         return state
     rerun = sorted(i for i, (_, _, rr) in fetched.items() if rr)
